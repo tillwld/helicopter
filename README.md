@@ -4,9 +4,10 @@ Ein 3D-Hubschrauberspiel im Browser im bunten Arcade-Comic-Stil – mit einer Fl
 
 ## Spielen
 
+- **Online spielen:** https://tillwld.github.io/helicopter/ – den Link kannst du einfach weiterschicken. Läuft auch auf dem iPad (mit Tastatur).
 - **`Heli-Einsatz-3D.html`** herunterladen und per Doppelklick im Browser öffnen. Alles steckt in dieser einen Datei (3D-Bibliothek und Schriften eingebettet), sie läuft auch ohne Internet und lässt sich einfach weitergeben.
 - `index.html` ist die Entwicklerfassung: Sie lädt Three.js r149 und die Schriften aus dem Internet.
-- Auf iPad und iPhone startet die Datei nicht aus der Dateien-App, dort braucht es eine Internetadresse (z. B. GitHub Pages).
+- Auf iPad und iPhone startet die Datei nicht aus der Dateien-App – dort den Online-Link nehmen.
 
 ## Look
 
