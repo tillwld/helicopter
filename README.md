@@ -15,17 +15,22 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 - Sanfte Pastellfarben und weiches Licht statt Comic-Umrissen; Fels, Schnee, Felder und der Rote Canyon klar voneinander abgesetzt
 - Wasser aus kleinen, schaukelnden Dreiecken mit sanftem Tiefenverlauf und einer schmalen Schaumkante, glatter Himmelsverlauf
 - Ruhige Oberfläche mit runder Schrift (Fredoka) und weichen, halbtransparenten Panels
-- Tag, Dämmerung und Nacht (mit beleuchteten Fenstern, Pistenlichtern und Suchscheinwerfer)
+- Tag, Dämmerung und Nacht (mit beleuchteten Fenstern, Pistenlichtern, Scheinwerfern der Autos und Suchscheinwerfer)
+- Wolken ziehen langsam über die Insel und werfen weiche Schatten auf Gelände, Häuser und Wasser
+- Bäume und Palmen wiegen sich leicht im Wind
+- Miniatur-Effekt (Tilt-Shift) auf der Inselkarte: oben und unten leicht unscharf, wie ein Modell
 - Wärmebildkamera als eigener Bildfilter
 - Grafikoptionen: Umrisse (standardmäßig aus) und Schatten an/aus, Auflösung in drei Stufen
 
 ## Hauptmenü
 
 - **Titelbild:** Die Kamera fliegt einem Hubschrauber im Rundflug über die Insel hinterher, dazu läuft Chiptune-Musik.
-- **Einsätze:** Karten mit Sternen, Filter nach Bereich und eine Einsatzbeschreibung mit Zielen. Die 3D-Kamera fliegt dabei zum Einsatzort, ein Leuchtmarker zeigt die Stelle, Tageszeit und Licht wechseln passend zum Einsatz.
-- **Hangar:** Hubschrauber auf dem Drehteller, drei Typen und acht Lackierungen zur Auswahl (mit der Maus drehbar).
+- **Hubschrauber anklicken:** Er zeigt ein Kunststück – Pirouette, Fassrolle, Looping oder Wackeln.
+- **Inselfunk:** Unten rechts laufen Live-Meldungen aus dem Inselleben (Starts am Flugplatz, Fähre, Tore im Stadion, Ballone …). Mit „Live ansehen“ fliegt die Kamera zum Geschehen.
+- **Einsätze:** Wahlweise als Liste oder als **Inselkarte**: Die ganze Insel von oben mit Pins für alle Einsatzorte. Ziehen dreht die Karte, das Mausrad zoomt, ein Klick auf einen Pin wählt den Einsatz, ein Doppelklick startet ihn (Taste M schaltet um). In der Liste fliegt die 3D-Kamera zum Einsatzort, Tageszeit und Licht wechseln passend zum Einsatz.
+- **Hangar:** Hubschrauber auf dem Drehteller (mit der Maus drehbar, Mausrad zoomt), drei Typen und acht Lackierungen. Mit „Triebwerk starten“ läuft der Rotor hoch und der Hubschrauber hebt kurz ab.
 - **Optionen:** Steuerhilfe, Musik, Soundeffekte, Grafik und Tastenbelegung.
-- Oben: Rang, Sterne und Medaillen. Mit Pfeiltasten, Enter und Esc lässt sich das Menü auch per Tastatur bedienen.
+- Oben: Rang, Sterne, Medaillen und ein Schalter für die Tageszeit im Menü (Tag, Abend, Nacht). Die Kamera folgt leicht der Maus. Mit Pfeiltasten, Enter und Esc lässt sich das Menü auch per Tastatur bedienen.
 
 ## Die Insel Falkenau
 
@@ -39,6 +44,14 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 - Dorf mit Windmühle, Kirche und bunten Feldern
 - Riesiger Schriftzug „FALKENAU“ am Hang, Palmeninseln vor der Küste
 - Straßennetz mit Verkehr, Stromleitungen und Baustelle
+
+## Leben auf der Insel
+
+- **Straßenverkehr:** Autos, Stadtbusse und Lieferwagen, die hintereinander herfahren und bremsen; nachts mit Scheinwerfern und Rücklichtern
+- **Flugplatz:** Das Inselflugzeug D-EFAL rollt zur Piste, startet, fliegt eine Platzrunde und landet wieder. Steht ein Hubschrauber auf der Piste, wartet es oder startet durch. Ein zweimotoriges Rundflugzeug umkreist die Insel.
+- **Wasser:** Fähre „Möwe“ zwischen Hafen und Möweninsel, Ausflugsboot im Fjord unter der Hängebrücke, Segel- und Motorboote mit Bugwelle
+- **Luft:** Drei Heißluftballone mit flackerndem Brenner, Möwenschwärme
+- **Land:** Schafe und Kühe auf eingezäunten Weiden, Passanten in der Stadt, ein Fußballspiel im Stadion (mit Toren und Spielstand) und ein Hafenkran, der Container verlädt
 
 ## Einsätze
 
