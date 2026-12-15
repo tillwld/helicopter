@@ -306,6 +306,26 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
 .eng[aria-pressed=true]{background:var(--p);color:#fff}
 @media(max-width:900px){#funk{position:static;width:auto;margin-top:14px}#main{flex-direction:column;align-items:stretch;justify-content:center}}
 @media(max-height:620px){#funk{display:none}}
+/* Neue Modi: Rennen und Bereitschaft */
+.nrow{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px;gap:12px}
+.nb{position:relative}
+.nb.half{grid-template-columns:44px 1fr;font-size:22px;padding:10px 12px;grid-gap:2px 10px;gap:2px 10px}
+.nb.half .ic{width:44px;height:44px;border-radius:12px}.nb.half .ic svg{width:26px;height:26px}
+.nb.half small{font-size:12.5px}
+.nb .new{position:absolute;right:-6px;top:-9px;background:#ff3b5c;color:#fff;font:600 11px/1 var(--dis);padding:4px 7px;border-radius:7px;transform:rotate(8deg);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#miss.xl #mlist{grid-template-columns:1fr}
+#miss.xl .mc{padding:12px 14px}
+#miss.xl .mc .sh{display:block;grid-column:2;font:600 13.5px/1.3 var(--txt);color:var(--mut)}
+#miss.xl .mc .tt{font-size:19px}
+#miss.xl .mc .ic{grid-row:1/4;width:46px;height:46px}#miss.xl .mc{grid-template-columns:46px 1fr}
+#miss.xl .mc .st{grid-column:2;font:700 14px/1.2 var(--txt);letter-spacing:0;color:var(--y)}#miss.xl .mc .st i{color:rgba(255,255,255,.45);font-style:normal}
+#race{position:fixed;left:50%;top:64px;transform:translateX(-50%);display:none;text-align:center;pointer-events:none;z-index:5}
+#race.on{display:block}
+#rcT{display:block;font:600 40px/1 var(--dis);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+#rcD{display:block;font:600 22px/1.2 var(--dis);opacity:0;transition:opacity .3s;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#rcG{display:inline-block;margin-top:2px;font:700 14px/1 var(--txt);color:#fff;background:rgba(20,30,50,.55);padding:6px 12px;border-radius:999px}
+#race.duty #rcT{font-size:36px}
+@media(max-width:900px){.nb.half{font-size:19px}#race{top:56px}#rcT{font-size:32px}}
 </style>
 </head>
 <body>
@@ -327,8 +347,14 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
  <div id="main" class="scr">
   <div class="nav" id="nav">
    <button class="nb big" data-go="miss" style="--nc:var(--y)"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="M12 2 4 6v6c0 5 3.4 9.3 8 10 4.6-.7 8-5 8-10V6l-8-4Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"/></svg></span>Einsätze<small id="navMiss">11 Missionen</small></button>
-   <button class="nb" data-go="free" style="--nc:var(--g)"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.2 5.8-2.6 5.8-5.8 2.6 2.6-5.8 5.8-2.6Z"/></svg></span>Freiflug<small id="navFree">Medaillen sammeln</small></button>
-   <button class="nb" data-go="hangar" style="--nc:var(--c)"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="M3 10 12 4l9 6v10h-3v-8H6v8H3V10Zm5 4h8v2H8v-2Zm0 3h8v3H8v-3Z"/></svg></span>Hangar<small id="navHangar">Hubschrauber &amp; Lackierung</small></button>
+   <div class="nrow">
+   <button class="nb half" data-go="duty" style="--nc:#ff6b5a"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="M7 14a5 5 0 0 1 10 0v4H7v-4Zm-2 5h14v3H5v-3ZM11 2h2v4h-2V2ZM3.8 5.2l1.4-1.4 2.5 2.5-1.4 1.4-2.5-2.5Zm14.6-1.4 1.4 1.4-2.5 2.5-1.4-1.4 2.5-2.5Z"/></svg></span>Bereitschaft<small id="navDuty">Endlos-Schicht</small><span class="new">NEU</span></button>
+   <button class="nb half" data-go="race" style="--nc:#ff9f1c"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="M5 2h2v20H5V2Zm3 1h12l-2.5 4.5L20 12H8V3Zm2 2v2h2V5h-2Zm4 0v2h2V5h-2Zm-2 2v2h2V7h-2Zm-2 2v2h2V9h-2Zm4 0v2h2V9h-2Z"/></svg></span>Rennen<small id="navRace">4 Strecken</small><span class="new">NEU</span></button>
+   </div>
+   <div class="nrow">
+   <button class="nb half" data-go="free" style="--nc:var(--g)"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.2 5.8-2.6 5.8-5.8 2.6 2.6-5.8 5.8-2.6Z"/></svg></span>Freiflug<small id="navFree">Medaillen sammeln</small></button>
+   <button class="nb half" data-go="hangar" style="--nc:var(--c)"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="M3 10 12 4l9 6v10h-3v-8H6v8H3V10Zm5 4h8v2H8v-2Zm0 3h8v3H8v-3Z"/></svg></span>Hangar<small id="navHangar">Hubschrauber &amp; Lackierung</small></button>
+   </div>
    <button class="nb" data-go="opts" style="--nc:var(--p)"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="m19.4 13 .1-1-.1-1 2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1l-.4-2.5h-4l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5-.1 1 .1 1-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></span>Optionen<small>Steuerung, Hilfe, Grafik, Ton</small></button>
    <div class="tip" id="tip"></div>
   </div>
@@ -336,7 +362,7 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
  </div>
  <div id="miss" class="scr">
   <div class="col mleft">
-   <div class="hrow"><button class="back" data-go="main" aria-label="Zurück">◀</button><h2>Einsätze</h2><div class="seg vseg" id="vseg" role="group" aria-label="Ansicht"><button data-v="list">☰ Liste</button><button data-v="map">🗺 Inselkarte</button></div><div class="filters" id="filters"></div></div>
+   <div class="hrow"><button class="back" data-go="main" aria-label="Zurück">◀</button><h2 id="missH">Einsätze</h2><div class="seg vseg" id="vseg" role="group" aria-label="Ansicht"><button data-v="list">☰ Liste</button><button data-v="map">🗺 Inselkarte</button></div><div class="filters" id="filters"></div></div>
    <p class="maphint">Ziehen dreht die Karte · Mausrad zoomt · Pin anklicken wählt den Einsatz · Doppelklick startet</p>
    <div id="mlist" role="group" aria-label="Einsätze"></div>
   </div>
@@ -385,6 +411,7 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
  <canvas id="map" width="190" height="190"></canvas>
  <div id="mode"></div>
  <div id="warn"></div>
+ <div id="race"><b id="rcT">0:00,0</b><span id="rcD"></span><small id="rcG"></small></div>
  <div id="msg"></div>
  <div id="hint"></div>
  <div id="wp"><i></i><span id="wpTxt"></span></div>
@@ -1087,7 +1114,9 @@ const LIV={
  transport:{body:'#e86d1f',stripe:'#2b2f36',acc:'#2b2f36',hook:true,name:'Arbeitshubschrauber'},
  fire:{body:'#cf2e2e',stripe:'#f2f2f0',acc:'#2b2f36',hook:true,name:'Löschhubschrauber'},
  military:{body:'#5b6345',stripe:'#474e36',acc:'#2d3125',pods:true,name:'Kampfhubschrauber'},
- civil:{body:'#2a5d8f',stripe:'#f2f2f0',acc:'#1b2a3a',name:'Privathubschrauber'}};
+ civil:{body:'#2a5d8f',stripe:'#f2f2f0',acc:'#1b2a3a',name:'Privathubschrauber'},
+ race:{body:'#ff3b5c',stripe:'#ffd23f',acc:'#1d1d2b',name:'Rennhubschrauber'},
+ duty:{body:'#ffc21a',stripe:'#2b2f36',acc:'#2b2f36',hook:true,winch:true,light:true,name:'Bereitschaftshubschrauber'}};
 const SEC=[[-3.5,.22,-.5,-.18],[-3.15,.72,-.95,.32],[-2.45,1,-1.15,.95],[-1.4,1.12,-1.2,1.15],[.7,1.12,-1.2,1.15],[1.7,.98,-1.0,1.1],[2.7,.45,.15,.95],[7.7,.2,.48,.84],[8.5,.16,.52,.95]];
 const OCT=[[1,.4],[.6,1],[-.6,1],[-1,.4],[-1,-.4],[-.6,-1],[.6,-1],[1,-.4]];
 function heliModel(lv){const g=new THREE.Group(),B=new Builder(true),GL='#22313c';
@@ -1142,7 +1171,7 @@ let state='loading',M=null,camMode=0,simT=0,soundOn=true;
 const K={};
 const cargo={on:false,att:false,pos:new V3(),vel:new V3(),mass:800,water:0,half:1.3,cda:6,L:20,mesh:null,gr:false,dmg:0,kind:'box',yaw:0,wasGr:true,lastV:0,maxImp:0};
 const hoist={on:false,L:0,pos:new V3(),vel:new V3(),mass:90,load:false,mesh:null,gr:false};
-let rope=null,hookMesh=null,hoistLine=null,spot=null,spotCone=null,spotOn=true,flir=false;
+let rope=null,hookMesh=null,hoistLine=null,ropeSeg=null,hoistSeg=null,spot=null,spotCone=null,spotOn=true,flir=false;
 const flash=new THREE.PointLight(0xffaa55,0,260,2);scene.add(flash);
 
 /* ================= Physik ================= */
@@ -1200,6 +1229,44 @@ function controls(dt){
  H.th0=.02+.26*H.col}
 
 let lastDmgMsg=0;
+// ---- Seile als Verlet-Kette: Lastseil mit Haken und Windenseil ----
+function mkRope(n,kd,kh,ih,r){return{n,x:new Float64Array(n*3),o:new Float64Array(n*3),gh:new Float64Array(n),wl:new Float64Array(n),c:new Uint8Array(n),ok:false,kd,kh,ih,r}}
+const CROPE=mkRope(17,.55,.16,.12,.06),HROPE=mkRope(13,.45,.45,1,.05),_ra=new V3(),_rb=new V3();let ropeClock=0;
+function ropeReset(R,a,L){const s=L/(R.n-1),g=groundH(a.x,a.z)+R.r;
+ for(let i=0;i<R.n;i++){const k=i*3,y=a.y-s*i,off=Math.max(0,g-y);const q=Math.min(off,.6);R.x[k]=R.o[k]=a.x+q*Math.sin(i*1.3);R.x[k+1]=R.o[k+1]=Math.max(y,g);R.x[k+2]=R.o[k+2]=a.z+q*Math.cos(i*1.3)}R.ok=true}
+function ropeStep(R,dt,a,b,L,box){// a: Aufhängung am Heli, b: festes Ende (oder null = freier Haken)
+ const n=R.n,x=R.x,o=R.o,s=Math.max(.04,L/(n-1)),dt2=dt*dt;
+ if(!R.ok||Math.abs(x[0]-a.x)+Math.abs(x[1]-a.y)+Math.abs(x[2]-a.z)>6)ropeReset(R,a,L);
+ const om=H.om/HP.Om0,hs=Math.hypot(H.vel.x,H.vel.z),dw=om>.5&&!H.grounded?clamp(1-hs/18,0,1)*Math.min(1,(om-.5)*2.5):0,last=b?n-1:n;
+ for(let i=1;i<last;i++){const k=i*3,px=x[k],py=x[k+1],pz=x[k+2];
+  const vx=(px-o[k])/dt,vy=(py-o[k+1])/dt,vz=(pz-o[k+2])/dt;
+  let ax=wind.x,ay=0,az=wind.z;// Luftstrom: Wind, Abwind des Rotors und Verwirbelung
+  if(dw>0){const dx=px-H.pos.x,dz=pz-H.pos.z,hd=Math.hypot(dx,dz),dep=H.pos.y-py;
+   if(hd<8.5&&dep>0&&dep<38){const f=dw*(1-hd/9)*(1-dep/42);ay-=10*f;const tb=1.1*f;ax+=tb*Math.sin(ropeClock*2.1+i*.9)+dx/(hd+.5)*.6*f;az+=tb*Math.cos(ropeClock*1.7+i*1.1)+dz/(hd+.5)*.6*f}}
+  let kd=i===n-1?R.kh:R.kd,gy=-G;if(py<R.wl[i]){kd+=5;gy*=.3}
+  o[k]=px;o[k+1]=py;o[k+2]=pz;R.c[i]=0;
+  x[k]=px+vx*dt+kd*(ax-vx)*dt2;x[k+1]=py+vy*dt+(gy+kd*(ay-vy))*dt2;x[k+2]=pz+vz*dt+kd*(az-vz)*dt2}
+ x[0]=a.x;x[1]=a.y;x[2]=a.z;if(b){const k=(n-1)*3;x[k]=b.x;x[k+1]=b.y;x[k+2]=b.z}
+ for(let i=1;i<last;i++){const k=i*3,hk=i===n-1;R.gh[i]=groundH(x[k],x[k+2])+(hk?.28:R.r);R.wl[i]=waterLevelAt(x[k],x[k+2])}
+ const wE=b?0:R.ih;let bc=0,bs=0,bx=0,bz=0,bt=0,bb=0,bh=0;
+ if(box){bc=Math.cos(box.yaw);bs=Math.sin(box.yaw);bx=box.pos.x;bz=box.pos.z;bh=box.half;bt=box.pos.y+bh;bb=box.pos.y-bh}
+ for(let it=0;it<12;it++){
+  for(let j=0;j<n-1;j++){const i=it&1?n-2-j:j,k=i*3,k2=k+3,w1=i===0?0:1,w2=i+1===n-1?wE:1,ws=w1+w2;if(!ws)continue;
+   const dx=x[k2]-x[k],dy=x[k2+1]-x[k+1],dz=x[k2+2]-x[k+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d<1e-6)continue;
+   if(d<=s)continue;const e=(d-s)/d,c1=e*w1/ws,c2=e*w2/ws;
+   x[k]+=dx*c1;x[k+1]+=dy*c1;x[k+2]+=dz*c1;x[k2]-=dx*c2;x[k2+1]-=dy*c2;x[k2+2]-=dz*c2}
+  for(let i=1;i<last;i++){const k=i*3,hk=i===n-1;if(x[k+1]<R.gh[i]){x[k+1]=R.gh[i];R.c[i]=1}
+   if(box){const dx=x[k]-bx,dz=x[k+2]-bz,lx=dx*bc-dz*bs,lz=dx*bs+dz*bc,rr=hk?.28:R.r;
+    if(Math.abs(lx)<bh+rr&&Math.abs(lz)<bh+rr&&x[k+1]<bt+rr&&x[k+1]>bb){x[k+1]=bt+rr;R.c[i]=1}}}}
+ if(b){const ex=b.x-a.x,ey=b.y-a.y,ez=b.z-a.z,tf=clamp((Math.sqrt(ex*ex+ey*ey+ez*ez)/L-.96)/.04,0,1)*.6;// straffes Seil: gerade ziehen
+  if(tf>0)for(let i=1;i<n-1;i++){const k=i*3,t=i/(n-1);x[k]+=(a.x+ex*t-x[k])*tf;x[k+1]+=(a.y+ey*t-x[k+1])*tf;x[k+2]+=(a.z+ez*t-x[k+2])*tf}}
+ const vm=60*dt;for(let i=1;i<last;i++){const k=i*3;if(R.c[i]){o[k+1]=Math.max(o[k+1],x[k+1]);o[k]+=(x[k]-o[k])*.2;o[k+2]+=(x[k+2]-o[k+2])*.2}
+  const ux=x[k]-o[k],uy=x[k+1]-o[k+1],uz=x[k+2]-o[k+2],ul=Math.sqrt(ux*ux+uy*uy+uz*uz);if(ul>vm){const f=1-vm/ul;o[k]+=ux*f;o[k+1]+=uy*f;o[k+2]+=uz*f}}}
+function ropeEnd(R,out){const k=(R.n-1)*3;return out.set(R.x[k],R.x[k+1],R.x[k+2])}
+function ropeSim(dt){ropeClock+=dt;
+ if(cargo.on&&(cargo.att||(M&&M.def.lv&&LIV[M.def.lv].hook))){const a=bodyToWorld([0,-1.35,.2],_ra).add(H.pos);
+  const b=cargo.att?_rb.set(cargo.pos.x,cargo.pos.y+cargo.half,cargo.pos.z):null;ropeStep(CROPE,dt,a,b,Math.max(2,cargo.L-cargo.half),cargo.att?null:cargo)}else CROPE.ok=false;
+ if(hoist.on){const a=bodyToWorld([1.75,.85,-.6],_ra).add(H.pos);ropeStep(HROPE,dt,a,_rb.set(hoist.pos.x,hoist.pos.y+.6,hoist.pos.z),Math.max(.3,hoist.L-.6),null)}else HROPE.ok=false}
 function physStep(dt){
  const q=H.q;qi.copy(q).invert();
  UP.set(0,1,0).applyQuaternion(q);FW.set(0,0,-1).applyQuaternion(q);RTV.set(1,0,0).applyQuaternion(q);
@@ -1284,7 +1351,8 @@ function physStep(dt){
   cargo.wasGr=cargo.gr;cargo.lastV=cargo.vel.y;
   if(cargo.att){const d=v2.copy(hook).sub(cargo.pos),dl=d.length();
    if(dl>cargo.L){d.multiplyScalar(1/dl);const rv=v1.copy(hookV).sub(cargo.vel).dot(d);const ft=Math.max(0,260000*(dl-cargo.L)+18000*rv);
-    if(ft>0){cf.addScaledVector(d,ft);bodyToWorld([0,-1.35,.2],v1);applyAt(v1,d.clone().multiplyScalar(-ft));H.ropeT=ft}}else H.ropeT=0}
+    if(ft>0){cf.addScaledVector(d,ft);bodyToWorld([0,-1.35,.2],v1);applyAt(v1,d.clone().multiplyScalar(-ft));H.ropeT=ft}
+    const pd=[.45,.22,.05][ASSIST];if(!cargo.gr&&pd>0){const vr=v4.copy(cargo.vel).sub(hookV);vr.addScaledVector(d,-vr.dot(d)).multiplyScalar(-pd*cm);cf.add(vr);bodyToWorld([0,-1.35,.2],v1);applyAt(v1,vr.clone().negate())}}else H.ropeT=0}
   cargo.vel.addScaledVector(cf,dt/cm);cargo.pos.addScaledVector(cargo.vel,dt)}
  // ---- Rettungswinde ----
  if(hoist.on){bodyToWorld([1.75,.85,-.6],v2);hook.copy(H.pos).add(v2);hookV.crossVectors(wW,v2).add(H.vel);
@@ -1294,6 +1362,7 @@ function physStep(dt){
   const d=v2.copy(hook).sub(hoist.pos),dl=d.length();
   if(dl>hoist.L){d.multiplyScalar(1/dl);const rv=v1.copy(hookV).sub(hoist.vel).dot(d);const ft=Math.max(0,60000*(dl-hoist.L)+3000*rv);hf.addScaledVector(d,ft);bodyToWorld([1.75,.85,-.6],v1);applyAt(v1,d.clone().multiplyScalar(-ft))}
   hoist.vel.addScaledVector(hf,dt/hm);hoist.pos.addScaledVector(hoist.vel,dt)}
+ ropeSim(dt);
  // ---- Integration ----
  H.acc.copy(F).divideScalar(m);
  H.vel.addScaledVector(H.acc,dt);H.pos.addScaledVector(H.vel,dt);
@@ -1449,14 +1518,17 @@ function cargoMesh(kind){const g=new THREE.Group();let m;
  else if(kind==='net'){const B=new Builder();B.add(GSph,0,0,0,'#8a6d4b',0,2.6,1.9,2.6);B.add(GB,0,.2,0,'#c9b48a',0,1.4,1.2,1.4,.3);B.add(GB,.6,-.2,.5,'#4f7fae',0,.8,.8,.8,.7);m=B.mesh()}
  else{const B=new Builder();m=new THREE.Mesh(new THREE.CylinderGeometry(1.15,.8,1.8,12,1,true),new THREE.MeshLambertMaterial({color:'#e23b2a',side:THREE.DoubleSide}));const w=new THREE.Mesh(new THREE.CircleGeometry(1.08,12),new THREE.MeshLambertMaterial({color:0x3f8fd0}));w.rotation.x=-Math.PI/2;w.position.y=.55;g.add(w);g.userData.w=w}
  m.castShadow=true;g.add(m);scene.add(g);return g}
-function canHook(){if(cargo.att||!cargo.on)return false;bodyToWorld([0,-1.35,.2],v1);const hk=v2.copy(H.pos).add(v1);const dy=hk.y-cargo.pos.y;return hdist(hk,cargo.pos)<5&&dy>2&&dy<cargo.L+1.5&&H.vel.length()<3.5}
+function canHook(){if(cargo.att||!cargo.on)return false;bodyToWorld([0,-1.35,.2],v1);const hk=v2.copy(H.pos).add(v1);const dy=hk.y-cargo.pos.y;
+ if(!(dy>2&&dy<cargo.L+2.5&&H.vel.length()<4))return false;if(!CROPE.ok)return hdist(hk,cargo.pos)<5;
+ const e=ropeEnd(CROPE,v3),he=hdist(e,cargo.pos);if(he<cargo.half+2.2&&e.y<cargo.pos.y+cargo.half+2.4)return true;
+ return CROPE.c[CROPE.n-1]&&he<cargo.half+5&&hdist(hk,cargo.pos)<4}
 function setCargo(kind,p,mass,L){clearCargo();Object.assign(cargo,{on:true,att:false,kind,mass,L,water:0,dmg:0,maxImp:0,yaw:0});cargo.vel.set(0,0,0);
  cargo.half=kind==='box'?1.3:kind==='ac'?.8:kind==='net'?.95:.9;cargo.cda=kind==='box'?7:kind==='ac'?3.5:kind==='net'?3:1.5;
  cargo.mesh=cargoMesh(kind);cargo.pos.set(p.x,groundH(p.x,p.z)+cargo.half,p.z);cargo.yaw=p.yaw||0}
 function clearCargo(){if(cargo.mesh)scene.remove(cargo.mesh);cargo.mesh=null;cargo.on=false;cargo.att=false}
 let hoistMan=null;
 function startHoist(){hoist.on=true;hoist.L=1.2;bodyToWorld([1.75,.85,-.6],v1);hoist.pos.copy(H.pos).add(v1);hoist.pos.y-=1.2;hoist.vel.copy(H.vel);hoist.mass=90;if(!hoistMan)hoistMan=person('#ff6a1a');hoistMan.visible=true}
-function stopHoist(){hoist.on=false;if(hoistMan)hoistMan.visible=false;if(hoistLine)hoistLine.visible=false}
+function stopHoist(){hoist.on=false;HROPE.ok=false;if(hoistMan)hoistMan.visible=false;if(hoistLine)hoistLine.visible=hoistSeg.visible=false}
 
 /* ================= Missionen: Helfer ================= */
 const vtmp=new V3();
@@ -2005,6 +2077,211 @@ function updateNews(dt){LIFE.newsT-=dt;if(LIFE.newsT>0)return;const c=ambientNew
 
 function buildLife(){buildTraffic2();buildPlanes();buildBoats();buildBalloons();buildBirds();buildHerds();buildWalkers();buildCrane()}
 function updateLife(dt){LIFE.t+=dt;const t=LIFE.t;updatePlanes(dt);updateBoats(dt,t);updateBalloons(dt,t);updateBirds(dt,t);updateHerds(dt);updateFootball(dt);updateWalkers(dt,t);updateCrane(dt);updateLamps();updateNews(dt)}
+
+/* ================= Rennen: Tore, Countdown, Zeit, Medaillen und Geist ================= */
+const RKEY='heliEinsatz.rennen.v1';let RACEB={};try{RACEB=JSON.parse(localStorage.getItem(RKEY)||'{}')||{}}catch(e){}
+const MEDN=['Keine Medaille','Bronze','Silber','Gold'],MEDC=['#8899aa','#e0915a','#dfe8f2','#ffd23f'];
+function fmtR(t){t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1).replace('.',',')}
+function fmtD(d){return(d<0?'−':'+')+Math.abs(d).toFixed(1).replace('.',',')+' s'}
+const goldCount=()=>Object.keys(RACEB).filter(k=>RACEB[k].md>=3).length;
+const raceMedal=(T,t)=>t<=T.m[0]?3:t<=T.m[1]?2:t<=T.m[2]?1:0;
+function saveRace(){try{localStorage.setItem(RKEY,JSON.stringify(RACEB))}catch(e){for(const k in RACEB)delete RACEB[k].gh;try{localStorage.setItem(RKEY,JSON.stringify(RACEB))}catch(e2){}}}
+function canyonGates(){const P=CANYON.slice().reverse(),out=[];let acc=60,k=0;
+ for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+  while(acc<L){const t=acc/L,s=k%2?1:-1;out.push([a[0]+dx*t-dz/L*16*s,a[1]+dz*t+dx/L*16*s,k%3===2?24:13]);k++;acc+=128}acc-=L}
+ out.push([P[P.length-1][0]+30,P[P.length-1][1]-40,18]);return out}
+const TRACKS=[
+ {id:'r_hafen',title:'Hafen-Sprint',col:'#3fa7ff',lvl:'Leicht',tod:'day',r:14,lift:1,s:[60,1075,22],sy:-Math.PI/2,
+  short:'Unter den Hafenkränen durch, ums Riesenrad und durchs Stadion.',
+  desc:'Der Klassiker für den Einstieg: tief über den Hafen, unter den Auslegern der Containerkräne hindurch, am Riesenrad vorbei, über die Stromleitung, hinab ins Stadion und über die Dächer der Stadt ins Ziel.',
+  g:[[250,1075,12],[480,1075,12],[560,1238,12],[720,1250,12],[820,1252,10,14],[1060,1252,12],[1150,1060,50],[1030,885,22],[920,780,26],[800,700,24],[760,560,26],[600,470,26],[420,440,24]],m:[74,94,128]},
+ {id:'r_fjord',title:'Fjord-Slalom',col:'#5fd6c8',lvl:'Mittel',tod:'dusk',r:12,s:[-240,228,0,18],sy:Math.PI,
+  short:'Slalom im Fjord und unter der roten Brücke durch.',
+  desc:'Knapp über dem Wasser den Fjord hinunter, im Zickzack durch die Tore und unter der Hängebrücke hindurch. Dann an der Südküste entlang zum Flugplatz.',
+  g:[[-240,335,13],[-275,440,13],[-218,530,13],[-300,640,13],[-236,750,13],[-300,860,0,12,19],[-340,980,13],[-272,1100,13],[-380,1255,13],[-620,1290,15],[-860,1210,18],[-980,1020,20],[-1060,850,16]],m:[64,81,110]},
+ {id:'r_canyon',title:'Canyon-Jagd',col:'#ff7a2b',lvl:'Schwer',tod:'day',r:11,s:[1150,-10,30],sy:0,
+  short:'Im Tiefflug durch den Roten Canyon.',
+  desc:'Zwischen roten Felswänden geht es in engen Kurven durch den Canyon nach Norden bis zur Küste. Wer hier zu hoch fliegt, verliert Zeit – wer zu tief fliegt, alles.',
+  g:canyonGates,m:[58,74,100]},
+ {id:'r_gipfel',title:'Gipfelsturm',col:'#c58bff',lvl:'Schwer',tod:'day',r:13,lift:1,s:[-100,-420,22],sy:.12,
+  short:'Vom Falkensee bis auf das Falkenhorn.',
+  desc:'Start über dem Falkensee, vorbei am Wasserfall, über die Hütte und hinauf auf den Gipfel des Falkenhorns. Oben ist die Luft dünn – teile dir die Leistung gut ein.',
+  g:[[-120,-560,12],[-136,-659,22],[-30,-740,20],[110,-830,22],[-60,-905,22],[100,-990,22],[-40,-1080,22],[-130,-1270,22],[-300,-1240,22],[-200,-1185,18]],m:[101,129,175]}];
+// Bodenhöhe für Tore: Überhänge (Kranausleger, Brückendeck) zählen nicht, darunter darf man durch
+const topH=(x,z)=>{let h=Math.max(terrainH(x,z),0,waterLevelAt(x,z));const l=bgrid.get(Math.floor(x/BC)*10007+Math.floor(z/BC));
+ if(l){const c=l.filter(b=>x>=b.x0&&x<=b.x1&&z>=b.z0&&z<=b.z1).sort((a,b)=>(a.y0||0)-(b.y0||0));for(const b of c)if(b.top>h&&((b.y0||0)<=h+8||POLES.some(q=>q.x>=b.x0-2&&q.x<=b.x1+2&&q.z>=b.z0-2&&q.z<=b.z1+2&&q.y1>=b.y0-2)))h=b.top}return treeHit(x,h+5,z)?h+15:h};
+function trackGates(T){if(T.G)return T.G;const src=typeof T.g==='function'?T.g():T.g;
+ const pts=src.map(([x,z,agl,rr,yAbs])=>{const r=rr||T.r;let gh=topH(x,z);for(let a=0;a<8;a++){const s=(r+3)*.75;gh=Math.max(gh,topH(x+Math.cos(a/8*TAU)*s,z+Math.sin(a/8*TAU)*s))}
+  return{p:new V3(x,yAbs!==undefined?yAbs:gh+agl+r*.35,z),r}});
+ const s0=new V3(T.s[0],0,T.s[1]);
+ if(T.lift)for(let pass=0;pass<4;pass++)for(let i=1;i<pts.length;i++){const a=pts[i-1].p,b=pts[i].p;let need=0,at=.5;// Strecke zwischen zwei Toren frei halten
+  for(let k=1;k<24;k++){const t=k/24,x=lerp(a.x,b.x,t),z=lerp(a.z,b.z,t),c=lerp(a.y,b.y,t)-Math.max(topH(x,z),topH(x+7,z),topH(x-7,z),topH(x,z+7),topH(x,z-7))-16;if(-c>need){need=-c;at=t}}
+  if(need>0){if(at>.5)b.y+=need/at;else a.y+=need/(1-at)}}
+
+ pts.forEach((g,i)=>{const a=i?pts[i-1].p:s0,b=i<pts.length-1?pts[i+1].p:g.p;let dx=b.x-a.x,dz=b.z-a.z;if(i===pts.length-1){dx=g.p.x-a.x;dz=g.p.z-a.z}g.yaw=Math.atan2(dx,dz)});
+ T.G=pts;return pts}
+const trackLen=T=>{const G0=trackGates(T);let L=Math.hypot(G0[0].p.x-T.s[0],G0[0].p.z-T.s[1]);for(let i=1;i<G0.length;i++)L+=G0[i].p.distanceTo(G0[i-1].p);return L};
+let GATEG={},CHECK=null;
+function checkTex(){if(CHECK)return CHECK;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');for(let y=0;y<8;y++)for(let x=0;x<8;x++){g.fillStyle=(x+y)%2?'#ffffff':'#111111';g.fillRect(x*8,y*8,8,8)}
+ CHECK=new THREE.CanvasTexture(c);CHECK.wrapS=CHECK.wrapT=THREE.RepeatWrapping;CHECK.repeat.set(3,3);CHECK.magFilter=THREE.NearestFilter;return CHECK}
+function gateMesh(g,fin){const k=g.r.toFixed(1);if(!GATEG[k])GATEG[k]={t:new THREE.TorusGeometry(g.r,.95,8,48),c:new THREE.CircleGeometry(g.r-.7,40)};
+ const o=new THREE.Group();o.position.copy(g.p);o.rotation.y=g.yaw;
+ const ring=new THREE.Mesh(GATEG[k].t,new THREE.MeshBasicMaterial({color:fin?0xffd23f:0xffffff,transparent:true,opacity:.5}));
+ const disc=new THREE.Mesh(GATEG[k].c,new THREE.MeshBasicMaterial(fin?{map:checkTex(),transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}:{color:0xff8a1f,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+ o.add(ring,disc);o.userData={ring,disc,fin};scene.add(o);return o}
+function gateLook(M){M.gates.forEach((g,i)=>{const u=g.m.userData,d=i-M.gi;g.m.visible=d>=0;if(d<0)return;
+ u.ring.material.color.set(u.fin?0xffd23f:d===0?0xff8a1f:0xffffff);u.ring.material.opacity=d===0?1:d===1?.62:.24;u.disc.material.opacity=d===0?(u.fin?.38:.16):0;g.m.scale.setScalar(1)})}
+const _gq=new Q4(),_gq2=new Q4();
+function ghostMake(M){const m=heliModel(curLiv('race'));const gm=new THREE.MeshBasicMaterial({color:0xaef0ff,transparent:true,opacity:.34,depthWrite:false});
+ m.g.traverse(o=>{if(o.isMesh)o.material=gm});m.disc.visible=false;if(m.strobe)m.strobe.visible=false;scene.add(m.g);objs(M,m.g);m.g.visible=false;return{m,d:M.best.gh}}
+function ghostUpdate(M,dt){const gh=M.ghost;if(!gh)return;const d=gh.d,N=d.length/7,k=M.rt/.1,i=Math.floor(k);if(M.cd>0||i>=N-1){gh.m.g.visible=false;return}
+ const f=k-i,a=i*7,b=a+7;gh.m.g.visible=true;gh.m.g.position.set(lerp(d[a],d[b],f)/10,lerp(d[a+1],d[b+1],f)/10,lerp(d[a+2],d[b+2],f)/10);
+ _gq.set(d[a+3],d[a+4],d[a+5],d[a+6]).normalize();_gq2.set(d[b+3],d[b+4],d[b+5],d[b+6]).normalize();gh.m.g.quaternion.copy(_gq).slerp(_gq2,f);gh.m.rotor.rotation.y+=dt*28;gh.m.tail.rotation.x+=dt*110}
+function raceHud(M){const e=$('race');e.className='on';$('rcT').textContent=fmtR(M.rt);$('rcG').textContent=M.gi<M.gates.length?`Tor ${M.gi+1} von ${M.gates.length}`:'Ziel!';
+ const D=$('rcD');if(M.dl&&simT<M.dl.until){D.textContent=M.dl.txt;D.style.color=M.dl.col;D.style.opacity=1}else D.style.opacity=0}
+function raceSetup(M,T){M.gates=trackGates(T).map(g=>({p:g.p,r:g.r,yaw:g.yaw}));M.gates.forEach((g,i)=>{g.m=objs(M,gateMesh(g,i===M.gates.length-1))});
+ M.gi=0;M.cd=3;M.cdL=0;M.rt=0;M.p0=H.pos.clone();M.q0=H.q.clone();M.rec=[];M.sp=[];M.lastA=null;M.vmax=0;M.dl=null;
+ M.best=RACEB[T.id]||null;M.ghost=M.best&&M.best.gh&&M.best.gh.length>=14?ghostMake(M):null;gateLook(M);raceHud(M)}
+function raceUpdate(M,dt,T){const n=M.gates.length,g=M.gates[M.gi];
+ if(M.cd>0){H.pos.copy(M.p0);H.vel.set(0,0,0);H.w.set(0,0,0);H.q.copy(M.q0);const c=Math.ceil(M.cd);
+  if(c!==M.cdL){M.cdL=c;showMsg(String(c),M.ghost?'Der Geist zeigt deine Bestzeit':'Mach dich bereit …',.95,'#ffd23f');beep(587,.12,.2)}
+  M.cd-=dt;if(M.cd<=0){M.cd=0;showMsg('LOS!','',1.1,'#7dff9a');beep(1175,.32,.24)}
+  setObj('Gleich geht es los …');setInfo(M.best?`Bestzeit <b>${fmtR(M.best.t)}</b> · ${MEDN[M.best.md]}`:'Noch keine Bestzeit');setWP(g.p,'Tor 1','#ff8a1f');beam.visible=false;raceHud(M);return}
+ M.rt+=dt;M.vmax=Math.max(M.vmax,H.vel.length());
+ while(M.rec.length/7*.1<=M.rt)M.rec.push(Math.round(H.pos.x*10),Math.round(H.pos.y*10),Math.round(H.pos.z*10),Math.round(H.q.x*1000),Math.round(H.q.y*1000),Math.round(H.q.z*1000),Math.round(H.q.w*1000));
+ ghostUpdate(M,dt);
+ const nv=v2.set(Math.sin(g.yaw),0,Math.cos(g.yaw)),d=v1.copy(H.pos).sub(g.p),al=d.dot(nv),rad=d.addScaledVector(nv,-al).length();
+ if(M.lastA!==null&&M.lastA<0&&al>=0&&rad<g.r+1){M.sp[M.gi]=M.rt;
+  const b=M.best&&M.best.sp&&M.best.sp[M.gi];if(b){const dd=M.rt-b;M.dl={txt:fmtD(dd),col:dd<0?'#7dff9a':'#ff8a7a',until:simT+2.4}}
+  M.gi++;M.lastA=null;beep(M.gi>=n?1318:988,.09,.16);gateLook(M);
+  if(M.gi>=n){M.fin=M.rt;M.win=true;M.endAt=simT+1.2;setWP(null);hint(null);const md=raceMedal(T,M.rt);showMsg('ZIEL!',fmtR(M.rt)+(md?' · '+MEDN[md]:''),2,MEDC[md]||'#fff');raceHud(M);return}}
+ else M.lastA=al;
+ const g2=M.gates[M.gi];g2.m.scale.setScalar(1+.045*Math.sin(simT*6));
+ if(al>12&&rad<160&&hdist(H.pos,g.p)>g.r+4)hint('Tor verpasst – wende und flieg nochmal hindurch!');else hint(null);
+ setWP(g2.p,M.gi===n-1?'Ziel':'Tor '+(M.gi+1),M.gi===n-1?'#ffd23f':'#ff8a1f');beam.visible=false;
+ setObj(M.gi===n-1?'Ab ins Ziel!':'Flieg durch die orangen Tore – so schnell du kannst!');
+ setInfo(`Tempo <b>${Math.round(H.vel.length()*3.6)} km/h</b> · Bestzeit <b>${M.best?fmtR(M.best.t):'–'}</b>`);raceHud(M)}
+function raceMarks(M){const o=[];for(let i=M.gi;i<Math.min(M.gates.length,M.gi+4);i++){const g=M.gates[i];o.push({x:g.p.x,z:g.p.z,c:i===M.gi?'#ff8a1f':i===M.gates.length-1?'#ffd23f':'#ffffff'})}return o}
+function unlockNews(before){return PAINTS.filter(P=>paintOk(P)&&before.indexOf(P.id)<0).map(P=>`Neu im Hangar: Lackierung „${P.name}“`)}
+function raceResult(M,win,text){const T=M.def.race;$('race').className='';
+ if(!win){$('rTitle').textContent='Rennen abgebrochen';$('rTitle').style.color='#ff6b6b';$('rText').textContent=text;$('rCrit').innerHTML='';$('rStars').innerHTML='';$('rRank').style.display='none';
+  $('rStats').innerHTML=[['Geschaffte Tore',M.gi+' von '+M.gates.length],['Zeit',fmtR(M.rt)]].map(s=>`<span>${esc(s[0])}</span><span>${esc(s[1])}</span>`).join('');return true}
+ const t=M.fin,md=raceMedal(T,t),old=RACEB[T.id],nb=!old||t<old.t,pb=PAINTS.filter(paintOk).map(P=>P.id);
+ if(nb){RACEB[T.id]={t:Math.round(t*100)/100,sp:M.sp.map(x=>Math.round(x*100)/100),gh:M.rec,md:Math.max(md,old?old.md:0)};saveRace()}
+ $('rTitle').textContent=nb&&old?'Neue Bestzeit!':'Im Ziel!';$('rTitle').style.color=MEDC[md]==='#8899aa'?'#7dff9a':MEDC[md];
+ $('rText').textContent=`${fmtR(t)} – ${md?MEDN[md]+'-Medaille':'leider keine Medaille'}`;
+ $('rCrit').innerHTML=[3,2,1].map(k=>`<li class="${t<=T.m[3-k]?'ok':''}" style="${t<=T.m[3-k]?'color:'+MEDC[k]:''}">${t<=T.m[3-k]?'★':'☆'} ${MEDN[k]}: unter ${fmtR(T.m[3-k])}</li>`).join('');
+ $('rStats').innerHTML=[['Zeit',fmtR(t)],['Bisherige Bestzeit',old?fmtR(old.t):'–'],...(old?[['Unterschied',fmtD(t-old.t)]]:[]),['Höchsttempo',Math.round(M.vmax*3.6)+' km/h'],['Zustand Hubschrauber',Math.max(0,Math.round(H.health))+' %']].map(s=>`<span>${esc(s[0])}</span><span>${esc(s[1])}</span>`).join('');
+ $('rStars').innerHTML=[0,1,2].map(i=>i<md?`<span style="animation-delay:${.15+i*.22}s;color:${MEDC[md]}">★</span>`:'<i>★</i>').join('');
+ const news=unlockNews(pb);if(nb&&old)news.unshift('Der Geist fliegt ab jetzt deine neue Bestzeit');$('rRank').style.display=news.length?'block':'none';$('rRank').textContent=news.join(' · ');
+ setTimeout(jingle,250);return true}
+const RACES=TRACKS.map(T=>({id:T.id,cat:'Rennen',col:T.col,title:T.title,lv:'race',tod:T.tod,race:T,short:T.short,desc:T.desc,
+ get goals(){return[`Gold unter ${fmtR(T.m[0])} · Silber unter ${fmtR(T.m[1])} · Bronze unter ${fmtR(T.m[2])}`,'Tore in der richtigen Reihenfolge durchfliegen – das nächste leuchtet orange','Deine Bestzeit fliegt als Geist mit']},
+ get meta(){return[T.lvl,{day:'Tag',dusk:'Abend',night:'Nacht'}[T.tod],trackGates(T).length+' Tore',(trackLen(T)/1000).toFixed(1).replace('.',',')+' km']},
+ keys:[['hover','Schwebe-Kollektiv'],['cam','Kamera']],
+ start:()=>{const[x,z,a,yA]=T.s;const y=yA!==undefined?yA:topH(x,z)+a;return{p:new V3(x,0,z),yaw:T.sy,air:{agl:y-terrainH(x,z),spd:0}}},
+ setup(M){raceSetup(M,T)},update(M,dt){raceUpdate(M,dt,T)},marks:M=>raceMarks(M),crit:()=>[],stats:()=>[],result:raceResult,
+ spot(P){const G0=trackGates(T);const c=new V3();G0.forEach(g=>c.add(g.p));c.multiplyScalar(1/G0.length);let r=0;G0.forEach(g=>{r=Math.max(r,hdist(g.p,c))});return P({x:c.x,z:c.z},r*1.25+120,r*.6+90,c.y-20)}}));
+let PREV=null;
+function racePreview(m){if(PREV){scene.remove(PREV);PREV=null}if(!m||!m.race)return;PREV=new THREE.Group();const G0=trackGates(m.race);
+ G0.forEach((g,i)=>{const o=gateMesh(g,i===G0.length-1);scene.remove(o);o.userData.ring.material.opacity=i===0?1:.75;o.userData.ring.material.color.set(i===G0.length-1?0xffd23f:i===0?0xff8a1f:0xffffff);o.scale.setScalar(1.6);PREV.add(o)});
+ const pts=[new V3(m.race.s[0],G0[0].p.y,m.race.s[1])].concat(G0.map(g=>g.p));const lg=new THREE.BufferGeometry().setFromPoints(pts);PREV.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xffd23f,transparent:true,opacity:.7})));scene.add(PREV)}
+
+/* ================= Bereitschaftsdienst: Endlos-Schicht mit Zufallseinsätzen ================= */
+const DKEY='heliEinsatz.dienst.v1';let DUTYB={};try{DUTYB=JSON.parse(localStorage.getItem(DKEY)||'{}')||{}}catch(e){}
+const dutyBest=()=>Object.keys(DUTYB).reduce((a,k)=>Math.max(a,DUTYB[k].s||0),0);
+const fmtP=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const dpick=a=>a[Math.floor(Math.random()*a.length)];
+const CT={patient:{n:'Krankentransport',i:'✚',c:'#ff5a5a'},cargo:{n:'Materiallieferung',i:'▣',c:'#ffb020'},chase:{n:'Verfolgung',i:'◉',c:'#5a9bff'},
+ search:{n:'Vermisstensuche',i:'?',c:'#a98bff'},photo:{n:'Luftbild',i:'◎',c:'#5fd6c8'},hoist:{n:'Seenotrettung',i:'⚓',c:'#ff5a5a'}};
+const dSites=()=>[['an der Berghütte',PADS.hut],['auf der Waldlichtung',PADS.forest],['an der Baustelle',PADS.site],['im Stadion',PADS.stadium],['auf der Bohrinsel',PADS.rig],['am Militärposten',PADS.fob[1]],['auf dem Polizeidach',PADS.police],['auf dem Hochhausdach',PADS.tower],['im Containerhafen',PADS.cont]];
+const dDrops=()=>[['Berghütte',PADS.hut,'zur Berghütte','an der Berghütte'],['Waldlichtung',PADS.forest,'zur Waldlichtung','auf der Waldlichtung'],['Militärposten',PADS.fob[1],'zum Militärposten','am Militärposten'],['Bohrinsel',PADS.rig,'zur Bohrinsel','auf der Bohrinsel'],['Stadion',PADS.stadium,'ins Stadion','im Stadion'],['Baustelle',PADS.site,'zur Baustelle','an der Baustelle']];
+const dAreas=[['im Falkenwald',240,-330],['an der Westküste',-1480,-60],['im Mühlental',-930,-260],['am Nordhang',-620,-700],['am Roten Canyon',1250,-650],['am Seeufer',-330,-420],['auf den Ostfeldern',1320,120],['bei den Windrädern',1380,330]];
+const dSea=[[-560,1600],[120,1430],[1350,1360],[-1850,620],[-1380,1560],[700,1500],[1700,700]];
+function dPerson(C,suit){const p=person(suit);scene.add(p);C.obj.push(p);return p}
+const CALLDEF={
+ patient:{make(M,C){const S=dpick(dSites().filter(s=>hdist(s[1],H.pos)>350));C.nm=S[0];C.A=S[1];C.man=dPerson(C,'#e8742a');C.man.position.set(C.A.x+7,C.A.y,C.A.z+3);
+   C.txt=`Patient ${C.nm} abholen und in die Klinik bringen`;C.par=(hdist(H.pos,C.A)+hdist(C.A,PADS.hosp))/30+32;C.pts=300},
+  up(M,C,dt){if(!C.ph){setWP(C.A,'Patient','#ff5a5a',12);const ok=landedAt(C.A,14,4);C.hold=ok?C.hold+dt:0;setProg(ok?C.hold/2.5:null,'#ff5a5a');
+    setObj(ok?'Patient steigt ein …':`Lande ${C.nm}`);C.man.rotation.y+=dt*(ok?3:0);
+    if(C.hold>=2.5){C.ph=1;C.man.visible=false;H.extraM+=90;setProg(null);showMsg('Patient an Bord','Ab in die Klinik!',2,'#7dff9a');beep(880,.1)}}
+   else{setWP(PADS.hosp,'Klinik','#ff5a5a',10);setObj('Fliege zur Klinik und lande auf dem Dach');if(landedAt(PADS.hosp,10)){H.extraM=Math.max(0,H.extraM-90);return true}}},
+  mk:C=>C.ph?PADS.hosp:C.A},
+ cargo:{make(M,C){const P=dpick([['Containerhafen',PADS.cont,'im Containerhafen'],['Baustelle',PADS.site,'an der Baustelle'],['Flugplatz',{x:-1200,y:14,z:780},'am Flugplatz']]),D=dpick(dDrops().filter(d=>hdist(d[1],P[1])>400));
+   setCargo('box',{x:P[1].x+(P[0]==='Baustelle'?-14:0),z:P[1].z},Math.round(350+Math.random()*250),16);C.bn=D[0];C.B=D[1];C.bto=D[2];C.bat=D[3];
+   C.txt=`Kiste ${P[2]} einhaken und ${C.bto} bringen`;C.par=(hdist(H.pos,P[1])+hdist(P[1],C.B))/24+50;C.pts=450},
+  up(M,C,dt){if(!cargo.on)return false;if(!cargo.att){C.ph=0;setWP(cargo.pos,'Kiste','#ffb020');setObj(`Über der Kiste schweben und einhaken (${bindTxt('hook')})`)}
+   else{if(!C.ph){C.ph=1;showMsg('Eingehakt',`Bring die Kiste ${C.bto}`,2,'#ffb020')}setWP(C.B,C.bn,'#ffb020',12);setObj(`Kiste ${C.bat} sanft absetzen`);
+    if(cargo.gr&&hdist(cargo.pos,C.B)<13){cargo.att=false;showMsg('Abgesetzt','',1.4);return true}}},
+  mk:C=>C.ph?C.B:cargo.pos},
+ chase:{make(M,C){const L=traffic.filter(c=>c.p&&hdist(c.p,H.pos)>250&&hdist(c.p,H.pos)<1500&&c.p.y>-1);C.car=L.length?dpick(L):dpick(traffic);C.prog=0;C.need=18;
+   const mk=new THREE.Mesh(new THREE.ConeGeometry(2.2,5,4),new THREE.MeshBasicMaterial({color:0xff3b3b}));mk.rotation.x=Math.PI;scene.add(mk);C.obj.push(mk);C.mkm=mk;
+   C.txt='Verdächtiges Fahrzeug – finde es und bleib 18 Sekunden dran';C.par=hdist(H.pos,C.car.p)/34+34;C.pts=350},
+  up(M,C,dt){const c=C.car.p;C.mkm.position.set(c.x,c.y+9+Math.sin(simT*5)*.8,c.z);C.mkm.rotation.y+=dt*4;C.mkm.material.color.setHex(Math.floor(simT*4)%2?0xff3b3b:0x3b7bff);
+   setWP(c,'Verdächtiger','#5a9bff');const d=hdist(H.pos,c),ok=d<100&&H.pos.y-c.y<180;C.prog=ok?C.prog+dt:Math.max(0,C.prog-dt*.5);setProg(C.prog/C.need,'#5a9bff');
+   setObj(ok?'Dranbleiben – die Kamera läuft …':'Fahrzeug einholen und innerhalb von 100 m bleiben');return C.prog>=C.need},
+  mk:C=>C.car.p},
+ search:{make(M,C){const A=dpick(dAreas.filter(a=>hdist({x:a[1],z:a[2]},H.pos)>400));C.nm=A[0];C.c=new V3(A[1],0,A[2]);C.c.y=surfH(C.c.x,C.c.z);let p=null;
+   for(let k=0;k<60&&!p;k++){const a=Math.random()*TAU,r=Math.random()*105,x=A[1]+Math.cos(a)*r,z=A[2]+Math.sin(a)*r;if(terrainH(x,z)>waterLevelAt(x,z)+.6&&!bAt(x,z)&&!treeHit(x,terrainH(x,z)+1,z))p=new V3(x,terrainH(x,z),z)}
+   C.pp=p||new V3(A[1],surfH(A[1],A[2]),A[2]);C.man=dPerson(C,'#ff3fa4');C.man.position.copy(C.pp);
+   C.txt=`Wanderer ${C.nm} vermisst – suche im markierten Kreis`;C.par=hdist(H.pos,C.c)/32+42;C.pts=400},
+  up(M,C,dt){setWP(C.c,'Suchgebiet','#a98bff',110);C.man.rotation.y=Math.sin(simT*3)*.6;const d=hdist(H.pos,C.pp);
+   if(d<260&&Math.random()<dt*14)smoke.emit(C.pp.x,C.pp.y+1.6,C.pp.z,R(-.5,.5),R(2.5,4),R(-.5,.5),R(1.5,2.5),2.5,6,1,.45,.1,.55,0,.5);
+   setObj(d<260?'Da steigt Rauch auf! Tief und langsam drüber fliegen':'Suche den Wanderer – flieg tief und langsam durch den Kreis');
+   if(d<32&&H.hagl<90){showMsg('Gefunden!','Die Bergwacht ist verständigt',2,'#7dff9a');return true}},
+  mk:C=>C.c},
+ photo:{make(M,C){const L=MEDALS.filter(m=>hdist(m.p,H.pos)>350);const m=dpick(L.length?L:MEDALS);C.nm=m.name.replace(/^(Unter der|Am|Im|Über dem|Gipfel des) /,'');C.P=m.p;C.hold=0;
+   C.txt=`Luftbild für die Inselzeitung: ${m.name}`;C.par=hdist(H.pos,C.P)/34+22;C.pts=250},
+  up(M,C,dt){setWP(C.P,'Motiv','#5fd6c8');const d=H.pos.distanceTo(C.P),ok=d<95&&H.vel.length()<12;C.hold=ok?C.hold+dt:Math.max(0,C.hold-dt);setProg(C.hold/2.5,'#5fd6c8');
+   setObj(ok?'Ruhig halten – Foto wird gemacht …':`Fliege zum Motiv (${C.nm}) und halte kurz still`);
+   if(C.hold>=2.5){showMsg('Klick!','Foto im Kasten',1.6,'#5fd6c8');beep(1568,.05,.2);return true}},
+  mk:C=>C.P},
+ hoist:{make(M,C){const s=dpick(dSea.filter(p=>terrainH(p[0],p[1])<-3&&hdist({x:p[0],z:p[1]},H.pos)>300));C.tgt=new V3(s[0],-.2,s[1]);C.man=dPerson(C,'#ff8a1a');C.S={};
+   C.txt='Schwimmer in Seenot – mit der Winde retten und in die Klinik bringen';C.par=(hdist(H.pos,C.tgt)+hdist(C.tgt,PADS.hosp))/32+62;C.pts=600},
+  up(M,C,dt){if(C.S.hs!=='done'){C.man.position.set(C.tgt.x,-1.3+Math.sin(simT*1.5)*.3,C.tgt.z);setWP(C.tgt,'Schwimmer','#ff5a5a');
+    hoistTask(C.S,dt,C.tgt,{approach:'Fliege zum Schwimmer im Meer',onPick:()=>{C.man.visible=false}});M.hov=C.S.hov}
+   else{M.hov=null;setProg(null);hint(null);setWP(PADS.hosp,'Klinik','#ff5a5a',10);setObj('Bring den Geretteten in die Klinik');if(landedAt(PADS.hosp,10)){H.extraM=0;return true}}},
+  mk:C=>C.S.hs==='done'?PADS.hosp:C.tgt}};
+function dutyHud(M){const e=$('race');e.className='on duty';const lo=M.clock<30;$('rcT').textContent=fmtT(Math.ceil(M.clock));$('rcT').style.color=lo&&Math.floor(simT*2)%2?'#ff6b6b':'';
+ $('rcG').innerHTML=`<b>${fmtP(M.score)}</b> Punkte${M.combo>1?` · Kombo <b>×${M.combo}</b>`:''}`;const D=$('rcD');if(M.dl&&simT<M.dl.until){D.textContent=M.dl.txt;D.style.color=M.dl.col;D.style.opacity=1}else D.style.opacity=0}
+function dutyClear(M){const C=M.C;if(!C)return;C.obj.forEach(o=>scene.remove(o));if(C.type==='cargo')clearCargo();if(C.type==='hoist'){stopHoist();H.extraM=0}if(C.type==='patient'&&C.ph)H.extraM=Math.max(0,H.extraM-90);
+ M.hov=null;setProg(null);hint(null);setWP(null);M.C=null}
+function dutyNew(M){const night=M.def.duty.night;let types=['patient','cargo','chase','search','photo','hoist'].filter(t=>t!==M.lastType&&!(night&&t==='photo'));if(!M.nc)types=['patient'];
+ const type=dpick(types);const C={type,t:0,ph:0,hold:0,obj:[]};M.C=C;CALLDEF[type].make(M,C);C.bonus=Math.round(C.par*.7+10);M.lastType=type;M.nc++;
+ showMsg(`Notruf: ${CT[type].n}`,C.txt,3.4,CT[type].c);beep(740,.09,.18);setTimeout(()=>beep(988,.12,.18),130)}
+function dutyDone(M){const C=M.C,fast=C.t<=C.par,pts=Math.round((C.pts+Math.max(0,C.par-C.t)*8)*M.combo*(M.def.duty.night?1.5:1)/10)*10;
+ M.score+=pts;M.clock+=C.bonus;M.done.push({type:C.type,pts,t:C.t});M.dl={txt:`+${fmtP(pts)}`,col:'#7dff9a',until:simT+2.6};
+ showMsg(fast?'Schnell erledigt!':'Erledigt!',`+${fmtP(pts)} Punkte · +${C.bonus} s Schichtzeit${fast&&M.combo<5?' · Kombo ×'+(M.combo+1):''}`,2.6,'#7dff9a');jingle();
+ M.combo=fast?Math.min(5,M.combo+1):1;M.maxCombo=Math.max(M.maxCombo,M.combo);dutyClear(M);M.wait=3}
+function dutySetup(M){M.clock=150;M.score=0;M.combo=1;M.maxCombo=1;M.done=[];M.nc=0;M.lastType=null;M.C=null;M.wait=2.2;M.dl=null;M.best=DUTYB[M.def.id]||null;dutyHud(M)}
+function dutyUpdate(M,dt){M.clock-=dt;if(M.clock<=0){M.clock=0;dutyHud(M);dutyClear(M);M.win=true;M.endAt=simT+1.2;showMsg('Schichtende!',`${fmtP(M.score)} Punkte`,2.4,'#ffd23f');return}
+ if(!M.C){M.wait-=dt;setObj('Bereitschaft – warte auf den nächsten Notruf …');setInfo(`Rekord <b>${M.best?fmtP(M.best.s):'–'}</b> · Einsätze <b>${M.done.length}</b>`);if(M.wait<=0)dutyNew(M);dutyHud(M);return}
+ const C=M.C;C.t+=dt;if(CALLDEF[C.type].up(M,C,dt)){dutyDone(M);dutyHud(M);return}
+ const tp=CALLDEF[C.type].mk(C),left=C.par-C.t;
+ setInfo(`${CT[C.type].i} ${CT[C.type].n} · Zeitziel <b style="color:${left<0?'#ff8a7a':'#7dff9a'}">${left<0?'−':''}${fmtT(Math.abs(Math.ceil(left)))}</b> · <b>${Math.round(hdist(H.pos,tp))} m</b> · ${esc(bindTxt('fire'))} = ablehnen`);dutyHud(M)}
+function dutySkip(M){if(!M.C||M.C.t<1||M.endAt)return;dutyClear(M);M.clock=Math.max(1,M.clock-15);M.combo=1;M.wait=2;showMsg('Einsatz abgelehnt','−15 s Schichtzeit',2,'#ff8a7a');beep(330,.2,.15)}
+function dutyMarks(M){const o=[{x:PADS.hosp.x,z:PADS.hosp.z,c:'#ff5a5a',sq:1}];if(M.C){const p=CALLDEF[M.C.type].mk(M.C);o.push({x:p.x,z:p.z,c:CT[M.C.type].c})}return o}
+function dutyAim(M){const C=M.C;if(!C)return null;if(C.type==='chase')return C.car.p;if(C.type==='search'&&hdist(H.pos,C.pp)<300)return C.pp;return null}
+const dutyStars=s=>s>=7000?3:s>=3500?2:s>=1200?1:0;
+function dutyResult(M,win,text){$('race').className='';dutyClear(M);const old=DUTYB[M.def.id],nb=M.score>0&&(!old||M.score>old.s),pb=PAINTS.filter(paintOk).map(P=>P.id),st=dutyStars(M.score);
+ if(nb){DUTYB[M.def.id]={s:M.score,n:M.done.length};try{localStorage.setItem(DKEY,JSON.stringify(DUTYB))}catch(e){}}
+ $('rTitle').textContent=nb&&old?'Neuer Rekord!':win?'Schicht geschafft!':'Schicht vorzeitig beendet';$('rTitle').style.color=win||nb?'#7dff9a':'#ff6b6b';
+ $('rText').textContent=(win?'':text+' ')+`${fmtP(M.score)} Punkte in ${M.done.length} ${M.done.length===1?'Einsatz':'Einsätzen'}`;
+ $('rCrit').innerHTML=M.done.slice(-6).map(d=>`<li class="ok">${CT[d.type].i} ${CT[d.type].n} · ${fmtT(d.t)} · +${fmtP(d.pts)}</li>`).join('')||'<li>Kein Einsatz abgeschlossen</li>';
+ $('rStats').innerHTML=[['Punkte',fmtP(M.score)],['Einsätze',String(M.done.length)],['Beste Kombo','×'+M.maxCombo],['Bisheriger Rekord',old?fmtP(old.s):'–'],['Schichtdauer',fmtT(M.t)]].map(s=>`<span>${esc(s[0])}</span><span>${esc(s[1])}</span>`).join('');
+ $('rStars').innerHTML=[0,1,2].map(i=>i<st?`<span style="animation-delay:${.15+i*.22}s">★</span>`:'<i>★</i>').join('');
+ const news=unlockNews(pb);$('rRank').style.display=news.length?'block':'none';$('rRank').textContent=news.join(' · ');if(M.score>0)setTimeout(jingle,250);return true}
+const DUTY=[{id:'d_tag',title:'Tagschicht',tod:'day',night:false,col:'#ffd23f',short:'Notrufe am laufenden Band – bei Tageslicht.',
+  desc:'Du hast Bereitschaft. Über Funk kommen Notrufe aus der ganzen Insel: Patienten, Lieferungen, Verfolgungen, Vermisste, Seenot und Luftbilder. Jeder erledigte Einsatz bringt Punkte und Schichtzeit. Wer unter dem Zeitziel bleibt, steigert die Kombo bis ×5.'},
+ {id:'d_nacht',title:'Nachtschicht',tod:'night',night:true,col:'#7b6bff',short:'Dieselben Notrufe – aber im Dunkeln. 1,5-fache Punkte.',
+  desc:'Wie die Tagschicht, nur bei Nacht: Der Suchscheinwerfer richtet sich bei Verfolgungen und Suchen von selbst aus. Dafür gibt es 1,5-fache Punkte. Wie lange hältst du durch?'}]
+ .map(D=>({id:D.id,cat:'Bereitschaft',col:D.col,title:D.title,lv:'duty',tod:D.tod,duty:D,short:D.short,desc:D.desc,
+  goals:['Notrufe erledigen: Punkte und Extra-Schichtzeit','Unter dem Zeitziel bleiben – die Kombo steigt bis ×5',`Einsatz ablehnen mit {fire}: kostet 15 s`,'Die Schicht endet, wenn die Uhr abläuft'],
+  get meta(){return[{day:'Tag',night:'Nacht'}[D.tod],'Endlos','Rekord: '+(DUTYB[D.id]?fmtP(DUTYB[D.id].s):'–')]},
+  keys:[['hook','Last ein-/ausklinken'],['fire','Einsatz ablehnen'],['light','Scheinwerfer'],['cam','Kamera']],
+  start:()=>({p:new V3(PADS.base[2].x,0,PADS.base[2].z),yaw:Math.PI/2,air:{agl:30,spd:0}}),
+  setup:dutySetup,update:dutyUpdate,marks:dutyMarks,crit:()=>[],stats:()=>[],result:dutyResult,onF:dutySkip,aimSpot:dutyAim,spot:P=>P(PADS.base[2],260,120)}));
+const XDEFS=RACES.concat(DUTY),defOf=id=>MISSIONS.find(m=>m.id===id)||XDEFS.find(m=>m.id===id);
 /* ================= Einsatzorte berechnen ================= */
 let SEARCH,CLIMB,ACC,FIRES0;
 function tent(x,z){const B=new Builder();const y=terrainH(x,z)-.2;B.add(GRoof,0,0,0,'#6f7448',0,5,6,7);B.add(GB,0,-.05,0,'#4d5440',0,5.2,.1,7.2);const m=B.mesh();m.position.set(x,y,z);m.rotation.y=R(0,3);scene.add(m);return m}
@@ -2054,7 +2331,7 @@ function buildHeli(lvName){if(H.model)scene.remove(H.model.g);H.lv=curLiv(lvName
  else spot=null;if(spotCone)spotCone.visible=!!spot}
 function cleanMission(){if(M&&M.obj)M.obj.forEach(o=>scene.remove(o));for(const s of shots)scene.remove(s.m);shots.length=0;if(smoke){smoke.n=0;glow.n=0}clearCargo();stopHoist();hint(null);setWP(null);setFlir(false);debris.length=0}
 function startMission(id){
- const def=MISSIONS.find(m=>m.id===id);selId=id;cleanMission();applyType();musStop();if(menuMark)menuMark.visible=false;
+ const def=defOf(id);selId=id;cleanMission();racePreview(null);$('race').className='';applyType();musStop();if(menuMark)menuMark.visible=false;
  applyTOD(def.tod);buildHeli(def.lv);
  const st=def.start();
  Object.assign(H,{crashWhy:'',hold:null,altT:null,col:0,sx:0,sy:0,pd:0,B1:0,A1:0,utr:0,th0:.02,bLon:0,bLat:0,vi:0,health:100,crashed:false,grounded:true,gload:1,vrs:0,rbs:0,ropeT:0,eng:true,extraM:0,iB:0,iA:0,iR:0,vsCmd:0,trB:0,trA:0,trP:0,touchV:0,colTarget:null,ge:1});
@@ -2073,7 +2350,8 @@ function startMission(id){
  setState('play');if(!st.air)showMsg('Rotor läuft hoch …','Warte, bis die Drehzahl 100 % erreicht',3);
  canvas.focus()}
 function endMission(win,text){if(state!=='play')return;setState('end');
- const m=M,def=m.def;$('rTitle').textContent=win?'Einsatz erfolgreich':'Einsatz gescheitert';$('rTitle').style.color=win?'#7dff9a':'#ff6b6b';
+ const m=M,def=m.def;if(def.result&&def.result(m,win,text)){$('result').classList.add('on');setTimeout(()=>$('rAgain').focus(),50);return}
+ $('rTitle').textContent=win?'Einsatz erfolgreich':'Einsatz gescheitert';$('rTitle').style.color=win?'#7dff9a':'#ff6b6b';
  $('rText').textContent=text;
  const crit=win?def.crit(m):[];const st=win?1+crit.filter(c=>c[1]).length:0;
  $('rCrit').innerHTML=crit.map(c=>`<li class="${c[1]?'ok':''}">${c[1]?'★':'☆'} ${esc(c[0])}</li>`).join('');
@@ -2342,11 +2620,11 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000
   m.rotor.rotation.y+=H.om*dt*.85;m.rotor.rotation.x=-H.bLon*.6;m.rotor.rotation.z=-H.bLat*.6;m.tail.rotation.x+=H.om*dt*4;m.disc.material.opacity=sstep(.35,.9,rn)*.16;m.rotor.children[0].visible=rn<.55||!m.disc.visible;
   m.strobe.visible=Math.floor(performance.now()/120)%9===0}
  if(cargo.on&&cargo.mesh){cargo.mesh.position.copy(cargo.pos);
-  if(cargo.att&&!cargo.gr){const d=v1.copy(H.pos).sub(cargo.pos).normalize();_q.setFromUnitVectors(YAX,v2.copy(d).lerp(YAX,.4).normalize());FW.set(0,0,-1).applyQuaternion(H.q);cargo.yaw+=wrapA(Math.atan2(-FW.x,-FW.z)-cargo.yaw)*Math.min(1,dt*.6);
+  if(cargo.att&&!cargo.gr){const k=(CROPE.n-4)*3,d=CROPE.ok?v1.set(CROPE.x[k]-cargo.pos.x,CROPE.x[k+1]-cargo.pos.y,CROPE.x[k+2]-cargo.pos.z).normalize():v1.copy(H.pos).sub(cargo.pos).normalize();_q.setFromUnitVectors(YAX,v2.copy(d).lerp(YAX,.4).normalize());FW.set(0,0,-1).applyQuaternion(H.q);cargo.yaw+=wrapA(Math.atan2(-FW.x,-FW.z)-cargo.yaw)*Math.min(1,dt*.6);
    cargo.mesh.quaternion.copy(_q).multiply(new Q4().setFromAxisAngle(YAX,cargo.yaw))}else cargo.mesh.quaternion.setFromAxisAngle(YAX,cargo.yaw);
   if(cargo.mesh.userData.w)cargo.mesh.userData.w.visible=cargo.water>30}
  updateRope();
- if(hoist.on&&hoistMan){hoistMan.position.set(hoist.pos.x,hoist.pos.y-1.2,hoist.pos.z);hoistMan.rotation.y+=dt*.3;hoistMan.scale.setScalar(1);const a=bodyToWorld([1.75,.85,-.6],v1).add(H.pos);const p=hoistLine.geometry.attributes.position;p.setXYZ(0,a.x,a.y,a.z);p.setXYZ(1,hoist.pos.x,hoist.pos.y+.6,hoist.pos.z);p.needsUpdate=true;hoistLine.visible=true;hoistLine.geometry.computeBoundingSphere()}
+ if(hoist.on&&hoistMan){hoistMan.position.set(hoist.pos.x,hoist.pos.y-1.2,hoist.pos.z);hoistMan.rotation.y+=dt*.3;hoistMan.scale.setScalar(1);}
  if(spot){const tgt=M&&M.def.aimSpot&&state!=='menu'?M.def.aimSpot(M):null;const on=spotOn&&state!=='menu'&&!H.crashed&&curTod!=='day';spot.intensity=on?5:0;
   bodyToWorld([0,-1.2,-2.7],v1).add(H.pos);if(tgt&&tgt.distanceTo(v1)<500)spot.target.position.lerp(tgt,.2);else{v2.set(0,-.8,-1).normalize().applyQuaternion(H.q).multiplyScalar(90).add(v1);v2.y=Math.min(v2.y,groundH(v2.x,v2.z));spot.target.position.lerp(v2,.2)}
   spot.target.updateMatrixWorld();spotCone.visible=on&&!flir;if(spotCone.visible){const L=Math.min(v1.distanceTo(spot.target.position),500);spotCone.position.copy(v1);spotCone.lookAt(spot.target.position);spotCone.scale.set(L*.13,L*.13,L)}}
@@ -2357,11 +2635,19 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000
  audioUpdate();
  const sc=renderer.domElement.height/(2*Math.tan(camera.fov*D2R/2));smoke.u.scale.value=glow.u.scale.value=sc;
  if(state!=='loading')render()}
-function updateRope(){if(!rope)return;const show=cargo.on&&(cargo.att||(M&&M.def.lv&&LIV[M.def.lv].hook))&&state!=='menu'&&!H.crashed;rope.visible=hookMesh.visible=show;if(!show)return;
- const a=bodyToWorld([0,-1.35,.2],v1).add(H.pos);const pos=rope.geometry.attributes.position;
- let b;if(cargo.att)b=v2.copy(cargo.pos).add(v3.set(0,cargo.half,0));else{b=v2.copy(a);b.y=Math.max(a.y-cargo.L,groundH(a.x,a.z)+.3)}
- const d=a.distanceTo(b),sag=cargo.att&&d<cargo.L?Math.sqrt(Math.max(0,cargo.L*cargo.L-d*d))*.45:0;
- for(let i=0;i<=10;i++){const t=i/10;pos.setXYZ(i,lerp(a.x,b.x,t),lerp(a.y,b.y,t)-sag*4*t*(1-t),lerp(a.z,b.z,t))}pos.needsUpdate=true;rope.geometry.computeBoundingSphere();hookMesh.position.copy(b)}
+const _rm=new THREE.Matrix4(),_rq=new Q4(),_rs=new V3(),_rp=new V3(),_rd=new V3(),ZAX=new V3(0,0,1);
+function drawRope(R,line,seg,a,b){const P=line.geometry.attributes.position,x=R.x,n=R.n;
+ for(let i=0;i<n;i++){const k=i*3;if(i===0)P.setXYZ(0,a.x,a.y,a.z);else if(i===n-1&&b)P.setXYZ(i,b.x,b.y,b.z);else P.setXYZ(i,x[k],x[k+1],x[k+2])}
+ P.needsUpdate=true;line.geometry.computeBoundingSphere();const th=seg.userData.th;
+ for(let i=0;i<n-1;i++){_rp.set(P.getX(i),P.getY(i),P.getZ(i));_rd.set(P.getX(i+1),P.getY(i+1),P.getZ(i+1)).sub(_rp);const l=_rd.length();
+  if(l>1e-5)_rq.setFromUnitVectors(ZAX,_rd.multiplyScalar(1/l));_rs.set(th,th,l+th);_rp.addScaledVector(_rd,l*.5);_rm.compose(_rp,_rq,_rs);seg.setMatrixAt(i,_rm)}
+ seg.instanceMatrix.needsUpdate=true}
+function updateRope(){if(!rope)return;const show=CROPE.ok&&cargo.on&&state!=='menu'&&!H.crashed;rope.visible=hookMesh.visible=ropeSeg.visible=show;
+ if(show){drawRope(CROPE,rope,ropeSeg,bodyToWorld([0,-1.35,.2],v1).add(H.pos),cargo.att?v2.set(cargo.pos.x,cargo.pos.y+cargo.half,cargo.pos.z):null);
+  const P=rope.geometry.attributes.position,k=CROPE.n-1;hookMesh.position.set(P.getX(k),P.getY(k),P.getZ(k));
+  v3.set(P.getX(k-1),P.getY(k-1),P.getZ(k-1)).sub(hookMesh.position);if(v3.lengthSq()>1e-6)hookMesh.quaternion.slerp(_rq.setFromUnitVectors(YAX,v3.normalize()),.5)}
+ const hs=hoist.on&&HROPE.ok&&state!=='menu';hoistLine.visible=hoistSeg.visible=hs;
+ if(hs)drawRope(HROPE,hoistLine,hoistSeg,bodyToWorld([1.75,.85,-.6],v1).add(H.pos),v2.set(hoist.pos.x,hoist.pos.y+.6,hoist.pos.z))}
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')setState('paused')});
@@ -2373,7 +2659,8 @@ const TYPES=[
  {id:'falke',name:'Falke',desc:'Der Allrounder für jeden Einsatz.',k:{m:1,I:1,P:1,Kb:1,tr:1,Ir:1,cd:1},sc:1,st:[3,3,3,3],need:0},
  {id:'bueffel',name:'Büffel',desc:'Schwer und kräftig – träge, aber ein echter Lastesel.',k:{m:1.35,I:1.7,P:1.6,Kb:1.3,tr:1.5,Ir:1.5,cd:1.12},sc:1.12,st:[2,2,5,5],need:12}];
 const PAINTS=[{id:'std',name:'Klassik',a:'#2a5d8f',b:'#f2f2f0'},{id:'rot',name:'Feuerrot',a:'#ff3b30',b:'#ffffff'},{id:'ozean',name:'Ozean',a:'#1982c4',b:'#ffca3a'},{id:'limette',name:'Limette',a:'#8ac926',b:'#1d3557'},
- {id:'bonbon',name:'Bonbon',a:'#ff70a6',b:'#ffffff'},{id:'nacht',name:'Mitternacht',a:'#2b2d5c',b:'#ff006e'},{id:'tiger',name:'Tiger',a:'#ff9f1c',b:'#1d1d1d',need:{stars:15}},{id:'gold',name:'Gold',a:'#ffcc33',b:'#3a2a00',need:{med:8}}];
+ {id:'bonbon',name:'Bonbon',a:'#ff70a6',b:'#ffffff'},{id:'nacht',name:'Mitternacht',a:'#2b2d5c',b:'#ff006e'},{id:'tiger',name:'Tiger',a:'#ff9f1c',b:'#1d1d1d',need:{stars:15}},{id:'gold',name:'Gold',a:'#ffcc33',b:'#3a2a00',need:{med:8}},
+ {id:'flagge',name:'Zielflagge',a:'#1d1d1d',b:'#ffffff',need:{gold:2}},{id:'blau',name:'Blaulicht',a:'#1f5fd6',b:'#ffd23f',need:{score:5000}}];
 const PKEY='heliEinsatz.profil.v1';let PROF={type:'falke',paint:'std',music:true};
 try{Object.assign(PROF,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
 const saveProf=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROF))}catch(e){}};
@@ -2381,10 +2668,11 @@ const MKEY='heliEinsatz.medaillen.v1';let MED={};try{MED=JSON.parse(localStorage
 const totStars=()=>Object.values(STARS).reduce((a,b)=>a+b,0),medCount=()=>Object.keys(MED).length;
 const RANKS=[[0,'Flugschüler'],[4,'Pilot'],[10,'Einsatzpilot'],[17,'Staffelführer'],[24,'Fliegerass'],[30,'Legende']];
 function rankOf(s){let r=0;RANKS.forEach((x,i)=>{if(s>=x[0])r=i});return r}
-const typeOk=T=>totStars()>=T.need,paintOk=P=>!P.need||(P.need.stars?totStars()>=P.need.stars:medCount()>=P.need.med);
+const typeOk=T=>totStars()>=T.need,paintOk=P=>!P.need||(P.need.stars?totStars()>=P.need.stars:P.need.med?medCount()>=P.need.med:P.need.gold?goldCount()>=P.need.gold:dutyBest()>=P.need.score);
+const needTxt=P=>P.need.stars?` – ab ${P.need.stars} Sternen`:P.need.med?` – ab ${P.need.med} Medaillen`:P.need.gold?` – ab ${P.need.gold} Gold-Medaillen im Rennen`:` – ab ${fmtP(P.need.score)} Punkten im Bereitschaftsdienst`;
 const curType=()=>{const T=TYPES.find(t=>t.id===PROF.type);return T&&typeOk(T)?T:TYPES[1]};
 function applyType(){const k=curType().k;HP.m=HP0.m*k.m;HP.I.copy(HP0.I).multiplyScalar(k.I);HP.Pmax=HP0.Pmax*k.P;HP.Kb=HP0.Kb*k.Kb;HP.trMax=HP0.trMax*k.tr;HP.Ir=HP0.Ir*k.Ir;HP.Cd0=HP0.Cd0*k.cd}
-function curLiv(lv){const base=LIV[lv],P=PAINTS.find(p=>p.id===PROF.paint);if((lv==='school'||lv==='civil')&&P&&P.id!=='std'&&paintOk(P))return Object.assign({},base,{body:P.a,stripe:P.b,acc:'#1d1d2b'});return base}
+function curLiv(lv){const base=LIV[lv],P=PAINTS.find(p=>p.id===PROF.paint);if((lv==='school'||lv==='civil'||lv==='race')&&P&&P.id!=='std'&&paintOk(P))return Object.assign({},base,{body:P.a,stripe:P.b,acc:'#1d1d2b'});return base}
 
 /* ================= Medaillen (Freiflug) ================= */
 let MEDALS=[];
@@ -2444,7 +2732,9 @@ function ui(kind){if(!AU.ctx||!soundOn)return;const t=AU.ctx.currentTime,m=AU.ma
 const CATS=['Ausbildung','Polizei','Rettung','Transport','Feuerwehr','Militär','Freiflug'];
 const CICON={Ausbildung:'M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3Z',Polizei:'M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9L12 2Z',
  Rettung:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z',Transport:'M11 2h2v4h-2V2ZM4 9h16l-2 12H6L4 9Zm4 2v8h2v-8H8Zm6 0v8h2v-8h-2ZM7 6h10v2H7V6Z',Feuerwehr:'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9.5Z',
- 'Militär':'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',Freiflug:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.2 5.8-2.6 5.8-5.8 2.6 2.6-5.8 5.8-2.6Z'};
+ 'Militär':'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',Freiflug:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.2 5.8-2.6 5.8-5.8 2.6 2.6-5.8 5.8-2.6Z',
+ Rennen:'M5 2h2v20H5V2Zm3 1h12l-2.5 4.5L20 12H8V3Zm2 2v2h2V5h-2Zm4 0v2h2V5h-2Zm-2 2v2h2V7h-2Zm-2 2v2h2V9h-2Zm4 0v2h2V9h-2Z',
+ Bereitschaft:'M7 14a5 5 0 0 1 10 0v4H7v-4Zm-2 5h14v3H5v-3ZM11 2h2v4h-2V2ZM3.8 5.2l1.4-1.4 2.5 2.5-1.4 1.4-2.5-2.5Zm14.6-1.4 1.4 1.4-2.5 2.5-1.4-1.4 2.5-2.5Z'};
 const icon=c=>`<svg viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="${CICON[c]||CICON.Freiflug}"/></svg>`;
 const TIPS=['Tipp: Mit der Schwebe-Taste ({hover}) springt das Kollektiv auf Schwebeflug-Leistung.','Tipp: Klick auf den Hubschrauber – er kann Kunststücke!','Tipp: In der Flugschule lernst du alles, was du für die Einsätze brauchst.','Tipp: Der Inselfunk unten rechts meldet, was auf der Insel los ist. „Live ansehen“ fliegt die Kamera hin.','Tipp: Unter „Einsätze“ zeigt die Inselkarte alle Einsatzorte – mit der Taste M schaltest du um.','Tipp: Sterne bringen dich im Rang nach oben – ab 12 Sternen wartet der Büffel im Hangar.',
  'Tipp: Im Freiflug hängen 12 goldene Medaillen an den Wahrzeichen der Insel.','Tipp: Unter der roten Hängebrücke ist mehr Platz, als man denkt …','Tipp: Hohe Berge, dünne Luft – oben hat das Triebwerk weniger Reserve.','Tipp: Wenn der Motor ausfällt: Kollektiv sofort runter, dann kurz vor dem Boden abfangen.','Tipp: Mit {cam} wechselst du die Kamera – „Blick nach unten“ hilft bei Lasten.'];
@@ -2455,36 +2745,43 @@ function menuMarkInit(){const g=new THREE.Group();const beamM=new THREE.Mesh(new
 function bestView(S){let best=0,bs=-1e9;for(let tr=0;tr<4&&bs<18;tr++){if(tr)S.h+=60;best=0;bs=-1e9;
   for(let i=0;i<24;i++){const a=i/24*Math.PI*2;let c=1e9;for(let k=1;k<=12;k++){const t=k/12;c=Math.min(c,S.p.y+12+(S.h-12)*t-surfH(S.p.x+Math.sin(a)*S.r*t,S.p.z+Math.cos(a)*S.r*t))}
    c+=6*Math.cos(a-2.4);if(c>bs){bs=c;best=a}}}S.a0=best;return S}
-function missionSpot(m){const P=(v,r,h,y)=>bestView({p:new V3(v.x,y!==undefined?y:v.y!==undefined?v.y:groundH(v.x,v.z),v.z),r,h});
+function missionSpot(m){const P=(v,r,h,y)=>bestView({p:new V3(v.x,y!==undefined?y:v.y!==undefined?v.y:groundH(v.x,v.z),v.z),r,h});if(m.spot)return m.spot(P);
  switch(m.id){case'school':return P(PADS.base[0],170,75);case'engine':return P({x:-1075,z:800},430,230);case'police':return P(PADS.police,250,130);case'search':return P(SEARCH.c,520,300,terrainH(SEARCH.c.x,SEARCH.c.z));
   case'mountain':return P(CLIMB,430,170);case'sea':return P({x:-560,z:1600},240,95,0);case'crash':return P(ACC,170,80);case'container':return P(PADS.cont,270,140);case'hut':return P(PADS.hut,230,110);
   case'fire':return P({x:FIRES0[0][0],z:FIRES0[0][1]},330,180);case'military':return P(PL.camp,400,230);default:return P({x:0,z:150},2600,1500,0)}}
 function renderTop(){const s=totStars(),r=rankOf(s);$('rankChip').innerHTML=`<span class="rk">${'<i></i>'.repeat(r+1)}</span>${esc(RANKS[r][1])}`;
  $('total').innerHTML=`★ <b>${s}</b> / ${(MISSIONS.length-1)*3}`;$('medChip').innerHTML=`● <b>${medCount()}</b> / ${MEDALS.length}`;$('musBtn').textContent=PROF.music?'♪ An':'♪ Aus';
- $('navMiss').textContent=`${MISSIONS.length-1} Missionen · ${s} von ${(MISSIONS.length-1)*3} Sternen`;$('navFree').textContent=`Medaillen: ${medCount()} von ${MEDALS.length}`;$('navHangar').textContent=`${curType().name} · ${(PAINTS.find(p=>p.id===PROF.paint)||PAINTS[0]).name}`}
+ $('navMiss').textContent=`${MISSIONS.length-1} Missionen · ${s} von ${(MISSIONS.length-1)*3} Sternen`;$('navFree').textContent=`Medaillen: ${medCount()} von ${MEDALS.length}`;$('navRace').textContent=`${goldCount()} von ${RACES.length} Gold`;$('navDuty').textContent=dutyBest()?`Rekord: ${fmtP(dutyBest())}`:'Endlos-Schicht';$('navHangar').textContent=`${curType().name} · ${(PAINTS.find(p=>p.id===PROF.paint)||PAINTS[0]).name}`}
 function renderAssist(){document.querySelectorAll('.aseg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===ASSIST)));document.querySelectorAll('.adesc').forEach(p=>p.textContent=ADESC[ASSIST]);try{localStorage.setItem('heliEinsatz.hilfe',ASSIST)}catch(e){}}
-function renderMissions(){$('filters').innerHTML=['Alle',...CATS.filter(c=>c!=='Freiflug')].map(c=>`<button data-f="${c}" aria-pressed="${c===filt}">${esc(c)}</button>`).join('');
+let LIST='miss';const LSEL={miss:'school',race:'r_hafen',duty:'d_tag'};const mapV=()=>scr==='miss'&&mapOn&&LIST==='miss';
+function cardX(m){let st;if(m.race){const b=RACEB[m.id];st=b?`<span class="st" style="color:${MEDC[b.md]}">${b.md?'● '+MEDN[b.md]+' · ':''}${fmtR(b.t)}</span>`:'<span class="st"><i>noch keine Zeit</i></span>'}
+ else{const b=DUTYB[m.id];st=`<span class="st">${b?'Rekord '+fmtP(b.s):'<i>noch kein Rekord</i>'}</span>`}
+ return`<button class="mc" data-id="${m.id}" style="--mcol:${m.col}" aria-pressed="${m.id===selId}"><span class="ic">${icon(m.cat)}</span><span class="tt">${esc(m.title)}</span><span class="sh">${esc(m.short)}</span>${st}</button>`}
+function renderMissions(){const lm=LIST==='miss';$('filters').style.display=lm?'':'none';$('vseg').style.display=lm?'':'none';$('missH').textContent=LIST==='race'?'Rennen':LIST==='duty'?'Bereitschaftsdienst':'Einsätze';
+ $('miss').classList.toggle('xl',!lm);if(!lm){$('mlist').innerHTML=(LIST==='race'?RACES:DUTY).map(cardX).join('');return}
+ $('filters').innerHTML=['Alle',...CATS.filter(c=>c!=='Freiflug')].map(c=>`<button data-f="${c}" aria-pressed="${c===filt}">${esc(c)}</button>`).join('');
  const ms=MISSIONS.filter(m=>filt==='Alle'||m.cat===filt);
  $('mlist').innerHTML=ms.map(m=>{const s=STARS[m.id]||0;return`<button class="mc" data-id="${m.id}" style="--mcol:${m.col}" aria-pressed="${m.id===selId}"><span class="ic">${icon(m.cat)}</span><span class="tt">${esc(m.title)}</span><span class="sh">${esc(m.short)}</span>${m.id!=='free'?`<span class="st" aria-label="${s} von 3 Sternen">${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></span>`:'<span class="st">● Medaillen</span>'}${m.id!=='free'&&STARS[m.id]===undefined?'<span class="new">NEU</span>':''}</button>`}).join('')}
-function selectMission(id,silent){selId=id;const m=MISSIONS.find(x=>x.id===id);$('brief').style.setProperty('--bcol',m.col);$('bCat').textContent=m.cat+' · '+LIV[m.lv].name;$('bTitle').textContent=m.title;
- const s=STARS[m.id]||0;$('bBest').innerHTML=m.id==='free'?`Medaillen <b>${medCount()} / ${MEDALS.length}</b>`:`Bestwertung <b>${'★'.repeat(s)}${'☆'.repeat(3-s)}</b>`;
+function selectMission(id,silent){selId=id;const m=defOf(id);LSEL[LIST]=id;racePreview(m);$('brief').style.setProperty('--bcol',m.col);$('bCat').textContent=m.cat+' · '+LIV[m.lv].name;$('bTitle').textContent=m.title;
+ const s=STARS[m.id]||0,rb=RACEB[m.id],db=DUTYB[m.id];$('bBest').innerHTML=m.race?(rb?`Bestzeit <b>${fmtR(rb.t)}</b> · <b style="color:${MEDC[rb.md]}">${MEDN[rb.md]}</b>`:'Noch keine Bestzeit'):m.duty?(db?`Rekord <b>${fmtP(db.s)}</b> Punkte`:'Noch kein Rekord'):m.id==='free'?`Medaillen <b>${medCount()} / ${MEDALS.length}</b>`:`Bestwertung <b>${'★'.repeat(s)}${'☆'.repeat(3-s)}</b>`;
  $('bDesc').textContent=m.desc.replace(/\{(\w+)\}/g,(x,id)=>bindTxt(id));$('bGoals').innerHTML=m.goals.map(g=>`<li>${esc(g.replace(/\{(\w+)\}/g,(x,id)=>bindTxt(id)))}</li>`).join('');$('bMeta').innerHTML=m.meta.map(g=>`<span>${esc(g)}</span>`).join('');
  $('mlist').querySelectorAll('.mc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));if(PINS)for(const P of PINS)if(P.el)P.el.setAttribute('aria-pressed',P.id===id);
- applyTOD(m.tod);MSPOT=missionSpot(m);menuMark.visible=m.id!=='free';menuMark.position.copy(MSPOT.p);const c=new THREE.Color(m.col);for(const k of['arrow','ringM','beamM'])menuMark.userData[k].material.color.copy(c);
+ applyTOD(m.tod);MSPOT=missionSpot(m);menuMark.visible=m.id!=='free'&&!m.race;menuMark.position.copy(MSPOT.p);const c=new THREE.Color(m.col);for(const k of['arrow','ringM','beamM'])menuMark.userData[k].material.color.copy(c);
  renderAssist();if(!silent)ui('sel')}
 function renderHangar(){const s=totStars();
  $('types').innerHTML=TYPES.map(T=>{const ok=typeOk(T);return`<button class="ty" data-t="${T.id}" aria-pressed="${T.id===curType().id}" ${ok?'':'disabled'}><b>${esc(T.name)}</b><em>${esc(T.desc)}</em><span class="bars2">${['Tempo','Wendigkeit','Leistung','Robustheit'].map((l,i)=>`${l}<i><s style="width:${T.st[i]*20}%"></s></i>`).join('')}</span>${ok?'':`<span class="lock">🔒 Freigeschaltet ab ${T.need} Sternen (du hast ${s})</span>`}</button>`}).join('');
- $('paints').innerHTML=PAINTS.map(P=>{const ok=paintOk(P);return`<button class="pt" data-p="${P.id}" style="--a:${P.a};--b:${P.b}" aria-pressed="${P.id===PROF.paint}" ${ok?'':'disabled'} title="${esc(P.name)}${ok?'':P.need.stars?` – ab ${P.need.stars} Sternen`:` – ab ${P.need.med} Medaillen`}">${esc(P.name)}</button>`}).join('')}
+ $('paints').innerHTML=PAINTS.map(P=>{const ok=paintOk(P);return`<button class="pt" data-p="${P.id}" style="--a:${P.a};--b:${P.b}" aria-pressed="${P.id===PROF.paint}" ${ok?'':'disabled'} title="${esc(P.name)}${ok?'':needTxt(P)}">${esc(P.name)}</button>`}).join('')}
 const RESL=[[.75,'Niedrig'],[1,'Mittel'],[1.5,'Hoch']];
 function applyGfx(){sun.castShadow=GFX.shadows!==false;renderer.setPixelRatio(Math.min(devicePixelRatio,GFX.res||1.5));resize();try{localStorage.setItem('heliEinsatz.grafik.v5',JSON.stringify(GFX))}catch(e){}}
 function renderOpts(){const t=(id,on)=>{$(id).setAttribute('aria-pressed',on);$(id).textContent=on?'An':'Aus'};t('oMus',PROF.music);t('oSnd',soundOn);t('oOut',GFX.outline);t('oSha',GFX.shadows!==false);
  $('oRes').textContent=(RESL.find(r=>r[0]===(GFX.res||1.5))||RESL[2])[1];renderAssist();renderMenuKeys()}
-function go(s,quiet){if(s==='free'){launch('free');return}
+function go(s,quiet){if(s==='free'){launch('free');return}if(s==='race'||s==='duty'){LIST=s;s='miss'}else if(s==='miss'&&!quiet)LIST='miss';
  const prev=scr;scr=s;for(const id of['title','main','miss','hangar','opts'])$(id).classList.toggle('on',id===s);$('menu').classList.toggle('title',s==='title');
  if(s!=='miss'){menuMark&&(menuMark.visible=false);if(curTod!==menuTod)applyTOD(menuTod)}
  camYaw=camPitch=0;if(s!=='main'&&WATCH)stopWatch();if(s!=='hangar'){menuEng=false;hLift=0;H.om=HP.Om0}
- if(s==='miss'){renderMissions();selectMission(selId==='free'&&filt!=='Alle'?MISSIONS[0].id:selId,true)}
- if(s==='hangar'){renderHangar();renderEng()}if(s==='opts')renderOpts();renderView();if(s==='miss'&&mapOn)buildPins();
+ if(s!=='miss')racePreview(null);
+ if(s==='miss'){renderMissions();let id=LSEL[LIST];if(LIST==='miss'&&(id==='free'&&filt!=='Alle'||!MISSIONS.some(m=>m.id===id)))id=MISSIONS[0].id;selectMission(id,true)}
+ if(s==='hangar'){renderHangar();renderEng()}if(s==='opts')renderOpts();renderView();if(mapV())buildPins();
  if(s!=='miss'&&prev==='miss'||s==='title'||!H.model||H.model.lvName!=='menu'){buildHeli('civil');H.model.lvName='menu'}
  renderTop();if(!quiet)ui(s==='title'||(prev!=='title'&&s==='main')?'back':'sel');
  setTimeout(()=>{const f=$(s).querySelector(s==='miss'?'.mc[aria-pressed=true]':s==='main'?'.nb':'button:not([disabled])');if(f)f.focus({preventScroll:false})},30)}
@@ -2511,8 +2808,8 @@ $('oRes').addEventListener('click',()=>{const i=RESL.findIndex(r=>r[0]===(GFX.re
 function menuKey(e,k){if(state!=='menu'||$('binds').classList.contains('on'))return false;
  if(scr==='title'){if(!/^(Shift|Control|Alt|Meta|Tab)$/.test(k)){e.preventDefault();wake()}return true}
  if(k==='Escape'||k==='Backspace'){e.preventDefault();go(scr==='main'?'title':'main');return true}
- if(scr==='miss'&&(k==='m'||k==='M')){setMap(!mapOn);ui('sel');return true}
- if(scr==='miss'&&mapOn&&PINS&&/^Arrow/.test(k)){const ids=PINS.map(P=>P.id);let i=ids.indexOf(selId);i=(i+((k==='ArrowRight'||k==='ArrowDown')?1:-1)+ids.length)%ids.length;selectMission(ids[i]);PINS[i].el.focus({preventScroll:true});e.preventDefault();return true}
+ if(scr==='miss'&&LIST==='miss'&&(k==='m'||k==='M')){setMap(!mapOn);ui('sel');return true}
+ if(mapV()&&PINS&&/^Arrow/.test(k)){const ids=PINS.map(P=>P.id);let i=ids.indexOf(selId);i=(i+((k==='ArrowRight'||k==='ArrowDown')?1:-1)+ids.length)%ids.length;selectMission(ids[i]);PINS[i].el.focus({preventScroll:true});e.preventDefault();return true}
  if(/^Arrow/.test(k)){const list=[...$(scr).querySelectorAll('button:not([disabled])')].filter(b=>b.offsetParent);const i=list.indexOf(document.activeElement);const d=(k==='ArrowDown'||k==='ArrowRight')?1:-1;
   const n=list[i<0?0:(i+d+list.length)%list.length];if(n){n.focus();e.preventDefault();if(n.classList.contains('mc'))selectMission(n.dataset.id);else ui('hover')}return true}
  return false}
@@ -2531,14 +2828,14 @@ function cineYaw(u){const a=cinePt(u-3,v3),b=cinePt(u+3,v4);return Math.atan2(-(
 function menuFrame(dt){menuT+=dt;const m=H.model;if(!m)return;m.g.visible=scr!=='miss';H.bLon=H.bLat=0;
  tipT+=dt;if(tipT>7){tipT=0;tipI++;setTipText()}
  if(todShown!==curTod){todShown=curTod;$('todBtn').textContent=TODL[curTod]||TODL.day}
- const T0=TODS[curTod];MAPF+=((scr==='miss'&&mapOn?1:0)-MAPF)*Math.min(1,dt*1.5);scene.fog.near=T0.fn+MAPF*3000;scene.fog.far=T0.ff+MAPF*6000;
- TSF+=((scr==='miss'?(mapOn?1:.45):0)-TSF)*Math.min(1,dt*2);const pk=Math.min(1,dt*3);parx.x+=(mouseN.x-parx.x)*pk;parx.y+=(mouseN.y-parx.y)*pk;
+ const T0=TODS[curTod];MAPF+=((mapV()?1:0)-MAPF)*Math.min(1,dt*1.5);scene.fog.near=T0.fn+MAPF*3000;scene.fog.far=T0.ff+MAPF*6000;
+ TSF+=((scr==='miss'?(mapV()?1:.45):0)-TSF)*Math.min(1,dt*2);const pk=Math.min(1,dt*3);parx.x+=(mouseN.x-parx.x)*pk;parx.y+=(mouseN.y-parx.y)*pk;
  if(menuMark&&menuMark.visible){const u=menuMark.userData;u.arrow.position.y=40+Math.sin(menuT*3)*6;u.arrow.rotation.y+=dt*2;u.ringM.scale.setScalar(1+.15*Math.sin(menuT*4))}
  let cp=v1,ct=v2,fov=55,kc=2;
  if(scr==='title'){cineU=(cineU+dt*44/CINE.step)%CINE.N;H.om=HP.Om0;cinePt(cineU,H.pos);const yaw=cineYaw(cineU),y2=cineYaw(cineU+8);const turn=wrapA(y2-yaw)/(8*CINE.step)*44;
   const climb=(cinePt(cineU+4,v3).y-cinePt(cineU-4,v4).y)/(8*CINE.step);H.q.setFromEuler(_e.set(clamp(-.1+climb*.8,-.3,.2),yaw,clamp(Math.atan(44*turn/G),-.6,.6),'YXZ'));
   const cu=cineU-15;cinePt(cu,cp);const cy=cineYaw(cu),side=14*Math.sin(menuT*.11);cp.x+=Math.cos(cy)*side;cp.z-=Math.sin(cy)*side;cp.y+=9;ct.copy(H.pos);ct.y+=1.5;fov=62}
- else if(scr==='miss'&&mapOn){const sel=PINS&&PINS.find(P=>P.id===selId);v3.copy(MAPV.c);if(sel)v3.lerp(sel.p,.4);v3.y=0;mapCt.lerp(v3,Math.min(1,dt*1.5));
+ else if(mapV()){const sel=PINS&&PINS.find(P=>P.id===selId);v3.copy(MAPV.c);if(sel)v3.lerp(sel.p,.4);v3.y=0;mapCt.lerp(v3,Math.min(1,dt*1.5));
   if(!mdrag&&!pinHov)MAPV.yaw+=dt*.02;const yaw=MAPV.yaw+camYaw,pit=clamp(MAPV.pitch+camPitch*.5,.5,1.38),D=MAPV.dist;
   cp.set(mapCt.x+Math.sin(yaw)*Math.cos(pit)*D,Math.sin(pit)*D,mapCt.z+Math.cos(yaw)*Math.cos(pit)*D);ct.copy(mapCt);fov=40;kc=1.6;
   if(innerWidth>900){v3.copy(ct).sub(cp).normalize();v4.crossVectors(v3,YAX).normalize();ct.addScaledVector(v4,D*.1)}}
@@ -2560,7 +2857,7 @@ function menuFrame(dt){menuT+=dt;const m=H.model;if(!m)return;m.g.visible=scr!==
  cp.y=Math.max(cp.y,surfH(cp.x,cp.z)+6);
  const k=(scr==='title'||!mcInit)?1:1-Math.exp(-dt*kc);mcInit=true;mcP.lerp(cp,k);mcT.lerp(ct,k);
  camera.position.copy(mcP);camera.up.set(0,1,0);camera.lookAt(mcT);camera.fov=lerp(camera.fov,fov,Math.min(1,dt*3));camera.updateProjectionMatrix();
- if(scr==='miss'&&mapOn)updatePins()}
+ if(mapV())updatePins()}
 
 /* ---------- Interaktives Menü: Inselkarte, Inselfunk, Kunststücke, Tageszeit, Triebwerk ---------- */
 let mapOn=false,MAPF=0,TSF=0,PINS=null,menuTod='day',todShown='',WATCH=null,FUNK=null,TRICK=null,trickN=0,mdrag=null,menuEng=false,hLift=0,hZoom=24,hovT=0,pinHov=false;
@@ -2569,7 +2866,7 @@ const TODL={day:'☀ Tag',dusk:'🌆 Abend',night:'🌙 Nacht'};
 try{mapOn=localStorage.getItem('heliEinsatz.karte')==='1';const t=localStorage.getItem('heliEinsatz.menuTod');if(TODS[t])menuTod=t}catch(e){}
 $('todBtn').addEventListener('click',()=>{initAudio();const o=['day','dusk','night'];menuTod=o[(o.indexOf(curTod)+1)%3];applyTOD(menuTod);try{localStorage.setItem('heliEinsatz.menuTod',menuTod)}catch(e){}ui('sel')});
 // Inselkarte mit Einsatz-Pins
-function renderView(){document.querySelectorAll('#vseg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='map')===mapOn));$('menu').classList.toggle('map',scr==='miss'&&mapOn)}
+function renderView(){document.querySelectorAll('#vseg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='map')===mapOn));$('menu').classList.toggle('map',mapV())}
 function setMap(on){mapOn=on;try{localStorage.setItem('heliEinsatz.karte',on?'1':'0')}catch(e){}camYaw=camPitch=0;if(on){buildPins();if(selId==='free')selectMission(MISSIONS[0].id,true)}renderView()}
 $('vseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setMap(b.dataset.v==='map');ui('sel')});
 function buildPins(){if(!PINS)PINS=MISSIONS.filter(m=>m.id!=='free').map(m=>({id:m.id,p:missionSpot(m).p.clone()}));
@@ -2611,7 +2908,7 @@ addEventListener('pointermove',e=>{mouseN.x=e.clientX/innerWidth*2-1;mouseN.y=e.
  if($('menu').style.cursor!==c)$('menu').style.cursor=c});
 addEventListener('pointerup',e=>{if(!mdrag)return;const d=mdrag;mdrag=null;$('menu').classList.remove('drag');if(!d.moved&&state==='menu'&&scr==='main'&&!WATCH&&heliHit(e))startTrick()});
 $('menu').addEventListener('wheel',e=>{if(state!=='menu'||e.target.closest('#mlist,#brief,.hp,.ogrid'))return;const f=e.deltaY>0?1.12:.89;
- if(scr==='miss'&&mapOn){MAPV.dist=clamp(MAPV.dist*f,1300,5600);e.preventDefault()}else if(scr==='hangar'){hZoom=clamp(hZoom*f,11,42);e.preventDefault()}},{passive:false});
+ if(mapV()){MAPV.dist=clamp(MAPV.dist*f,1300,5600);e.preventDefault()}else if(scr==='hangar'){hZoom=clamp(hZoom*f,11,42);e.preventDefault()}},{passive:false});
 $('pRes').addEventListener('click',()=>{setState('play');canvas.focus()});$('pKeys').addEventListener('click',openBinds);
 $('pRestart').addEventListener('click',()=>startMission(selId));
 $('rAgain').addEventListener('click',()=>startMission(selId));
@@ -2626,9 +2923,12 @@ const steps=[['Gelände wird geformt …',buildTerrain],['Stadt, Hafen und Wahrz
   smoke=new PSys(6000,false);glow=new PSys(3000,true);glow.pts.layers.enable(2);buildDebris();
   rocketGeo=new THREE.CylinderGeometry(.07,.07,1.4,6);rocketGeo.rotateX(Math.PI/2);rocketMat=new THREE.MeshBasicMaterial({color:0xffe0a0});
   tracerGeo=new THREE.BoxGeometry(.12,.12,4);tracerMat=new THREE.MeshBasicMaterial({color:0xffb040});
-  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(33),3));rope=new THREE.Line(rg,new THREE.LineBasicMaterial({color:0x111111}));rope.frustumCulled=false;scene.add(rope);
-  const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));hoistLine=new THREE.Line(hg,new THREE.LineBasicMaterial({color:0x222222}));hoistLine.frustumCulled=false;hoistLine.visible=false;scene.add(hoistLine);
-  hookMesh=new THREE.Mesh(GB,mat('#ffcc00'));hookMesh.scale.set(.35,.5,.35);scene.add(hookMesh);
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(CROPE.n*3),3));rope=new THREE.Line(rg,new THREE.LineBasicMaterial({color:0x2a2622}));rope.frustumCulled=false;scene.add(rope);
+  ropeSeg=new THREE.InstancedMesh(GB,mat('#3b3530'),CROPE.n-1);ropeSeg.userData.th=.075;ropeSeg.frustumCulled=false;ropeSeg.visible=false;scene.add(ropeSeg);
+  const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(HROPE.n*3),3));hoistLine=new THREE.Line(hg,new THREE.LineBasicMaterial({color:0x444444}));hoistLine.frustumCulled=false;hoistLine.visible=false;scene.add(hoistLine);
+  hoistSeg=new THREE.InstancedMesh(GB,mat('#5a5f66'),HROPE.n-1);hoistSeg.userData.th=.05;hoistSeg.frustumCulled=false;hoistSeg.visible=false;scene.add(hoistSeg);
+  hookMesh=new THREE.Group();{const hb=new THREE.Mesh(GB,mat('#ffcc00'));hb.scale.set(.34,.44,.3);hookMesh.add(hb);const hr=new THREE.Mesh(GB,mat('#2f2f33'));hr.scale.set(.12,.16,.12);hr.position.y=.28;hookMesh.add(hr);
+   const hk=new THREE.Mesh(new THREE.TorusGeometry(.13,.04,5,10,Math.PI*1.55),mat('#2f2f33'));hk.position.y=-.36;hk.rotation.z=Math.PI*.5;hookMesh.add(hk)}scene.add(hookMesh);
   buildMarkers();setWP(null);buildNightLights()}],
  ['Karte wird gezeichnet …',buildMap]];
 function computeAcc(){
@@ -2641,7 +2941,7 @@ function nextStep(){if(si>=steps.length){resize();setState('menu');$('loading').
  $('ldTxt').textContent=steps[si][0];$('ldBar').style.width=(si/steps.length*100)+'%';
  setTimeout(()=>{steps[si][1]();si++;nextStep()},30)}
 resize();renderMenuKeys();nextStep();
-window.__G={LIFE,NEWS,fireRocket,get CXL(){return CXL},get CZL(){return CZL},traffic,heliHit,inselfunk,tick(sec){const dt=1/120;for(let i=0;i<sec*120;i++){if(state!=='play')break;physStep(dt);simT+=dt;M.t+=dt;if(!H.crashed&&!M.endAt)M.def.update(M,dt);updateShots(dt);if(M.endAt&&simT>=M.endAt){M.endAt=0;if(H.crashed)endMission(false,H.crashWhy+'.');else if(M.failTxt)endMission(false,M.failTxt);else endMission(M.win,M.win?'Alle Aufgaben erledigt.':'')}}},
+window.__G={dutyForce:t=>{dutyClear(M);const C={type:t,t:0,ph:0,hold:0,obj:[]};M.C=C;CALLDEF[t].make(M,C);C.bonus=Math.round(C.par*.7+10);M.lastType=t;M.nc++;return C},treeHit,wireHit,waterLevelAt,RACES,DUTY,RACEB,DUTYB,trackGates,defOf,TRACKS,get LIST(){return LIST},CROPE,HROPE,canHook,LIFE,NEWS,fireRocket,get CXL(){return CXL},get CZL(){return CZL},traffic,heliHit,inselfunk,tick(sec){const dt=1/120;for(let i=0;i<sec*120;i++){if(state!=='play')break;physStep(dt);simT+=dt;M.t+=dt;if(!H.crashed&&!M.endAt)M.def.update(M,dt);updateShots(dt);if(M.endAt&&simT>=M.endAt){M.endAt=0;if(H.crashed)endMission(false,H.crashWhy+'.');else if(M.failTxt)endMission(false,M.failTxt);else endMission(M.win,M.win?'Alle Aufgaben erledigt.':'')}}},
  get ACTION(){return ACTION},get simT(){return simT},cargo,hoist,render,camera,renderer,scene,setState,attitude,H,HP,cargo,hoist,get M(){return M},startMission,physStep,groundH,terrainH,PL,PADS,ZN,blds,trees,setAssist:v=>{ASSIST=v},K,get state(){return state},hoverColEst,get SEARCH(){return SEARCH},get CLIMB(){return CLIMB},get ACC(){return ACC},get FIRES0(){return FIRES0},WIRES,ROADS,RN,LAKE:()=>LAKE_LV,get MEDALS(){return MEDALS},go,get scr(){return scr},PROF,applyType,TYPES,BRIDGE,get WF(){return WF},GFX,MED,launch,wind,MISSIONS,coastSD,natural,mapC,applyTOD};
 }
 </script>

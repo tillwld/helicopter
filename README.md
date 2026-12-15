@@ -1,6 +1,6 @@
 # Heli-Einsatz 3D
 
-Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Flugphysik, die sich an echten Hubschraubern orientiert. Du fliegst elf Einsätze und einen Freiflug auf der Insel Falkenau, sammelst Sterne und Medaillen, steigst im Rang auf und schaltest neue Hubschrauber und Lackierungen frei.
+Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Flugphysik, die sich an echten Hubschraubern orientiert. Du fliegst elf Einsätze, Rennen gegen die Uhr und deinen eigenen Geist, endlose Bereitschaftsschichten mit zufälligen Notrufen und einen Freiflug auf der Insel Falkenau. Dabei sammelst du Sterne, Medaillen und Punkte, steigst im Rang auf und schaltest neue Hubschrauber und Lackierungen frei.
 
 ## Spielen
 
@@ -27,6 +27,7 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 - **Titelbild:** Die Kamera fliegt einem Hubschrauber im Rundflug über die Insel hinterher, dazu läuft Chiptune-Musik.
 - **Hubschrauber anklicken:** Er zeigt ein Kunststück – Pirouette, Fassrolle, Looping oder Wackeln.
 - **Inselfunk:** Unten rechts laufen Live-Meldungen aus dem Inselleben (Starts am Flugplatz, Fähre, Tore im Stadion, Ballone …). Mit „Live ansehen“ fliegt die Kamera zum Geschehen.
+- **Bereitschaft** und **Rennen:** Zwei eigene Spielmodi direkt im Hauptmenü (siehe unten), mit Rekord bzw. Zahl der Goldmedaillen auf dem Knopf. In der Rennliste zeigt die Insel im Hintergrund schon die Tore und die Ideallinie der gewählten Strecke.
 - **Einsätze:** Wahlweise als Liste oder als **Inselkarte**: Die ganze Insel von oben mit Pins für alle Einsatzorte. Ziehen dreht die Karte, das Mausrad zoomt, ein Klick auf einen Pin wählt den Einsatz, ein Doppelklick startet ihn (Taste M schaltet um). In der Liste fliegt die 3D-Kamera zum Einsatzort, Tageszeit und Licht wechseln passend zum Einsatz.
 - **Hangar:** Hubschrauber auf dem Drehteller (mit der Maus drehbar, Mausrad zoomt), drei Typen und acht Lackierungen. Mit „Triebwerk starten“ läuft der Rotor hoch und der Hubschrauber hebt kurz ab.
 - **Optionen:** Steuerhilfe, Musik, Soundeffekte, Grafik und Tastenbelegung.
@@ -72,6 +73,41 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 
 Jeder Einsatz gibt bis zu drei Sterne (geschafft plus zwei Zusatzziele). Fortschritt, Medaillen und Auswahl werden im Browser gespeichert.
 
+## Rennen
+
+Vier Strecken mit leuchtenden Toren, die in der richtigen Reihenfolge durchflogen werden müssen. Das nächste Tor leuchtet orange, die folgenden sind schon als weiße Ringe zu sehen, das Ziel ist ein goldenes Tor mit Zielflagge.
+
+| Strecke | Schwierigkeit | Worum es geht |
+|---|---|---|
+| Hafen-Sprint | Leicht | Unter den Auslegern der Containerkräne durch, am Riesenrad vorbei, über die Stromleitung, hinab ins Stadion und über die Dächer der Stadt |
+| Fjord-Slalom | Mittel | In der Abenddämmerung im Zickzack knapp über dem Wasser den Fjord hinunter und unter der roten Hängebrücke hindurch |
+| Canyon-Jagd | Schwer | Im Tiefflug durch die Windungen des Roten Canyons |
+| Gipfelsturm | Schwer | Vom Falkensee in Serpentinen die Bergflanke hinauf bis auf das Falkenhorn |
+
+- 3-2-1-Countdown, Stoppuhr oben in der Mitte, Torzähler und Zwischenzeiten an jedem Tor (grün = schneller als deine Bestzeit, rot = langsamer)
+- **Geist:** Deine Bestzeit fliegt als durchsichtiger Hubschrauber mit – so siehst du genau, wo du Zeit verlierst
+- Gold-, Silber- und Bronzezeit für jede Strecke. Wer ein Tor verpasst, bekommt einen Hinweis und muss zurück.
+- Bestzeiten, Zwischenzeiten und Geister werden im Browser gespeichert
+- Gestartet wird im rot-gelben Rennhubschrauber, eine im Hangar gewählte Lackierung fliegt mit
+
+## Bereitschaftsdienst
+
+Eine Endlos-Schicht: Du startest mit 2:30 min auf der Uhr, die Leitstelle schickt einen zufälligen Notruf nach dem anderen. Jeder erledigte Einsatz bringt Punkte und Zusatzzeit – wer schnell ist, bleibt länger im Dienst.
+
+| Notruf | Aufgabe |
+|---|---|
+| Krankentransport | Am Einsatzort landen, Patient einsteigen lassen, in die Klinik fliegen |
+| Materiallieferung | Kiste am Hafen, an der Baustelle oder am Flugplatz einhaken und sanft am Ziel absetzen |
+| Verfolgung | Ein Auto aus dem Verkehr 18 s lang aus der Nähe (unter 100 m) verfolgen |
+| Vermisstensuche | Im Suchgebiet die Person finden – oranger Rauch zeigt die grobe Richtung |
+| Luftbild | Über einem Wahrzeichen langsam schweben, bis das Foto im Kasten ist |
+| Seenotrettung | Schiffbrüchigen mit der Winde aus dem Meer holen und in die Klinik bringen |
+
+- **Zeitziel:** Wer einen Notruf unter dem Zeitziel erledigt, bekommt Bonuspunkte und erhöht die Kombo (Punkte-Multiplikator bis ×5). Langsame Einsätze setzen die Kombo zurück.
+- **F** lehnt einen Notruf ab (kostet 15 s Schichtzeit und die Kombo)
+- **Tagschicht** und **Nachtschicht** (nachts mit Suchscheinwerfer, 1,5-fache Punkte)
+- Am Schichtende gibt es bis zu drei Sterne (ab 1.200, 3.500 und 7.000 Punkten), der Rekord wird gespeichert
+
 ## Freischalten
 
 | Rang | ab Sternen |
@@ -86,9 +122,9 @@ Jeder Einsatz gibt bis zu drei Sterne (geschafft plus zwei Zusatzziele). Fortsch
 - **Libelle:** leicht und wendig, aber wenig Leistungsreserve
 - **Falke:** der Allrounder
 - **Büffel:** schwer, träge und sehr stark – ab 12 Sternen
-- Lackierungen: Klassik, Feuerrot, Ozean, Limette, Bonbon, Mitternacht, Tiger (ab 15 Sternen), Gold (ab 8 Medaillen)
+- Lackierungen: Klassik, Feuerrot, Ozean, Limette, Bonbon, Mitternacht, Tiger (ab 15 Sternen), Gold (ab 8 Medaillen), Zielflagge (ab 2 Gold-Rennmedaillen), Blaulicht (ab 5.000 Punkten in einer Bereitschaftsschicht)
 
-Die Lackierung fliegt in der Flugschule und im Freiflug mit. Polizei, Rettung, Feuerwehr, Transport und Militär fliegen in den Farben ihrer Staffel.
+Die Lackierung fliegt in der Flugschule, im Freiflug und bei Rennen mit. Polizei, Rettung, Feuerwehr, Transport und Militär fliegen in den Farben ihrer Staffel.
 
 ## Steuerhilfe
 
@@ -111,7 +147,7 @@ Alle Tasten lassen sich im Menü unter **Optionen → Tasten ändern** (auch im 
 | J / K | Gieren links / rechts (Pedale) |
 | X | Kollektiv auf Schwebeflug |
 | G | Last ein- / ausklinken, Winde |
-| F | Raketen feuern / Wasser abwerfen |
+| F | Raketen feuern / Wasser abwerfen / Notruf ablehnen (Bereitschaft) |
 | V | Wärmebildkamera |
 | L | Suchscheinwerfer |
 | T | Trimmen (Realistisch) |
@@ -135,5 +171,6 @@ Gamepad: linker Stick = Steuerknüppel, rechter Stick = Pedale und Kollektiv, A 
 - Wind und Böen (in den Bergen stärker), dünnere Luft in der Höhe
 - Gefederte Kufen mit Haftreibung, harte Landungen kosten Zustand, Umkippen und Rotorschläge möglich
 - Pendelnde Außenlast und Rettungswinde mit Seilkraft auf den Rumpf
+- Echte Seilphysik für Lastseil und Windenseil (Kette aus Seilgliedern): Das Seil hängt durch, wenn es locker ist, und spannt sich gerade unter Last. Der Haken schwingt frei, wird vom Rotorabwind leicht verwirbelt, liegt auf dem Boden auf, wenn man tief schwebt, und rutscht über die Kiste. Ein schwerer Lasthaken mit Schäkel zeigt die Zugrichtung an.
 - Die drei Hubschraubertypen unterscheiden sich in Masse, Trägheit, Leistung, Rotor und Widerstand
 - Hindernisse: Gebäude, Bäume, Masten, Stromleitungen, Brückenseile, Windräder, Wasser
