@@ -1,6 +1,6 @@
 # Heli-Einsatz 3D
 
-Ein 3D-Hubschrauberspiel im Browser im bunten Arcade-Comic-Stil – mit einer Flugphysik, die sich an echten Hubschraubern orientiert. Du fliegst elf Einsätze und einen Freiflug auf der Insel Falkenau, sammelst Sterne und Medaillen, steigst im Rang auf und schaltest neue Hubschrauber und Lackierungen frei.
+Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Flugphysik, die sich an echten Hubschraubern orientiert. Du fliegst elf Einsätze und einen Freiflug auf der Insel Falkenau, sammelst Sterne und Medaillen, steigst im Rang auf und schaltest neue Hubschrauber und Lackierungen frei.
 
 ## Spielen
 
@@ -11,11 +11,13 @@ Ein 3D-Hubschrauberspiel im Browser im bunten Arcade-Comic-Stil – mit einer Fl
 
 ## Look
 
-- Comic-Look mit Toon-Shading, schwarzen Umrisslinien und kräftigen Farben
-- Bonbon-Wasser mit Schaumkanten und Glitzern, Schäfchenwolken, Himmel mit Farbstufen
+- Low-Poly-Look wie ein kleines Diorama: Gelände, Bäume und Wolken aus sichtbaren Dreiecksflächen, jede Fläche in einer eigenen, leicht variierten Farbe
+- Sanfte Pastellfarben und weiches Licht statt Comic-Umrissen; Fels, Schnee, Felder und der Rote Canyon klar voneinander abgesetzt
+- Wasser aus kleinen, schaukelnden Dreiecken mit sanftem Tiefenverlauf und einer schmalen Schaumkante, glatter Himmelsverlauf
+- Ruhige Oberfläche mit runder Schrift (Fredoka) und weichen, halbtransparenten Panels
 - Tag, Dämmerung und Nacht (mit beleuchteten Fenstern, Pistenlichtern und Suchscheinwerfer)
 - Wärmebildkamera als eigener Bildfilter
-- Grafikoptionen: Umrisse und Schatten an/aus, Auflösung in drei Stufen
+- Grafikoptionen: Umrisse (standardmäßig aus) und Schatten an/aus, Auflösung in drei Stufen
 
 ## Hauptmenü
 
