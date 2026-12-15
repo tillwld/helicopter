@@ -4,7 +4,9 @@ Ein 3D-Hubschrauberspiel im Browser im bunten Arcade-Comic-Stil – mit einer Fl
 
 ## Spielen
 
-`index.html` im Browser öffnen. Die 3D-Bibliothek (Three.js r149) und die Schriften werden aus dem Internet geladen, eine Internetverbindung ist also nötig.
+- **`Heli-Einsatz-3D.html`** herunterladen und per Doppelklick im Browser öffnen. Alles steckt in dieser einen Datei (3D-Bibliothek und Schriften eingebettet), sie läuft auch ohne Internet und lässt sich einfach weitergeben.
+- `index.html` ist die Entwicklerfassung: Sie lädt Three.js r149 und die Schriften aus dem Internet.
+- Auf iPad und iPhone startet die Datei nicht aus der Dateien-App, dort braucht es eine Internetadresse (z. B. GitHub Pages).
 
 ## Look
 
