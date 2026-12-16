@@ -1,6 +1,6 @@
 # Heli-Einsatz 3D
 
-Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Flugphysik, die sich an echten Hubschraubern orientiert. Du fliegst elf Einsätze, Rennen gegen die Uhr und deinen eigenen Geist, endlose Bereitschaftsschichten mit zufälligen Notrufen und einen Freiflug auf der Insel Falkenau. Dabei sammelst du Sterne, Medaillen und Punkte, steigst im Rang auf und schaltest neue Hubschrauber und Lackierungen frei.
+Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Flugphysik, die sich an echten Hubschraubern orientiert. Du fliegst 16 Einsätze, Rennen gegen die Uhr und deinen eigenen Geist, endlose Bereitschaftsschichten mit zufälligen Notrufen und einen Freiflug auf der Insel Falkenau. Dabei verdienst du Geld, sammelst Sterne und Medaillen, steigst im Rang auf, kaufst neue Hubschrauber nach echten Vorbildern und rüstest sie in der Werkstatt auf.
 
 ## Spielen
 
@@ -27,11 +27,11 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 - **Titelbild:** Die Kamera fliegt einem Hubschrauber im Rundflug über die Insel hinterher, dazu läuft Chiptune-Musik.
 - **Hubschrauber anklicken:** Er zeigt ein Kunststück – Pirouette, Fassrolle, Looping oder Wackeln.
 - **Inselfunk:** Unten rechts laufen Live-Meldungen aus dem Inselleben (Starts am Flugplatz, Fähre, Tore im Stadion, Ballone …). Mit „Live ansehen“ fliegt die Kamera zum Geschehen.
-- **Bereitschaft** und **Rennen:** Zwei eigene Spielmodi direkt im Hauptmenü (siehe unten), mit Rekord bzw. Zahl der Goldmedaillen auf dem Knopf. In der Rennliste zeigt die Insel im Hintergrund schon die Tore und die Ideallinie der gewählten Strecke.
+- **Bereitschaft** und **Rennen:** Zwei eigene Spielmodi direkt im Hauptmenü (siehe unten), mit Rekordverdienst bzw. Zahl der Goldmedaillen auf dem Knopf. In der Rennliste zeigt die Insel im Hintergrund schon die Tore und die Ideallinie der gewählten Strecke.
 - **Einsätze:** Wahlweise als Liste oder als **Inselkarte**: Die ganze Insel von oben mit Pins für alle Einsatzorte. Ziehen dreht die Karte, das Mausrad zoomt, ein Klick auf einen Pin wählt den Einsatz, ein Doppelklick startet ihn (Taste M schaltet um). In der Liste fliegt die 3D-Kamera zum Einsatzort, Tageszeit und Licht wechseln passend zum Einsatz.
-- **Hangar:** Hubschrauber auf dem Drehteller (mit der Maus drehbar, Mausrad zoomt), drei Typen und acht Lackierungen. Mit „Triebwerk starten“ läuft der Rotor hoch und der Hubschrauber hebt kurz ab.
+- **Hangar:** Hubschrauber auf dem Drehteller (mit der Maus drehbar, Mausrad zoomt) mit drei Reitern: **Hubschrauber** (sieben Typen kaufen und auswählen), **Werkstatt** (Aufrüstungen) und **Lackierung**. Mit „Triebwerk starten“ läuft der Rotor hoch und der Hubschrauber hebt kurz ab.
 - **Optionen:** Steuerhilfe, Musik, Soundeffekte, Grafik und Tastenbelegung.
-- Oben: Rang, Sterne, Medaillen und ein Schalter für die Tageszeit im Menü (Tag, Abend, Nacht). Die Kamera folgt leicht der Maus. Mit Pfeiltasten, Enter und Esc lässt sich das Menü auch per Tastatur bedienen.
+- Oben: Kontostand, Rang, Sterne, Medaillen und ein Schalter für die Tageszeit im Menü (Tag, Abend, Nacht). Die Kamera folgt leicht der Maus. Mit Pfeiltasten, Enter und Esc lässt sich das Menü auch per Tastatur bedienen.
 
 ## Die Insel Falkenau
 
@@ -69,9 +69,16 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 | Transport | Hüttenversorgung | 650-kg-Netz in dünner Bergluft zur Hütte bringen |
 | Feuerwehr | Waldbrand am Falkensee | Löschbehälter im See füllen, Brände löschen, bevor sie sich ausbreiten |
 | Militär | Gefecht am Roten Canyon | Flak und Lastwagen auf dem Tafelberg ausschalten, Spähtrupp absetzen |
+| Militär | Schießübung im Canyon | Zielscheiben, fahrende Zielfahrzeuge und Klappziele, die nur 14 s stehen – niemand schießt zurück |
+| Militär | Unter dem Radar | In der Dämmerung tief durch den Canyon, drei Stellungen fotografieren, ohne vom Radar erfasst zu werden |
+| Militär | Verwundete unter Beschuss | Zwei heiße Landezonen mit rotem Rauch, MG-Nester auf dem Canyonrand, 8 Minuten bis ins Lazarett |
+| Militär | Konvoi-Eskorte | Drei Lastwagen vom Stadion zum Vorposten begleiten und Hinterhalte an der Straße ausschalten |
+| Militär | Versorgungsabwurf | Kisten am Fallschirm auf vier Bergposten abwerfen – mit Wind und Abwurfrechner |
 | Freiflug | Freier Flug | 12 goldene Medaillen an den Wahrzeichen sammeln (z. B. unter der Brücke durch) |
 
-Jeder Einsatz gibt bis zu drei Sterne (geschafft plus zwei Zusatzziele). Fortschritt, Medaillen und Auswahl werden im Browser gespeichert.
+Jeder Einsatz gibt bis zu drei Sterne (geschafft plus zwei Zusatzziele) und Geld: 500 € plus 300 € pro Stern, für jeden neuen Stern zusätzlich 1.000 €. Fortschritt, Medaillen, Geld und Hubschrauber werden im Browser gespeichert.
+
+**Waffen in Militäreinsätzen:** Raketen mit **Zielhilfe** – wird das Fadenkreuz rot, lenkt die Rakete selbst ins Ziel. Gegner zeigen sich auf der Karte als rote Punkte, Deckung hinter Felsen schützt vor Beschuss. Der Einsatz „Gefecht am Roten Canyon“ ist leichter geworden: 50 Raketen, schwächere und langsamer schießende Flak.
 
 ## Rennen
 
@@ -89,26 +96,50 @@ Vier Strecken mit leuchtenden Toren, die in der richtigen Reihenfolge durchfloge
 - Gold-, Silber- und Bronzezeit für jede Strecke. Wer ein Tor verpasst, bekommt einen Hinweis und muss zurück.
 - Bestzeiten, Zwischenzeiten und Geister werden im Browser gespeichert
 - Gestartet wird im rot-gelben Rennhubschrauber, eine im Hangar gewählte Lackierung fliegt mit
+- **Preisgeld:** 300 € fürs Ankommen, 700 € für Bronze, 1.000 € für Silber, 1.500 € für Gold – und für jede neue, bessere Medaille 1.200 € extra
 
 ## Bereitschaftsdienst
 
-Eine Endlos-Schicht: Du startest mit 2:30 min auf der Uhr, die Leitstelle schickt einen zufälligen Notruf nach dem anderen. Jeder erledigte Einsatz bringt Punkte und Zusatzzeit – wer schnell ist, bleibt länger im Dienst.
+Eine Endlos-Schicht ohne Schichtuhr: Die Leitstelle schickt einen zufälligen Notruf nach dem anderen, jeder erledigte Einsatz bringt sofort Geld aufs Konto. Du hast so lange Dienst, wie du willst – Feierabend machst du im Pausemenü.
 
-| Notruf | Aufgabe |
-|---|---|
-| Krankentransport | Am Einsatzort landen, Patient einsteigen lassen, in die Klinik fliegen |
-| Materiallieferung | Kiste am Hafen, an der Baustelle oder am Flugplatz einhaken und sanft am Ziel absetzen |
-| Verfolgung | Ein Auto aus dem Verkehr 18 s lang aus der Nähe (unter 100 m) verfolgen |
-| Vermisstensuche | Im Suchgebiet die Person finden – oranger Rauch zeigt die grobe Richtung |
-| Luftbild | Über einem Wahrzeichen langsam schweben, bis das Foto im Kasten ist |
-| Seenotrettung | Schiffbrüchigen mit der Winde aus dem Meer holen und in die Klinik bringen |
+| Notruf | Lohn | Aufgabe |
+|---|---|---|
+| Krankentransport | 900 € | Am Einsatzort landen, Patient einsteigen lassen, in die Klinik fliegen |
+| Materiallieferung | 1.300 € | Kiste am Hafen, an der Baustelle oder am Flugplatz einhaken und sanft am Ziel absetzen |
+| Verfolgung | 800 € | Ein Auto aus dem Verkehr 18 s lang aus der Nähe (unter 100 m) verfolgen |
+| Vermisstensuche | 1.100 € | Im Suchgebiet die Person finden – oranger Rauch zeigt die grobe Richtung |
+| Luftbild | 600 € | Über einem Wahrzeichen langsam schweben, bis das Foto im Kasten ist |
+| Seenotrettung | 1.600 € | Schiffbrüchigen mit der Winde aus dem Meer holen und in die Klinik bringen |
 
-- **Zeitziel:** Wer einen Notruf unter dem Zeitziel erledigt, bekommt Bonuspunkte und erhöht die Kombo (Punkte-Multiplikator bis ×5). Langsame Einsätze setzen die Kombo zurück.
-- **F** lehnt einen Notruf ab (kostet 15 s Schichtzeit und die Kombo)
-- **Tagschicht** und **Nachtschicht** (nachts mit Suchscheinwerfer, 1,5-fache Punkte)
-- Am Schichtende gibt es bis zu drei Sterne (ab 1.200, 3.500 und 7.000 Punkten), der Rekord wird gespeichert
+- **Zeitbonus:** Jeder Notruf hat ein Zeitziel (Countdown oben in der Mitte). Wer es schafft, bekommt zusätzlich die Hälfte des Lohns plus 12 € für jede gesparte Sekunde. Wer länger braucht, bekommt einfach den normalen Lohn – die Schicht geht ganz normal weiter.
+- **F** lehnt einen Notruf ab, ohne Strafe
+- **Tagschicht** und **Nachtschicht** (nachts mit Suchscheinwerfer und 1,5-fachem Lohn)
+- Am Ende gibt es bis zu drei Sterne (ab 5.000 €, 15.000 € und 30.000 € in einer Schicht), der Rekord wird gespeichert
 
-## Freischalten
+## Geld, Hangar und Werkstatt
+
+Alle sieben Hubschrauber sind echten Maschinen nachempfunden und fliegen sich spürbar unterschiedlich. Der gewählte Hubschrauber fliegt in allen Einsätzen mit (in den Farben der jeweiligen Staffel).
+
+| Hubschrauber | Vorbild | Preis | Charakter |
+|---|---|---|---|
+| Spatz | Robinson R22 | 9.000 € | Winziger Zweisitzer mit Glaskuppel – billig und quirlig, aber kaum Kraft für Lasten |
+| Libelle | Bell 206 JetRanger | im Besitz | Leicht und flink, wenig Reserve für schwere Lasten |
+| Falke | MBB BO 105 | im Besitz | Der Allrounder |
+| Kolibri | MD 500 „Little Bird“ | 24.000 € | Kurz, eiförmig, fünf Rotorblätter – blitzschnell in der Kurve, ideal für Rennen |
+| Büffel | Sikorsky UH-60 Black Hawk | 42.000 € | Schwer, kräftig und robust, fährt auf Rädern |
+| Adler | Airbus H145 | 58.000 € | Zweimotorig mit ummanteltem Heckrotor – schnell, stark und robust |
+| Kranich | Sikorsky S-64 Skycrane | 90.000 € | Fliegender Kran mit sechs Rotorblättern: riesige Kraft, aber langsam und behäbig |
+
+**Werkstatt:** Jeder Hubschrauber lässt sich in vier Bereichen je dreimal aufrüsten:
+
+- **Triebwerk:** +8 % Leistung pro Stufe
+- **Rotorblätter:** weniger Widerstand, direktere Steuerung, mehr Tempo
+- **Leichtbau:** −5 % Masse pro Stufe
+- **Panzerung:** −20 % Schaden pro Stufe
+
+Geld gibt es für Einsätze, Rennen, Bereitschaftsschichten und jede im Freiflug gefundene Medaille (500 €). Spielstände aus älteren Versionen behalten ihre Hubschrauber und bekommen ein Startguthaben passend zu ihren Sternen und Medaillen.
+
+## Ränge und Lackierungen
 
 | Rang | ab Sternen |
 |---|---|
@@ -119,10 +150,7 @@ Eine Endlos-Schicht: Du startest mit 2:30 min auf der Uhr, die Leitstelle schick
 | Fliegerass | 24 |
 | Legende | 30 |
 
-- **Libelle:** leicht und wendig, aber wenig Leistungsreserve
-- **Falke:** der Allrounder
-- **Büffel:** schwer, träge und sehr stark – ab 12 Sternen
-- Lackierungen: Klassik, Feuerrot, Ozean, Limette, Bonbon, Mitternacht, Tiger (ab 15 Sternen), Gold (ab 8 Medaillen), Zielflagge (ab 2 Gold-Rennmedaillen), Blaulicht (ab 5.000 Punkten in einer Bereitschaftsschicht)
+- Lackierungen: Klassik, Feuerrot, Ozean, Limette, Bonbon, Mitternacht, Tiger (ab 15 Sternen), Gold (ab 8 Medaillen), Zielflagge (ab 2 Gold-Rennmedaillen), Blaulicht (ab 10.000 € Verdienst in einer Bereitschaftsschicht)
 
 Die Lackierung fliegt in der Flugschule, im Freiflug und bei Rennen mit. Polizei, Rettung, Feuerwehr, Transport und Militär fliegen in den Farben ihrer Staffel.
 
@@ -147,7 +175,7 @@ Alle Tasten lassen sich im Menü unter **Optionen → Tasten ändern** (auch im 
 | J / K | Gieren links / rechts (Pedale) |
 | X | Kollektiv auf Schwebeflug |
 | G | Last ein- / ausklinken, Winde |
-| F | Raketen feuern / Wasser abwerfen / Notruf ablehnen (Bereitschaft) |
+| F | Raketen feuern / Wasser oder Kiste abwerfen / Notruf ablehnen (Bereitschaft) |
 | V | Wärmebildkamera |
 | L | Suchscheinwerfer |
 | T | Trimmen (Realistisch) |
@@ -172,5 +200,6 @@ Gamepad: linker Stick = Steuerknüppel, rechter Stick = Pedale und Kollektiv, A 
 - Gefederte Kufen mit Haftreibung, harte Landungen kosten Zustand, Umkippen und Rotorschläge möglich
 - Pendelnde Außenlast und Rettungswinde mit Seilkraft auf den Rumpf
 - Echte Seilphysik für Lastseil und Windenseil (Kette aus Seilgliedern): Das Seil hängt durch, wenn es locker ist, und spannt sich gerade unter Last. Der Haken schwingt frei, wird vom Rotorabwind leicht verwirbelt, liegt auf dem Boden auf, wenn man tief schwebt, und rutscht über die Kiste. Ein schwerer Lasthaken mit Schäkel zeigt die Zugrichtung an.
-- Die drei Hubschraubertypen unterscheiden sich in Masse, Trägheit, Leistung, Rotor und Widerstand
+- Die sieben Hubschraubertypen unterscheiden sich in Masse, Trägheit, Leistung, Rotor, Rumpfwiderstand und Robustheit; Aufrüstungen verändern diese Werte
+- Versorgungskisten fallen frei, öffnen dann den Fallschirm und treiben mit dem Wind
 - Hindernisse: Gebäude, Bäume, Masten, Stromleitungen, Brückenseile, Windräder, Wasser
