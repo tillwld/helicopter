@@ -1,0 +1,7 @@
+{
+  "loadingScreenType": "playgama",
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 90,
+    "initialInterstitialDelay": 60
+  }
+}

@@ -13,6 +13,16 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 - `index.html` ist die Entwicklerfassung: Sie lädt Three.js r149 und die Schriften aus dem Internet.
 - Auf iPad und iPhone startet die Datei nicht aus der Dateien-App – dort den Online-Link nehmen.
 
+## Playgama-Version
+
+Im Ordner [`playgama/`](playgama/) liegt eine Fassung für die Spieleplattform Playgama:
+
+- `playgama/heli-missions-3d-playgama.zip` – fertiges Upload-Paket (`index.html` und `playgama-bridge-config.json`)
+- `playgama/store/` – Icon, Cover, Screenshots und englische Store-Texte
+- `playgama/ANLEITUNG.md` – was eingebaut ist und was man beim Hochladen angibt
+
+Eingebaut sind das Playgama Bridge SDK, `game_ready` und Spielstart-/Spielende-Meldungen, Pause und Stummschaltung bei Werbung, eine Zwischenwerbung zwischen Missionen, eine freiwillige Belohnungswerbung für einen Geldbonus und Speicherstände über `bridge.storage`.
+
 ## Look
 
 - Low-Poly-Look wie ein kleines Diorama: Gelände, Bäume und Wolken aus sichtbaren Dreiecksflächen, jede Fläche in einer eigenen, leicht variierten Farbe
