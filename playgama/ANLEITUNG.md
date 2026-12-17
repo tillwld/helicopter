@@ -67,7 +67,7 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
 - **Belohnungswerbung (Rewarded):** Auf dem Ergebnisbildschirm erscheint „Watch an ad: +€… bonus“, wenn man Geld verdient hat (höchstens 5.000 €). Den Bonus gibt es nur, wenn die Werbung bis zum Ende angesehen wurde. Unterstützt die Plattform keine Belohnungswerbung, wird der Knopf nicht angezeigt.
 - **Keine Emoji als Icons** (Regel 4.3.2). Meldungen überdecken auch in kleinen und quadratischen Fenstern keine anderen Elemente.
 - **Echte Sounddateien** statt erzeugter Töne (Regel 3.3.1 und 3.3.2), siehe oben.
-- **Touch-Steuerung für Handy und Tablet:** zwei Sticks (links fliegen, rechts steigen/sinken und drehen), Knöpfe je nach Einsatz (Fire/Drop, Hook, Hover, Cam, Light, IR) und ein Pause-Knopf. Auf kleinen Bildschirmen werden Menüs und Anzeigen verkleinert, damit alles hineinpasst. Im Hochformat erscheint ein Hinweis zum Drehen.
+- **Touch-Steuerung für Handy und Tablet:** zwei Sticks (links fliegen, rechts steigen/sinken und drehen), Knöpfe je nach Einsatz (Fire/Drop, Hook, Hover, Cam, Light, IR) und ein Pause-Knopf. Die Sticks lassen sich tauschen (Options → Fly stick oder Pausemenü). Auf kleinen Bildschirmen werden Menüs und Anzeigen verkleinert, damit alles hineinpasst. Im Hochformat erscheint ein Hinweis zum Drehen.
 - **Keine externen Dateien** außer dem SDK: 3D-Bibliothek und Schriften sind eingebettet, die Sounds liegen im Paket.
 
 ## Getestet
@@ -90,6 +90,7 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
   - Knöpfe: Kamera, Pause, Dauerfeuer mit Raketen, passende Knöpfe je Einsatz (z. B. „Drop“ beim Löschen, „Hook“ beim Container).
   - Listen (Missionen, Hangar) lassen sich mit dem Finger scrollen.
   - Hochformat: Hinweis zum Drehen, das Spiel pausiert.
+  - Sticks tauschen: Danach fliegt der rechte Stick und der linke steigt/sinkt; die Einstellung bleibt nach dem Neuladen erhalten.
   - Playgama-Fassung auf dem Handy: SDK, Sounds, Touch und Werbung nach der Mission laufen zusammen ohne Fehler.
 
 ## Beim Hochladen angeben

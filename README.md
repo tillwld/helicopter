@@ -220,8 +220,9 @@ Sobald man den Bildschirm berührt, erscheinen im Flug zwei Sticks und Knöpfe. 
 | Wischen in der oberen Bildschirmhälfte | Kamera drehen |
 
 - Die Sticks „schwimmen“: Wo der Daumen im unteren Bereich aufsetzt, ist die Mitte des Sticks.
+- **Sticks tauschen:** Unter **Options → Fly stick** oder im Pausemenü („Fly stick: Left / Right“) wählst du, welcher Daumen fliegt. Die Einstellung wird gespeichert.
 - Auf Touch-Geräten startet das Spiel mit der Steuerhilfe **Beginner**: Lässt man den rechten Stick los, hält der Hubschrauber die Höhe.
-- Auf kleinen Bildschirmen werden Menüs und Anzeigen automatisch verkleinert. Im Hochformat erscheint der Hinweis, das Gerät zu drehen, und das Spiel pausiert.
+- Auf kleinen Bildschirmen werden Menüs und Anzeigen automatisch verkleinert. Auf dem Handy sind Meldungen, Hinweise und die Aufgabenkarte zusätzlich kompakter, damit mehr vom Spiel zu sehen ist. Im Hochformat erscheint der Hinweis, das Gerät zu drehen, und das Spiel pausiert.
 
 ## Physik
 

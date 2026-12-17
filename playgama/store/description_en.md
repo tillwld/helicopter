@@ -44,6 +44,7 @@ Easy to start, hard to master: choose between Beginner, Standard and Realistic f
 - **Right stick** – up / down = climb / descend, left / right = turn
 - **Buttons** next to the sticks – Fire / Drop, Hook, Hover, Camera, Light, Thermal (depending on the mission)
 - **Pause button** at the top right, swipe the upper half of the screen to look around
+- The sticks can be swapped in Options → Fly stick
 
 ## Genre / categories
 Simulation, Action, Arcade, Flying

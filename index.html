@@ -366,6 +366,8 @@ button{touch-action:manipulation}
 .tc,.tcb{display:none}
 html.touch .tc{display:inline}
 html.touch .tcb{display:block}
+.card .row.tcf{display:none}
+html.touch .card .row.tcf{display:flex}
 html.touch .kb,html.touch .kbn,html.touch #keyBtn,html.touch #mKeys,html.touch #pKeys{display:none}
 /* ---------- Touch-Steuerung ---------- */
 #touch{position:fixed;top:0;right:0;bottom:0;left:0;z-index:15;pointer-events:none;display:none;font-family:var(--txt);--tr:62px;--tbs:52px}
@@ -397,6 +399,26 @@ html.touch #hov{left:calc(50% - 354px);right:auto;top:auto;bottom:14px}
 #rot svg{width:96px;height:96px;margin-bottom:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #rot small{display:block;margin-top:8px;font-size:15px;font-weight:600;opacity:.75}
 html.touch.portrait #rot{display:flex}
+
+/* Handy: Meldungen und Aufgabenkarte kompakter, damit mehr vom Spiel zu sehen ist */
+html.sm #msg{top:100px;font-size:27px;width:min(calc(80vw / var(--ui)),620px)}
+html.sm #msg small{font-size:15px;margin-top:3px}
+html.sm #hint{font-size:15px;padding:5px 12px;max-width:min(calc(60vw / var(--ui)),520px);border-width:1.5px}
+html.sm #warn{top:58px;font-size:16px;padding:4px 12px}
+html.sm #obj{width:min(300px,calc(calc(100vw / var(--ui)) - 250px));padding:8px 11px}
+html.sm #oCat{font-size:12px}
+html.sm #oTitle{font-size:19px}
+html.sm #oText{font-size:14px;line-height:1.3;margin-top:3px}
+html.sm #oInfo{font-size:13px;margin-top:3px}
+html.sm #wp{font-size:13px}
+html.sm #rcT{font-size:30px}
+html.sm #race.duty #rcT{font-size:28px}
+html.sm #rcD{font-size:17px}
+html.sm #race.on~#warn{top:142px}
+html.sm #race.on~#msg{top:176px}
+html.sm.touch #inst{-webkit-transform:translateX(-50%) scale(.85);transform:translateX(-50%) scale(.85);-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
+html.sm.touch #hov{-webkit-transform:scale(.85);transform:scale(.85);-webkit-transform-origin:100% 100%;transform-origin:100% 100%}
+html.sm.touch #hint{bottom:172px}
 </style>
 </head>
 <body>
@@ -472,7 +494,8 @@ html.touch.portrait #rot{display:flex}
      <div class="tg">Shadows<button id="oSha" aria-pressed="true"></button></div>
      <div class="tg">Resolution<button id="oRes"></button></div></div>
     <div class="op pnl" style="grid-column:1/-1"><div class="hrow" style="justify-content:space-between"><h3>Controls</h3><button id="keyBtn">Change keys</button></div><div class="ktab" id="mKeys"></div>
-     <p class="note tcb">Touch: left stick = fly (cyclic), right stick = up / down and turn (collective and pedals). The buttons next to the right stick hook loads, fire or drop and set hover power. Swipe the upper half of the screen to look around. Tip: “Beginner” flight assist is the easiest with touch.</p>
+     <div class="tcb" style="margin:6px 0 10px"><div class="tg">Fly stick (cyclic)<button id="oSwap">Left</button></div></div>
+     <p class="note tcb">Touch: one stick flies (cyclic), the other one climbs / descends and turns (collective and pedals). “Fly stick” chooses which thumb flies – also in the pause menu. The buttons next to the right stick hook loads, fire or drop and set hover power. Swipe the upper half of the screen to look around. Tip: “Beginner” flight assist is the easiest with touch.</p>
      <p class="note kbn">Gamepad: left stick = cyclic, right stick = pedals and collective, A = load/winch, RT = fire, X = hover. Drag the mouse to look around, the mouse wheel zooms.</p></div>
    </div>
   </div>
@@ -514,7 +537,7 @@ html.touch.portrait #rot{display:flex}
 </div>
 <div id="rot"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="40" rx="4"/><path d="M8 40a24 24 0 0 0 22 18"/><path d="M26 54l4 4-5 3"/><rect x="14" y="30" width="40" height="24" rx="4" opacity=".45"/></svg>Please turn your device sideways<small>Heli Missions 3D is played in landscape</small></div>
 
-<div id="pause" class="ov"><div class="card"><h2>Pause</h2><p class="note" id="pNote" style="font-size:15px"></p><div class="row"><button class="pri" id="pRes">Keep flying</button></div><div class="row"><button id="pKeys">Change keys</button></div><div class="row"><button class="pri" id="pEnd" style="display:none">Clock off – end shift</button></div><div class="row"><button id="pRestart">Restart</button><button id="pMenu">Main menu</button></div></div></div>
+<div id="pause" class="ov"><div class="card"><h2>Pause</h2><p class="note" id="pNote" style="font-size:15px"></p><div class="row"><button class="pri" id="pRes">Keep flying</button></div><div class="row tcf"><button id="pSwap">Fly stick: Left</button></div><div class="row"><button id="pKeys">Change keys</button></div><div class="row"><button class="pri" id="pEnd" style="display:none">Clock off – end shift</button></div><div class="row"><button id="pRestart">Restart</button><button id="pMenu">Main menu</button></div></div></div>
 
 <div id="binds" class="ov" role="dialog" aria-modal="true" aria-labelledby="bH"><div class="card wide"><h2 id="bH">Key bindings</h2>
  <p class="note" style="font-size:15px">Click a field and press the new key. Backspace or Delete clears the binding. Every action has two slots.</p>
@@ -2649,7 +2672,7 @@ const XDEFS=RACES.concat(DUTY),defOf=id=>MISSIONS.find(m=>m.id===id)||XDEFS.find
 let UIS=1;
 function uiFit(){const d=document.documentElement,W=innerWidth,Hh=innerHeight;let s=Math.min(1,Hh/600,W/760);if(s<.45)s=.45;s=Math.round(s*1000)/1000;UIS=s;window.__UIS=s;
  d.style.setProperty('--ui',s);d.classList.toggle('uis',s<1);const vw=W/s,vh=Hh/s;
- [['w520',vw<=520],['w700',vw<=700],['w759',vw<=759],['w900',vw<=900],['w1180',vw<=1180],['h620',vh<=620],['h860',vh<=860],['portrait',Hh>W*1.05]].forEach(c=>d.classList.toggle(c[0],c[1]))}
+ [['w520',vw<=520],['w700',vw<=700],['w759',vw<=759],['w900',vw<=900],['w1180',vw<=1180],['h620',vh<=620],['h860',vh<=860],['portrait',Hh>W*1.05],['sm',Hh<=500||W<=700]].forEach(c=>d.classList.toggle(c[0],c[1]))}
 uiFit();
 
 /* ================= Touch-Steuerung ================= */
@@ -2658,14 +2681,21 @@ const TCH={on:false,shown:false,fire:false,sig:'',R:62,B:52,fireLab:'Fire',
  l:{id:null,cx:0,cy:0,bx:0,by:0,vx:0,vy:0},r:{id:null,cx:0,cy:0,bx:0,by:0,vx:0,vy:0}};
 const TLAB={colUp:'right stick up',colDown:'right stick down',fwd:'left stick',back:'left stick',left:'left stick',right:'left stick',
  yawL:'right stick sideways',yawR:'right stick sideways',hook:'HOOK',hover:'HOVER',cam:'CAM',light:'LIGHT',flir:'IR',engine:'ENGINE',pause:'pause button'};
-function actTxt(id){if(!TCH.on)return bindTxt(id);if(id==='fire')return TCH.fireLab.toUpperCase();return TLAB[id]||bindTxt(id)}
+// Sticks tauschen (Einstellung im Profil): dann fliegt der rechte Daumen
+const tSwap=()=>!!PROF.tswap,tCyc=()=>tSwap()?TCH.r:TCH.l,tCol=()=>tSwap()?TCH.l:TCH.r;
+function actTxt(id){if(!TCH.on)return bindTxt(id);if(id==='fire')return TCH.fireLab.toUpperCase();const t=TLAB[id];if(!t)return bindTxt(id);
+ return tSwap()?t.replace(/\b(left|right) stick/,(x,s)=>(s==='left'?'right':'left')+' stick'):t}
+function renderSwap(){const s=tSwap();$('oSwap').textContent=s?'Right':'Left';$('pSwap').textContent='Fly stick: '+(s?'Right':'Left');
+ $('tsL').querySelector('.cap').textContent=s?'Climb · Turn':'Fly';$('tsR').querySelector('.cap').textContent=s?'Fly':'Climb · Turn'}
+function tSetSwap(v){PROF.tswap=!!v;saveProf();tRelease();TCH.sig='';renderSwap();try{ui('sel')}catch(_){}}
+$('oSwap').addEventListener('click',()=>tSetSwap(!tSwap()));$('pSwap').addEventListener('click',()=>tSetSwap(!tSwap()));
 TCH.l.el=$('tsL');TCH.r.el=$('tsR');TCH.l.zone=$('tzL');TCH.r.zone=$('tzR');
 TCH.l.knob=TCH.l.el.querySelector('.knob');TCH.r.knob=TCH.r.el.querySelector('.knob');
 function tPosBase(S){S.el.style.transform=`translate(${S.bx}px,${S.by}px)`}
 function tDz(v,d){const a=Math.abs(v);return a<d?0:(v<0?-1:1)*(a-d)/(1-d)}
 function stkMove(S,t){let x=(t.clientX-S.bx)/TCH.R,y=(t.clientY-S.by)/TCH.R;const l=Math.sqrt(x*x+y*y);if(l>1){x/=l;y/=l}
  S.knob.style.transform=`translate(${(x*TCH.R).toFixed(1)}px,${(y*TCH.R).toFixed(1)}px)`;
- if(S===TCH.l){S.vx=tDz(x,.08);S.vy=tDz(y,.08)}else{S.vx=tDz(x,.3);S.vy=tDz(y,.14)}}
+ if(S===tCyc()){S.vx=tDz(x,.08);S.vy=tDz(y,.08)}else{S.vx=tDz(x,.3);S.vy=tDz(y,.14)}}
 function stkStart(S,t){S.id=t.identifier;const dx=t.clientX-S.cx,dy=t.clientY-S.cy;
  if(Math.sqrt(dx*dx+dy*dy)>TCH.R*1.25){S.bx=clamp(t.clientX,TCH.R+4,innerWidth-TCH.R-4);S.by=clamp(t.clientY,TCH.R+4,innerHeight-TCH.R-4)}else{S.bx=S.cx;S.by=S.cy}
  S.el.classList.add('act');tPosBase(S);stkMove(S,t)}
@@ -2883,7 +2913,7 @@ function readInput(dt){
  if(gp){const dz=v=>Math.abs(v)<.1?0:v;const a=gp.axes;if(dz(a[1])||dz(a[0])){tf=-dz(a[1]);tr=dz(a[0]);analog=true}if(dz(a[2]))tp=dz(a[2]);if(dz(a[3])){dc=-dz(a[3]);adc=true}
   const bt=gp.buttons.map(b=>b.pressed);if(bt[0]&&!padPrev[0])ACTION.hook();if(bt[2]&&!padPrev[2])ACTION.hover();if(bt[3]&&!padPrev[3])ACTION.cam();padFire=!!bt[7];if(bt[7]&&!padPrev[7])ACTION.fire();
   if(bt[9]&&!padPrev[9])togglePause();padPrev=bt;if(TCH.on&&(analog||adc||bt.some(Boolean)))setTouch(false)}
- if(TCH.shown){const L=TCH.l,Rs=TCH.r;if(L.id!=null){tf=-L.vy;tr=L.vx;analog=true}if(Rs.id!=null){if(Rs.vx)tp=Rs.vx;if(Rs.vy){dc=-Rs.vy;adc=true}}}
+ if(TCH.shown){const L=tCyc(),Rs=tCol();if(L.id!=null){tf=-L.vy;tr=L.vx;analog=true}if(Rs.id!=null){if(Rs.vx)tp=Rs.vx;if(Rs.vy){dc=-Rs.vy;adc=true}}}
  const rate=analog?14:2.4,ap=(c,t)=>c+clamp(t-c,-rate*dt,rate*dt);
  H.sy=ap(H.sy,tf);H.sx=ap(H.sx,tr);H.pd=H.pd+clamp(tp-H.pd,-(analog?14:3)*dt,(analog?14:3)*dt);
  if(ASSIST===0){H.vsCmd=dc>0?dc*5:dc*4}
@@ -3245,7 +3275,7 @@ function renderHangar(){if(!HSEL||!TYPES.some(t=>t.id===HSEL))HSEL=curType().id;
 const hPrev=()=>{buildHeli('civil',TYPES.find(t=>t.id===HSEL));H.model.lvName='menu'};
 const RESL=[[.75,'Low'],[1,'Medium'],[1.5,'High']];
 function applyGfx(){sun.castShadow=GFX.shadows!==false;renderer.setPixelRatio(Math.min(devicePixelRatio,GFX.res||1.5));resize();try{localStorage.setItem('heliEinsatz.grafik.v5',JSON.stringify(GFX))}catch(e){}}
-function renderOpts(){const t=(id,on)=>{$(id).setAttribute('aria-pressed',on);$(id).textContent=on?'On':'Off'};t('oMus',PROF.music);t('oSnd',soundOn);t('oOut',GFX.outline);t('oSha',GFX.shadows!==false);
+function renderOpts(){renderSwap();const t=(id,on)=>{$(id).setAttribute('aria-pressed',on);$(id).textContent=on?'On':'Off'};t('oMus',PROF.music);t('oSnd',soundOn);t('oOut',GFX.outline);t('oSha',GFX.shadows!==false);
  $('oRes').textContent=(RESL.find(r=>r[0]===(GFX.res||1.5))||RESL[2])[1];renderAssist();renderMenuKeys()}
 function go(s,quiet){if(s==='free'){launch('free');return}if(s==='race'||s==='duty'){LIST=s;s='miss'}else if(s==='miss'&&!quiet)LIST='miss';
  const prev=scr;scr=s;for(const id of['title','main','miss','hangar','opts'])$(id).classList.toggle('on',id===s);$('menu').classList.toggle('title',s==='title');
@@ -3418,7 +3448,7 @@ let si=0;
 function nextStep(){if(si>=steps.length){resize();setState('menu');$('loading').classList.remove('on');menuInit();requestAnimationFrame(frame);return}
  $('ldTxt').textContent=steps[si][0];$('ldBar').style.width=(si/steps.length*100)+'%';
  setTimeout(()=>{steps[si][1]();si++;nextStep()},30)}
-resize();renderMenuKeys();nextStep();
+resize();renderMenuKeys();renderSwap();nextStep();
 window.__G={earn,get AU(){return AU},SND,MUS,beep,sfx,ui,jingle,dutyForce:t=>{dutyClear(M);const C={type:t,t:0,ph:0,hold:0,obj:[]};M.C=C;CALLDEF[t].make(M,C);C.pay=Math.round(DPAY[t]*(M.def.duty.night?1.5:1));M.lastType=t;M.nc++;return C},treeHit,wireHit,waterLevelAt,RACES,DUTY,RACEB,DUTYB,trackGates,defOf,TRACKS,get LIST(){return LIST},CROPE,HROPE,canHook,LIFE,NEWS,fireRocket,get CXL(){return CXL},get CZL(){return CZL},traffic,heliHit,inselfunk,tick(sec){const dt=1/120;for(let i=0;i<sec*120;i++){if(state!=='play')break;physStep(dt);simT+=dt;M.t+=dt;if(!H.crashed&&!M.endAt)M.def.update(M,dt);updateShots(dt);if(M.endAt&&simT>=M.endAt){M.endAt=0;if(H.crashed)endMission(false,H.crashWhy+'.');else if(M.failTxt)endMission(false,M.failTxt);else endMission(M.win,M.win?'All tasks completed.':'')}}},
  get ACTION(){return ACTION},get simT(){return simT},cargo,hoist,render,camera,renderer,scene,setState,attitude,H,HP,cargo,hoist,get M(){return M},startMission,physStep,groundH,terrainH,PL,PADS,ZN,blds,trees,setAssist:v=>{ASSIST=v},K,get state(){return state},hoverColEst,get SEARCH(){return SEARCH},get CLIMB(){return CLIMB},get ACC(){return ACC},get FIRES0(){return FIRES0},WIRES,ROADS,RN,LAKE:()=>LAKE_LV,get MEDALS(){return MEDALS},go,get scr(){return scr},PROF,applyType,TYPES,BRIDGE,get WF(){return WF},GFX,MED,launch,wind,MISSIONS,coastSD,natural,mapC,applyTOD};
 }
