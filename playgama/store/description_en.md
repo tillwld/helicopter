@@ -39,6 +39,12 @@ Easy to start, hard to master: choose between Beginner, Standard and Realistic f
 - **H** – flight assist, **M** – sound on/off, **P** – pause
 - All keys can be changed in Options → Change keys. Gamepads are supported.
 
+**Touch (phone and tablet, landscape):**
+- **Left stick** – fly (cyclic)
+- **Right stick** – up / down = climb / descend, left / right = turn
+- **Buttons** next to the sticks – Fire / Drop, Hook, Hover, Camera, Light, Thermal (depending on the mission)
+- **Pause button** at the top right, swipe the upper half of the screen to look around
+
 ## Genre / categories
 Simulation, Action, Arcade, Flying
 
@@ -47,7 +53,7 @@ helicopter, flight, simulator, 3d, rescue, police, firefighter, military, racing
 
 ## Technical details
 - Language: English
-- Devices: Desktop (keyboard or gamepad required)
+- Devices: Desktop (keyboard or gamepad), mobile and tablet (touch controls)
 - Orientation: Landscape
 - Saves progress automatically through Playgama storage
 - One HTML file (3D library and fonts embedded) plus 12 sound files (mp3), no external downloads except the Playgama SDK

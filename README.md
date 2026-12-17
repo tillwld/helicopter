@@ -8,7 +8,7 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 
 ## Spielen
 
-- **Online spielen:** https://tillwld.github.io/helicopter/ – den Link kannst du einfach weiterschicken. Läuft auch auf dem iPad (mit Tastatur).
+- **Online spielen:** https://tillwld.github.io/helicopter/ – den Link kannst du einfach weiterschicken. Läuft auch auf Handy und Tablet (im Querformat, mit Touch-Steuerung) und auf dem iPad mit Tastatur.
 - **`Heli-Einsatz-3D.html`** herunterladen und per Doppelklick im Browser öffnen. Alles steckt in dieser einen Datei (3D-Bibliothek und Schriften eingebettet), sie läuft auch ohne Internet und lässt sich einfach weitergeben.
 - `index.html` ist die Entwicklerfassung: Sie lädt Three.js r149 und die Schriften aus dem Internet.
 - Auf iPad und iPhone startet die Datei nicht aus der Dateien-App – dort den Online-Link nehmen.
@@ -205,6 +205,23 @@ Alle Tasten lassen sich im Menü unter **Options → Change keys** (auch im Paus
 Hinweis: Strg + W schließt im Browser den Tab und lässt sich nicht abfangen. Wer Strg zum Sinken nutzt, lässt beim Vorwärtsfliegen besser kurz los oder nimmt die Leertaste.
 
 Gamepad: linker Stick = Steuerknüppel, rechter Stick = Pedale und Kollektiv, A = Last/Winde, X = Schwebeflug, Y = Kamera, RT = Feuer, Start = Pause.
+
+### Touch-Steuerung (Handy und Tablet)
+
+Sobald man den Bildschirm berührt, erscheinen im Flug zwei Sticks und Knöpfe. Drückt man eine Taste auf einer Tastatur, verschwinden sie wieder (praktisch fürs iPad mit Tastatur).
+
+| Bedienelement | Funktion |
+|---|---|
+| Linker Stick (unten links) | Steuerknüppel: fliegen (vor, zurück, seitlich) |
+| Rechter Stick (unten rechts) | hoch / runter = steigen / sinken (Kollektiv), links / rechts = drehen (Pedale) |
+| Knöpfe neben dem rechten Stick | Fire / Drop (Raketen, Wasser, Kiste; gedrückt halten = Dauerfeuer), Hook (Last), Hover (Schwebeflug) – je nach Einsatz |
+| Knöpfe neben dem linken Stick | Cam (Kamera), Light (Scheinwerfer), IR (Wärmebild), Engine (Triebwerk im Freiflug) – je nach Einsatz |
+| Knopf oben rechts | Pause |
+| Wischen in der oberen Bildschirmhälfte | Kamera drehen |
+
+- Die Sticks „schwimmen“: Wo der Daumen im unteren Bereich aufsetzt, ist die Mitte des Sticks.
+- Auf Touch-Geräten startet das Spiel mit der Steuerhilfe **Beginner**: Lässt man den rechten Stick los, hält der Hubschrauber die Höhe.
+- Auf kleinen Bildschirmen werden Menüs und Anzeigen automatisch verkleinert. Im Hochformat erscheint der Hinweis, das Gerät zu drehen, und das Spiel pausiert.
 
 ## Physik
 

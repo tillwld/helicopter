@@ -67,6 +67,7 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
 - **Belohnungswerbung (Rewarded):** Auf dem Ergebnisbildschirm erscheint „Watch an ad: +€… bonus“, wenn man Geld verdient hat (höchstens 5.000 €). Den Bonus gibt es nur, wenn die Werbung bis zum Ende angesehen wurde. Unterstützt die Plattform keine Belohnungswerbung, wird der Knopf nicht angezeigt.
 - **Keine Emoji als Icons** (Regel 4.3.2). Meldungen überdecken auch in kleinen und quadratischen Fenstern keine anderen Elemente.
 - **Echte Sounddateien** statt erzeugter Töne (Regel 3.3.1 und 3.3.2), siehe oben.
+- **Touch-Steuerung für Handy und Tablet:** zwei Sticks (links fliegen, rechts steigen/sinken und drehen), Knöpfe je nach Einsatz (Fire/Drop, Hook, Hover, Cam, Light, IR) und ein Pause-Knopf. Auf kleinen Bildschirmen werden Menüs und Anzeigen verkleinert, damit alles hineinpasst. Im Hochformat erscheint ein Hinweis zum Drehen.
 - **Keine externen Dateien** außer dem SDK: 3D-Bibliothek und Schriften sind eingebettet, die Sounds liegen im Paket.
 
 ## Getestet
@@ -84,13 +85,20 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
 - Mit den echten Sounddateien: Alle 12 Sounds werden geladen, Rotor, Turbine, Wind und Musik laufen als Schleife, die erzeugten Töne sind stumm. Das Spiel lädt nur `index.html`, das SDK und die Dateien aus `sounds/`.
 - Lautstärke: Jeder Sound wurde mit dem alten, erzeugten Ton verglichen (im Browser berechnet) und angeglichen.
 - Fenstergrößen 1280 × 760, 1024 × 600, 760 × 760 (quadratisch) und 900 × 1100: kein Scrollen, nichts abgeschnitten.
+- Touch (nachgestellte Berührungen mit mehreren Fingern, Handy 844 × 390 und 667 × 375, iPad 1180 × 820):
+  - Steigen mit dem rechten Stick, Loslassen hält die Höhe, Fliegen und Drehen gleichzeitig mit zwei Fingern.
+  - Knöpfe: Kamera, Pause, Dauerfeuer mit Raketen, passende Knöpfe je Einsatz (z. B. „Drop“ beim Löschen, „Hook“ beim Container).
+  - Listen (Missionen, Hangar) lassen sich mit dem Finger scrollen.
+  - Hochformat: Hinweis zum Drehen, das Spiel pausiert.
+  - Playgama-Fassung auf dem Handy: SDK, Sounds, Touch und Werbung nach der Mission laufen zusammen ohne Fehler.
 
 ## Beim Hochladen angeben
 
 - **Title:** Heli Missions 3D (genau so heißt das Spiel auch im Spiel)
 - **Game Engine:** Three.js (oder „HTML5 / JavaScript“, falls Three.js nicht in der Liste steht)
 - **Description / How to play:** aus `store/description_en.md`
-- **Supported Devices:** nur Desktop (es gibt noch keine Touch-Steuerung)
+- **Supported Devices:** Desktop, Mobile und Tablet (Touch-Steuerung ist eingebaut)
+- **Orientation:** Landscape (Querformat). Im Hochformat zeigt das Spiel einen Hinweis zum Drehen und pausiert.
 - **Game Features:** nichts ankreuzen, was das Spiel nicht hat (keine Bestenlisten, keine In-App-Käufe, kein Mehrspieler)
 - **Game Languages:** Englisch
 - **Media:** Icon, Cover und Screenshots aus `store/`
