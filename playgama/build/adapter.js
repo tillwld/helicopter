@@ -10,6 +10,7 @@ var KEYS=['heliEinsatz.profil.v1','heliEinsatz.sterne.v3','heliEinsatz.medaillen
 var B=window.bridge,sdk=false,started=false;
 window.__PG_NOESC=true;   // Esc is reserved by the browser on Playgama
 window.__SNDPACK=true;    // replaced at build time by the list of recorded sounds in sounds/*.mp3
+window.__SNDLOOP={};      // replaced at build time by sounds/loops.json (loop points in seconds)
 function log(){try{console.log.apply(console,['[heli-pg]'].concat([].slice.call(arguments)))}catch(e){}}
 function fmt(n){return '\u20ac'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function progress(p){if(!sdk)return;try{B.setGameLoadingProgress(p)}catch(e){}}

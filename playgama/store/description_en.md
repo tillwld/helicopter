@@ -50,6 +50,9 @@ helicopter, flight, simulator, 3d, rescue, police, firefighter, military, racing
 - Devices: Desktop (keyboard or gamepad required)
 - Orientation: Landscape
 - Saves progress automatically through Playgama storage
-- Single HTML file (3D library and fonts embedded), no external downloads except the Playgama SDK
+- One HTML file (3D library and fonts embedded) plus 12 sound files (mp3), no external downloads except the Playgama SDK
 - Engine: three.js (HTML5 / JavaScript)
 - Age: 7+ (cartoon helicopter action, rockets against vehicles and targets, no blood)
+
+## Credits
+Sounds: Kenney (kenney.nl), aquinn, SketchMan3, mikeask, qubodup, rubberduck – Music: "AlphaTron" by DST. All CC0, via OpenGameArt.org.

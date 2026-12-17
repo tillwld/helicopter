@@ -5,6 +5,7 @@
 - **`heli-missions-3d-playgama.zip`** ist das Paket für den Upload. Darin liegen direkt (ohne Unterordner):
   - `index.html` – das komplette Spiel (3D-Bibliothek und Schriften eingebettet)
   - `playgama-bridge-config.json` – Einstellungen für das Playgama SDK (Pflicht, liegt neben `index.html`)
+  - `sounds/` – 12 Sounddateien (mp3), siehe unten
 - Der Ordner `upload/` enthält dieselben Dateien noch einmal ungepackt.
 - Im Ordner `store/` liegt alles für die Spielseite:
   - `icon_512.png` – Icon 512 × 512
@@ -13,42 +14,44 @@
   - `cover_vertical_1080x1920.png` – Cover im Hochformat
   - `screenshots/` – 6 Screenshots in 1920 × 1080
   - `description_en.md` – Titel, Beschreibung, „How to play“, Kategorien, Tags und technische Angaben (auf Englisch, zum Hineinkopieren)
-- Im Ordner `build/` liegt das Skript, das die Playgama-Fassung aus `Heli-Einsatz-3D.html` baut (siehe unten bei den Sounds).
+- Im Ordner `build/` liegt das Skript, das die Playgama-Fassung aus `Heli-Einsatz-3D.html` baut, und im Unterordner `build/sounds/` liegen die Sounddateien.
+- `CREDITS.md` nennt die Quellen und Urheber der Sounds.
 
-## Wichtig: Diese Punkte musst du noch selbst erledigen
+## Sounds (eingebaut)
 
-### 1. Echte Sounddateien (Pflicht bei Playgama)
+Playgama verlangt Musik und Soundeffekte als **echte Audiodateien** (Regel 3.3.2). Die Playgama-Fassung bringt deshalb 12 mp3-Dateien mit (zusammen etwa 750 KB, im Zip im Ordner `sounds/`). Im Code erzeugte Töne spielt sie nicht mehr ab.
 
-Playgama verlangt Musik und Soundeffekte als **echte Audiodateien (mp3 oder ogg)**. Im Code erzeugte Töne – so wie das Spiel sie jetzt macht – werden abgelehnt (Regel 3.3.2). Das Spiel ist schon vorbereitet: Liegen mp3-Dateien mit den folgenden Namen in `playgama/build/sounds/`, werden sie benutzt. Fehlt eine Datei, bleibt für diesen Ton der alte, erzeugte Klang.
+- Alle Dateien stammen von **OpenGameArt.org** und stehen unter **CC0** (Public Domain). Man darf sie frei benutzen, auch kommerziell und ohne Namensnennung.
+- Quellen und Urheber stehen in **`CREDITS.md`**. Dort steht auch ein kurzer englischer Credit-Satz, den du in die Spielbeschreibung kopieren kannst (freiwillig, aber nett – vor allem Kenney freut sich darüber).
+- Die Dateien wurden geschnitten, nahtlos geloopt und in der Lautstärke an die alten Töne angeglichen (gemessen, höchstens etwa 2 dB Unterschied).
+- **Bitte einmal selbst anhören.** Ich kann die Sounds nicht hören, sondern habe sie nur nach Messwerten (Lautstärke, Tonhöhe, Übergänge der Schleifen) ausgesucht und eingestellt. Wenn dir ein Sound nicht gefällt, sag mir welcher – ich tausche ihn aus.
 
-| Datei | Was sie sein soll |
+| Datei | Wofür im Spiel |
 |---|---|
-| `rotor.mp3` | Hubschrauber-Rotor, nahtlose Schleife (wird je nach Drehzahl schneller oder langsamer abgespielt) |
-| `turbine.mp3` | Turbinen-Pfeifen, nahtlose Schleife |
-| `wind.mp3` | Fahrtwind, nahtlose Schleife |
-| `music.mp3` | Hintergrundmusik, nahtlose Schleife |
-| `click.mp3` | Klick für Menü-Knöpfe |
-| `start.mp3` | kurzer Ton beim Start einer Mission |
-| `success.mp3` | kurze Erfolgs-Melodie (Mission geschafft, Kauf) |
-| `blip.mp3` | kurzer Piepton (Countdown, Warnungen, Tore) – wird in verschiedenen Tonhöhen abgespielt |
+| `rotor.mp3` | Hubschrauber-Rotor, Schleife (wird je nach Drehzahl schneller oder langsamer abgespielt) |
+| `turbine.mp3` | Turbine, Schleife |
+| `wind.mp3` | Fahrtwind, Schleife (lauter, je schneller man fliegt) |
+| `music.mp3` | Menümusik, Schleife |
+| `click.mp3` | Menü-Knöpfe |
+| `start.mp3` | Start einer Mission |
+| `success.mp3` | Erfolgs-Melodie (Mission geschafft, Kauf) |
+| `blip.mp3` | Piepton (Countdown, Warnungen, Tore), in verschiedenen Tonhöhen |
 | `boom.mp3` | Explosion |
 | `rocket.mp3` | Raketenstart |
 | `hit.mp3` | Treffer oder Aufprall |
-| `water.mp3` | Wasser fällt aus dem Löscheimer |
+| `water.mp3` | Wasser aus dem Löscheimer |
 
-Kostenlose Quellen, die man in Spielen benutzen darf (Lizenz bei jeder Datei prüfen): **Kenney.nl** (Audio-Pakete, CC0), **Pixabay** (Soundeffekte und Musik), **Freesound.org** (Filter „Creative Commons 0“), **OpenGameArt.org** (Filter CC0).
-
-Danach die Dateien in `playgama/build/sounds/` legen und das Paket neu bauen – entweder mich darum bitten oder selbst im Ordner `helicopter`:
+Einen Sound selbst austauschen: neue mp3 mit genau demselben Namen in `playgama/build/sounds/` legen (für Schleifen den Eintrag in `loops.json` löschen) und das Paket neu bauen – entweder mich darum bitten oder selbst im Ordner `helicopter`:
 
 ```bash
 python3 playgama/build/mkpg.py Heli-Einsatz-3D.html playgama/upload playgama/heli-missions-3d-playgama.zip
 ```
 
-Die Sounds landen dann im Zip im Unterordner `sounds/`.
+Die normale Fassung (GitHub Pages und `Heli-Einsatz-3D.html`) bleibt eine einzelne Datei und nutzt weiter die im Code erzeugten Töne.
 
-### 2. Im Playgama-Testwerkzeug prüfen
+## Das musst du noch selbst erledigen: im Playgama-Testwerkzeug prüfen
 
-Nach dem Hochladen auf **„Test Game“** klicken. Das QA-Werkzeug von Playgama prüft die Regeln. Einmal kurz durchspielen: Startet das Spiel? Kommt nach einer Mission Werbung? Funktioniert der Bonus?
+Nach dem Hochladen auf **„Test Game“** klicken. Das QA-Werkzeug von Playgama prüft die Regeln. Einmal kurz durchspielen: Startet das Spiel? Hört man Rotor und Musik? Kommt nach einer Mission Werbung? Funktioniert der Bonus?
 
 ## Was ist eingebaut?
 
@@ -63,7 +66,8 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
 - **Zwischenwerbung (Interstitial):** Nach jeder Mission, wenn man auf „Try again“ oder „Main menu“ klickt. Wie oft wirklich Werbung kommt, entscheidet das SDK selbst (so verlangt es Playgama). Das Spiel geht erst nach der Werbung weiter. Klappt die Werbung nicht, geht es sofort weiter.
 - **Belohnungswerbung (Rewarded):** Auf dem Ergebnisbildschirm erscheint „Watch an ad: +€… bonus“, wenn man Geld verdient hat (höchstens 5.000 €). Den Bonus gibt es nur, wenn die Werbung bis zum Ende angesehen wurde. Unterstützt die Plattform keine Belohnungswerbung, wird der Knopf nicht angezeigt.
 - **Keine Emoji als Icons** (Regel 4.3.2). Meldungen überdecken auch in kleinen und quadratischen Fenstern keine anderen Elemente.
-- **Keine externen Dateien** außer dem SDK: 3D-Bibliothek und Schriften sind eingebettet.
+- **Echte Sounddateien** statt erzeugter Töne (Regel 3.3.1 und 3.3.2), siehe oben.
+- **Keine externen Dateien** außer dem SDK: 3D-Bibliothek und Schriften sind eingebettet, die Sounds liegen im Paket.
 
 ## Getestet
 
@@ -77,7 +81,8 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
   - Esc hat keine Wirkung, P pausiert.
   - Ein Spielstand aus der „Cloud“ wird geladen (z. B. 12.345 €).
   - Das Spiel greift kein einziges Mal auf `localStorage` zu.
-- Mit Test-Sounddateien: Alle 12 Sounds werden geladen, Rotor und Musik laufen als Schleife, die erzeugten Töne verstummen.
+- Mit den echten Sounddateien: Alle 12 Sounds werden geladen, Rotor, Turbine, Wind und Musik laufen als Schleife, die erzeugten Töne sind stumm. Das Spiel lädt nur `index.html`, das SDK und die Dateien aus `sounds/`.
+- Lautstärke: Jeder Sound wurde mit dem alten, erzeugten Ton verglichen (im Browser berechnet) und angeglichen.
 - Fenstergrößen 1280 × 760, 1024 × 600, 760 × 760 (quadratisch) und 900 × 1100: kein Scrollen, nichts abgeschnitten.
 
 ## Beim Hochladen angeben
@@ -92,6 +97,5 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
 
 ## Was Playgama trotzdem ablehnen könnte
 
-- **Sounds**, solange keine echten Audiodateien drin sind (siehe oben).
 - **Komplett mit KI gebaut:** Laut Playgama können Spiele abgelehnt werden, die zu 100 % mit KI erstellt wurden und deren Grafik kein Mensch überarbeitet hat (Regel 4.3.1). Die Grafik besteht zwar aus programmierten 3D-Formen und nicht aus KI-Bildern. Eigene Ideen und Änderungen von dir an Farben, Karte oder Menü helfen trotzdem.
 - **Anleitung für Neulinge** (Regel 3.1.3): Die Flugschule erklärt die Steuerung Schritt für Schritt, aber man muss sie nicht als Erstes spielen.

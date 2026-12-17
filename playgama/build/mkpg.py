@@ -32,6 +32,9 @@ out=out[:bi+6]+'\n<template id="pgBody">'+inner+'</template>\n'+out[si:]
 # 4) Aufgenommene Sounds (sounds/*.mp3) – nur die vorhandenen werden geladen
 sd=os.environ.get('SNDDIR') or os.path.join(here,'sounds');names=sorted(f[:-4] for f in os.listdir(sd) if f.endswith('.mp3')) if os.path.isdir(sd) else []
 out=out.replace('window.__SNDPACK=true;','window.__SNDPACK='+repr(names).replace("'",'"')+';',1)
+import json
+lj=os.path.join(sd,'loops.json');loops=json.load(open(lj)) if names and os.path.exists(lj) else {}
+out=out.replace('window.__SNDLOOP={};','window.__SNDLOOP='+json.dumps(loops,separators=(',',':'))+';',1)
 os.makedirs(outdir,exist_ok=True)
 open(os.path.join(outdir,'index.html'),'w',encoding='utf-8').write(out)
 shutil.copy(os.path.join(here,'playgama-bridge-config.json'),outdir)
