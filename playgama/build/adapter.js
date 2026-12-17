@@ -131,7 +131,12 @@ function wire(){
 /* ---------- boot ---------- */
 if(!(B&&typeof B.initialize==='function')){log('no SDK, starting without it');startGame();return}
 var fallback=setTimeout(function(){log('SDK init timeout, starting game');startGame()},15000);
-B.initialize().then(function(){sdk=true;progress(5);return loadSaves()})
+B.initialize().then(function(){sdk=true;progress(5);
+  // the control scheme follows device.type (desktop: keyboard and mouse only; mobile and tablet: touch)
+  try{window.__PG_DEVICE=String(B.device.type||'')}catch(e){}
+  // platform.language, read once: the game ships in English only, which is the default and the fallback
+  try{window.__PG_LANG=String(B.platform.language||'en')}catch(e){}
+  return loadSaves()})
  .catch(function(e){log('SDK init failed',e)})
  .then(function(){clearTimeout(fallback);startGame()});
 })();

@@ -80,6 +80,7 @@ button.pri:hover{background:linear-gradient(#fff08f,#ffc21d)}
 .chip .rk{display:inline-flex;flex-direction:column;grid-gap:2px;gap:2px}
 .chip .rk i{display:block;width:16px;height:4px;background:var(--y);border:1px solid #000;transform:skewY(-20deg)}
 .chip.snd{cursor:pointer;min-height:40px}
+.spk{width:20px;height:20px;vertical-align:-4px;flex:none}#pMute .spk{margin-right:6px}
 /* Titelbildschirm */
 #title{flex-direction:column;align-items:center;justify-content:center;grid-gap:22px;gap:22px;text-align:center;padding:20px}
 .logo{position:relative;line-height:.86;animation:bob 3.2s ease-in-out infinite;user-select:none}
@@ -425,7 +426,7 @@ html.touch #touch.on{display:block}
 html.touch #keys{display:none!important}
 html.touch #inst{left:50%;right:auto;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
 html.touch #hint{bottom:196px}
-html.touch #hov{left:calc(50% - 354px);right:auto;top:auto;bottom:14px}
+html.touch #hov{left:auto;right:14px;bottom:auto;top:240px;width:130px;height:130px}
 /* Hochformat auf Touch-Geräten: Hinweis zum Drehen */
 #rot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;display:none;background:radial-gradient(circle at 50% 40%,#4d6d9c,#1e2a3e 70%);color:#fff;align-items:center;justify-content:center;flex-direction:column;text-align:center;font:700 20px/1.35 var(--txt);padding:24px}
 #rot svg{width:96px;height:96px;margin-bottom:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -437,6 +438,7 @@ html.sm #msg{top:100px;font-size:27px;width:min(calc(80vw / var(--ui)),620px)}
 html.sm #msg small{font-size:15px;margin-top:3px}
 html.sm #hint{font-size:15px;padding:5px 12px;max-width:min(calc(60vw / var(--ui)),520px);border-width:1.5px}
 html.sm #warn{top:58px;font-size:16px;padding:4px 12px}
+html.w900:not(.w700):not(.sm) #obj{width:min(370px,calc(calc(100vw / var(--ui)) * .4))}
 html.sm #obj{width:min(300px,calc(calc(100vw / var(--ui)) - 250px));padding:8px 11px}
 html.sm #oCat{font-size:12px}
 html.sm #oTitle{font-size:19px}
@@ -449,7 +451,7 @@ html.sm #rcD{font-size:17px}
 html.sm #race.on~#warn{top:142px}
 html.sm #race.on~#msg{top:176px}
 html.sm.touch #inst{-webkit-transform:translateX(-50%) scale(.85);transform:translateX(-50%) scale(.85);-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
-html.sm.touch #hov{-webkit-transform:scale(.85);transform:scale(.85);-webkit-transform-origin:100% 100%;transform-origin:100% 100%}
+
 html.sm.touch #hint{bottom:172px}
 </style>
 </head>
@@ -462,7 +464,7 @@ html.sm.touch #hint{bottom:172px}
  <div id="pins" aria-label="Mission sites"></div>
  <div id="topbar">
   <button class="brand" id="brandBtn" aria-label="To the main menu">HELI MISSIONS <span>3D</span></button>
-  <div class="stats"><div class="chip cash" id="cashChip" title="Balance"></div><div class="chip" id="rankChip"></div><div class="chip" id="total"></div><div class="chip" id="medChip"></div><button class="chip snd" id="todBtn" aria-label="Change the menu time of day"></button><button class="chip snd" id="musBtn" aria-label="Music on or off"></button></div>
+  <div class="stats"><div class="chip cash" id="cashChip" title="Balance"></div><div class="chip" id="rankChip"></div><div class="chip" id="total"></div><div class="chip" id="medChip"></div><button class="chip snd" id="todBtn" aria-label="Change the menu time of day"></button><button class="chip snd" id="muteBtn" aria-label="Sound on or off"></button></div>
  </div>
  <div id="title" class="scr on">
   <div class="logo" aria-label="Heli Missions 3D"><span class="l1">HELI</span><span class="l2">MISSIONS</span><span class="b3">3D</span></div>
@@ -569,7 +571,7 @@ html.sm.touch #hint{bottom:172px}
 </div>
 <div id="rot"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="40" rx="4"/><path d="M8 40a24 24 0 0 0 22 18"/><path d="M26 54l4 4-5 3"/><rect x="14" y="30" width="40" height="24" rx="4" opacity=".45"/></svg>Please turn your device sideways<small>Heli Missions 3D is played in landscape</small></div>
 
-<div id="pause" class="ov"><div class="card"><h2>Pause</h2><p class="note" id="pNote" style="font-size:15px"></p><div class="row"><button class="pri" id="pRes">Keep flying</button></div><div class="row tcf"><button id="pSwap">Fly stick: Left</button></div><div class="row"><button id="pKeys">Change keys</button></div><div class="row"><button class="pri" id="pEnd" style="display:none">Clock off – end shift</button></div><div class="row"><button id="pRestart">Restart</button><button id="pMenu">Main menu</button></div></div></div>
+<div id="pause" class="ov"><div class="card"><h2>Pause</h2><p class="note" id="pNote" style="font-size:15px"></p><div class="row"><button class="pri" id="pRes">Keep flying</button></div><div class="row tcf"><button id="pSwap">Fly stick: Left</button></div><div class="row"><button id="pMute" aria-label="Sound on or off"></button><button id="pKeys">Change keys</button></div><div class="row"><button class="pri" id="pEnd" style="display:none">Clock off – end shift</button></div><div class="row"><button id="pRestart">Restart</button><button id="pMenu">Main menu</button></div></div></div>
 
 <div id="binds" class="ov" role="dialog" aria-modal="true" aria-labelledby="bH"><div class="card wide"><h2 id="bH">Key bindings</h2>
  <p class="note" style="font-size:15px">Click a field and press the new key. Backspace or Delete clears the binding. Every action has two slots.</p>
@@ -1594,7 +1596,7 @@ function updateDebris(dt){for(let i=debris.length-1;i>=0;i--){const b=debris[i];
 /* ================= Ton ================= */
 const AU={ctx:null};
 function initAudio(){if(AU.ctx){AU.ctx.resume();return}try{const ctx=new(window.AudioContext||window.webkitAudioContext)();AU.ctx=ctx;
- const master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);AU.master=master;
+ const master=ctx.createGain();master.gain.value=PROF.mute?0:.55;master.connect(ctx.destination);AU.master=master;
  const nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.nb=nb;
  const src=ctx.createBufferSource();src.buffer=nb;src.loop=true;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;const rg=ctx.createGain();rg.gain.value=0;
  src.connect(lp).connect(rg).connect(master);
@@ -1953,7 +1955,7 @@ const MISSIONS=[
  stats:M=>[['Rockets used',50-M.ammo]]},
 
 {id:'free',cat:'Free Flight',col:'#5fd6c8',title:'Free Flight',lv:'civil',tod:'day',
- short:'Explore the island without a job.',desc:'No job, no clock. Explore Falkenau: harbour town with a Ferris wheel, red suspension bridge, waterfall at Falcon Lake, Red Canyon, oil rig, lighthouse and the Falkenhorn. Collect the hidden medals along the way! Feel free to try autorotation: key {engine} switches the engine off and on again.',
+ short:'Explore the island without a job.',desc:'No job, no clock. Explore Falkenau: harbour town with a Ferris wheel, red suspension bridge, waterfall at Falcon Lake, Red Canyon, oil rig, lighthouse and the Falkenhorn. Collect the hidden medals along the way! Feel free to try autorotation: the engine switch ({engine}) turns the engine off and on again.',
  goals:['Landing pads are marked on the map','Engine off/on with {engine}'],meta:['Day','Whole island'],
  keys:[['engine','Engine off/on'],['light','Searchlight'],['cam','Camera']],
  start:()=>({p:PADS.base[0],yaw:Math.PI/2}),
@@ -2144,7 +2146,7 @@ const MIL2=[
 /* ---------- Versorgungsabwurf ---------- */
 {id:'airdrop',cat:'Military',col:'#9bb86a',title:'Supply Drop',lv:'military',tod:'dusk',
  short:'Drop crates by parachute onto mountain posts.',desc:'Four observation posts on the mesas need supplies. Landing there is too dangerous – so you drop crates by parachute. The wind drifts the chutes, and the drop computer shows you the impact point. Below 35 m the chute will not open in time!',
- goals:['Supply 4 posts: drop a crate with {fire}, it has to land inside the green circle','Drop from at least 35 m above ground','Tip: press {cam} to switch to the “Down” camera'],meta:['Dusk','Mesas','8 crates','Wind'],
+ goals:['Supply 4 posts: drop a crate with {fire}, it has to land inside the green circle','Drop from at least 35 m above ground','Tip: {cam} switches to the “Down” camera'],meta:['Dusk','Mesas','8 crates','Wind'],
  keys:[['fire','Drop crate'],['cam','Camera']],
  start:()=>({p:PADS.fob[2],yaw:0}),
  spot:P=>P({x:1140,z:-820},520,320),
@@ -2723,6 +2725,8 @@ const TLAB={colUp:'right stick up',colDown:'right stick down',fwd:'left stick',b
  yawL:'right stick sideways',yawR:'right stick sideways',hook:'HOOK',hover:'HOVER',cam:'CAM',light:'LIGHT',flir:'IR',engine:'ENGINE',pause:'pause button'};
 // Sticks tauschen (Einstellung im Profil): dann fliegt der rechte Daumen
 const tSwap=()=>!!PROF.tswap,tCyc=()=>tSwap()?TCH.r:TCH.l,tCol=()=>tSwap()?TCH.l:TCH.r;
+/* text pairs [keyboard/mouse, touch] */
+const tTxt=t=>Array.isArray(t)?t[TCH.on?1:0]:t;
 function actTxt(id){if(!TCH.on)return bindTxt(id);if(id==='fire')return TCH.fireLab.toUpperCase();const t=TLAB[id];if(!t)return bindTxt(id);
  return tSwap()?t.replace(/\b(left|right) stick/,(x,s)=>(s==='left'?'right':'left')+' stick'):t}
 function renderSwap(){const s=tSwap();$('oSwap').textContent=s?'Right':'Left';$('pSwap').textContent='Fly stick: '+(s?'Right':'Left');
@@ -2754,7 +2758,7 @@ document.querySelectorAll('#touch .tb').forEach(b=>{const a=b.dataset.a;
  b.addEventListener('click',()=>tPress(a))});
 function tPlace(id,x,y){const b=$('tb_'+id);b.classList.add('on');b.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`}
 function tLayout(){const W=innerWidth,Hh=innerHeight,mn=Math.min(W,Hh);
- const R=Math.round(clamp(mn*.16,48,82)),B=Math.round(clamp(mn*.135,44,70)),m=Math.round(clamp(mn*.055,12,40));TCH.R=R;TCH.B=B;
+ const R=Math.round(clamp(Math.min(mn*.16,W*.11),44,82)),B=Math.round(clamp(Math.min(mn*.135,W*.095),40,70)),m=Math.round(clamp(mn*.055,12,40));TCH.R=R;TCH.B=B;
  const T=$('touch');T.style.setProperty('--tr',R+'px');T.style.setProperty('--tbs',B+'px');
  TCH.l.cx=m+R;TCH.l.cy=Hh-m-R;TCH.r.cx=W-m-R;TCH.r.cy=Hh-m-R;
  [TCH.l,TCH.r].forEach(S=>{if(S.id==null){S.bx=S.cx;S.by=S.cy;tPosBase(S)}});
@@ -2762,25 +2766,51 @@ function tLayout(){const W=innerWidth,Hh=innerHeight,mn=Math.min(W,Hh);
  const ids=M?M.def.keys.map(k=>k[0]):[];const fk=M&&M.def.keys.find(k=>k[0]==='fire');
  TCH.fireLab=fk?(/drop/i.test(fk[1])?'Drop':/decline/i.test(fk[1])?'Decline':'Fire'):'Fire';
  const fb=$('tb_fire');fb.querySelector('span').textContent=TCH.fireLab;fb.setAttribute('aria-label',TCH.fireLab);fb.classList.toggle('big',TCH.fireLab!=='Decline');
- const has=a=>ids.indexOf(a)>=0,d=R+B*.62+10,rad=Math.PI/180;
- // Rechts um den rechten Stick: Hauptaktionen (oben links, links, oben)
+ const has=a=>ids.indexOf(a)>=0,d=R+B*.62+10,d2=d+B+8,rad=Math.PI/180,br=B/2;
+ // Hindernisse: Instrumente unten in der Mitte, Schwebeanzeige unter der Karte (siehe CSS html.touch #hov)
+ const obst=[],ir=$('inst').getBoundingClientRect();if(ir.width>2)obst.push(ir);
+ obst.push({left:W-148*UIS,top:236*UIS,right:W-10*UIS,bottom:374*UIS});
+ const used=[],free=(x,y)=>x-br>=4&&x+br<=W-4&&y-br>=4&&y+br<=Hh-4&&!obst.some(o=>x+br>o.left-4&&x-br<o.right+4&&y+br>o.top-4&&y-br<o.bottom+4)&&!used.some(u=>Math.hypot(u[0]-x,u[1]-y)<B+6);
+ const place=(S,a,slots)=>{let c=null;for(const [ang,ring] of slots){const dd=ring?d2:d,x=S.cx+dd*Math.cos(ang*rad),y=S.cy-dd*Math.sin(ang*rad);if(!used.some(u=>u[3]===ang+'/'+ring)&&free(x,y)){c=[x,y,0,ang+'/'+ring];break}}
+  if(!c){const [ang,ring]=slots.find(s=>!used.some(u=>u[3]===s[0]+'/'+s[1]))||slots[0],dd=ring?d2:d;c=[S.cx+dd*Math.cos(ang*rad),S.cy-dd*Math.sin(ang*rad),0,ang+'/'+ring]}
+  used.push(c);tPlace(a,c[0],c[1])};
+ // Rechts um den rechten Stick: Hauptaktionen (oben links, links, oben, dann äußerer Ring)
  const right=(TCH.fireLab==='Decline'?['hook','hover','fire']:['fire','hook','hover']).filter(a=>a==='hover'?ASSIST!==0:has(a));
- [135,180,90].forEach((ang,i)=>{if(right[i])tPlace(right[i],TCH.r.cx+d*Math.cos(ang*rad),TCH.r.cy-d*Math.sin(ang*rad))});
- // Links um den linken Stick: Kamera, Licht, Wärmebild, Motor (oben, oben rechts, rechts)
+ right.forEach(a=>place(TCH.r,a,[[135,0],[180,0],[90,0],[112,1],[150,1],[90,1],[170,1]]));
+ // Links um den linken Stick: Kamera, Licht, Wärmebild, Motor (oben, oben rechts, rechts, dann äußerer Ring)
  const left=['cam','light','flir','engine'].filter(a=>a==='cam'||has(a));
- [90,45,0].forEach((ang,i)=>{if(left[i])tPlace(left[i],TCH.l.cx+d*Math.cos(ang*rad),TCH.l.cy-d*Math.sin(ang*rad))});
- if(left[3])tPlace(left[3],TCH.l.cx+d*1.9,TCH.l.cy);
+ left.forEach(a=>place(TCH.l,a,[[90,0],[45,0],[0,0],[68,1],[30,1],[90,1],[10,1]]));
  // Pause oben rechts, links neben der Karte
  tPlace('pause',W-204*UIS-10-B*.4,14*UIS+B*.4)}
+/* HUD: Kompass und Rennanzeige passen in die Lücke zwischen Auftragsbox und Karte (schmale und quadratische Fenster) */
+let HFsig='';
+function hudFit(){if(state!=='play'&&state!=='paused')return;const de=document.documentElement,sig=innerWidth+'x'+innerHeight+'|'+UIS+'|'+TCH.shown+'|'+(TCH.B||0)+'|'+de.className;if(sig===HFsig)return;
+ const o=$('obj').getBoundingClientRect(),mp=$('map').getBoundingClientRect();if(o.width<2)return;HFsig=sig;
+ let rl=mp.width>2?mp.left:innerWidth;if(TCH.shown){const pb=$('tb_pause').getBoundingClientRect();if(pb.width>2)rl=Math.min(rl,pb.left)}
+ const g=12*UIS,l=o.right+g,r=rl-g,cx=innerWidth/2,c=$('compass');
+ let w=Math.min(300*UIS,2*Math.min(cx-l,r-cx)),x=cx-w/2;if(w<200*UIS){w=Math.min(300*UIS,r-l);x=l+(r-l-w)/2}
+ if(w<110*UIS)c.style.visibility='hidden';else{c.style.visibility='';const vw=Math.round(w/UIS);if(c.width!==vw)c.width=vw;c.style.width=vw+'px';c.style.left=Math.round(x/UIS)+'px';c.style.transform='none'}
+ const rc=$('race'),rcx=cx-150*UIS<l?(l+r)/2:cx;rc.style.left=Math.round(rcx/UIS)+'px';rc.style.maxWidth=Math.max(160,Math.round((r-l)/UIS))+'px'}
+/* Meldungen (#warn, #msg) weichen unter die Auftragsbox aus, wenn die Mitte zu schmal ist */
+let HMn=0;
+function hudMsg(){if(state!=='play'||++HMn%2)return;const o=$('obj').getBoundingClientRect(),w=$('warn'),m=$('msg');w.style.top='';m.style.top='';
+ if(o.width<2||o.right<innerWidth/2-170*UIS)return;const ob=o.bottom/UIS+8,dw=parseFloat(getComputedStyle(w).top),dm=parseFloat(getComputedStyle(m).top);
+ const wv=getComputedStyle(w).display!=='none';
+ if(wv&&ob>dw){w.style.top=ob+'px';m.style.top=(dm+ob-dw)+'px'}else if(!wv&&ob>dm)m.style.top=ob+'px'}
 function tSync(){const pt=document.documentElement.classList.contains('portrait');
  if(TCH.on&&pt&&state==='play')togglePause();
  const show=TCH.on&&state==='play'&&!pt;
  if(show!==TCH.shown){TCH.shown=show;$('touch').classList.toggle('on',show);if(!show)tRelease();TCH.sig=''}
  if(!show)return;const sig=(M?M.def.id:'')+'|'+ASSIST+'|'+innerWidth+'x'+innerHeight+'|'+UIS;if(sig!==TCH.sig){TCH.sig=sig;tLayout()}}
-function setTouch(v){v=!!v;if(TCH.on===v)return;TCH.on=v;document.documentElement.classList.toggle('touch',v);if(!v)tRelease();TCH.sig='';tSync()}
+/* Device type from the Playgama Bridge (window.__PG_DEVICE): desktop and TV never get touch controls,
+   mobile and tablet start with them. Without the Bridge the first touch decides. */
+const TDEV=String(window.__PG_DEVICE||'').toLowerCase(),TOK=TDEV!=='desktop'&&TDEV!=='tv';
+function setTouch(v){v=!!v&&TOK;if(TCH.on===v)return;TCH.on=v;document.documentElement.classList.toggle('touch',v);if(!v)tRelease();TCH.sig='';tSync();
+ try{if(state==='menu'){setTipText();renderAssist();if(scr==='hangar')renderHangar()}}catch(e){}}
 addEventListener('touchstart',()=>setTouch(true),{capture:true,passive:true});
 addEventListener('gesturestart',e=>e.preventDefault());
-if(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches){setTouch(true);ASSIST=0}
+addEventListener('contextmenu',e=>e.preventDefault());
+if(TDEV==='mobile'||TDEV==='tablet'||(!TDEV&&window.matchMedia&&matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches)){setTouch(true);ASSIST=0}
 /* ================= Einsatzorte berechnen ================= */
 let SEARCH,CLIMB,ACC,FIRES0;
 function tent(x,z){const B=new Builder();const y=terrainH(x,z)-.2;B.add(GRoof,0,0,0,'#6f7448',0,5,6,7);B.add(GB,0,-.05,0,'#4d5440',0,5.2,.1,7.2);const m=B.mesh();m.position.set(x,y,z);m.rotation.y=R(0,3);scene.add(m);return m}
@@ -2897,7 +2927,7 @@ function keyName(k){if(!k)return'–';if(KNAME[k])return KNAME[k];if(/^Key[A-Z]$
 const bindTxt=id=>BIND[id].filter(Boolean).map(keyName).join(' / ')||'–';
 const held=id=>BIND[id].some(k=>k&&K[k]);
 const ASN=['Beginner','Standard','Realistic'];
-const ADESC=['Attitude and altitude are held. The climb/descend keys set the climb rate, and when you let go the altitude stays. The helicopter slows down by itself and touches down gently.',
+const ADESC=[['Attitude and altitude are held. The climb/descend keys set the climb rate, and when you let go the altitude stays. The helicopter slows down by itself and touches down gently.','Attitude and altitude are held. The climb stick sets the climb rate, and when you let go the altitude stays. The helicopter slows down by itself and touches down gently.'],
  'Like modern helicopters with autopilot stabilisation: the stick sets the attitude and the torque is compensated. You handle the collective lever – and with it the power – yourself.',
  'No assists. Stick, pedals and collective act directly on the main and tail rotor. “Trim” sets the current stick position as the new centre. Gamepad recommended.'];
 function setFlir(on){flir=on&&!!(H.lv&&H.lv.flir);$('flirOv').style.display=flir?'block':'none';canvas.classList.toggle('flir',flir)}
@@ -3003,11 +3033,11 @@ function drawMap(){const W=190,c=W/2,range=1100,s=(c-4)/range;const hd=Math.atan
   if(k.sq)mc.rect(x-5,y-5,10,10);else mc.arc(x,y,off?4:6,0,TAU);mc.fill();mc.stroke()}
  mc.fillStyle='#fff';mc.strokeStyle='#000';mc.beginPath();mc.moveTo(c,c-9);mc.lineTo(c+6,c+7);mc.lineTo(c,c+3);mc.lineTo(c-6,c+7);mc.closePath();mc.fill();mc.stroke();
  const[nx,ny]=toMap(H.pos.x,H.pos.z-5000);mc.fillStyle='#ff6a2b';mc.font='bold 14px "Barlow Condensed",sans-serif';mc.textAlign='center';mc.textBaseline='middle';mc.fillText('N',nx,ny);
- const deg=(hd/D2R+360)%360;cc.clearRect(0,0,300,38);cc.fillStyle='#fff';cc.strokeStyle='rgba(255,255,255,.6)';cc.textAlign='center';cc.font='600 16px "Barlow Condensed",sans-serif';
+ const deg=(hd/D2R+360)%360,CW=cc.canvas.width,CX=CW/2,CR=CX/2.1;cc.clearRect(0,0,CW,38);cc.fillStyle='#fff';cc.strokeStyle='rgba(255,255,255,.6)';cc.textAlign='center';cc.font='600 16px "Barlow Condensed",sans-serif';
  const L={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};
- for(let a=Math.ceil((deg-70)/5)*5;a<=deg+70;a+=5){const x=150+(a-deg)*2.1,aa=((a%360)+360)%360;cc.beginPath();cc.moveTo(x,0);cc.lineTo(x,aa%15?5:10);cc.stroke();
+ for(let a=Math.ceil((deg-CR)/5)*5;a<=deg+CR;a+=5){const x=CX+(a-deg)*2.1,aa=((a%360)+360)%360;cc.beginPath();cc.moveTo(x,0);cc.lineTo(x,aa%15?5:10);cc.stroke();
   if(L[aa]!==undefined){cc.fillStyle=aa===0?'#ff6a2b':'#fff';cc.fillText(L[aa],x,25)}}
- cc.fillStyle='#ff6a2b';cc.beginPath();cc.moveTo(150,38);cc.lineTo(144,31);cc.lineTo(156,31);cc.fill()}
+ cc.fillStyle='#ff6a2b';cc.beginPath();cc.moveTo(CX,38);cc.lineTo(CX-6,31);cc.lineTo(CX+6,31);cc.fill()}
 
 /* ================= HUD ================= */
 let hudT=0;const wpE=$('wp'),hc2=$('hov').getContext('2d');
@@ -3102,7 +3132,7 @@ function render(){sizeRT();renderer.setRenderTarget(rt);
 let last=performance.now(),acc=0,menuT=0,gustT=0;
 // Fehler in einem Teil sollen das Bild nicht einfrieren lassen
 let errSeen=0;function errOnce(e){if(errSeen++<3)console.error(e)}
-function frame(now){requestAnimationFrame(frame);tSync();let dt=Math.min((now-last)/1000,.1);last=now;
+function frame(now){requestAnimationFrame(frame);tSync();hudFit();hudMsg();let dt=Math.min((now-last)/1000,.1);last=now;
  gustT+=dt;const gm=M&&M.def.id==='mountain'?2.2:M&&M.def.id==='sea'?1.6:1;const alt=clamp(H.pos.y/600,0,1);
  wind.copy(WIND);if(M&&M.windBoost)wind.add(M.windBoost);wind.multiplyScalar(1+alt*.6);wind.add(v1.set(vnoise(gustT*.25,3)*3*gm,vnoise(gustT*.4,9)*(.6+alt*1.4)*gm,vnoise(gustT*.25,17)*3*gm));
  if(state==='play'){readInput(dt);acc+=dt;let n=0;while(acc>=1/120&&n<14){physStep(1/120);acc-=1/120;n++;simT+=1/120}if(n>=14)acc=0;
@@ -3179,7 +3209,7 @@ const upCost=(T,n)=>Math.round(Math.max(T.price,25000)*[.12,.22,.38][n]/100)*100
 const PAINTS=[{id:'std',name:'Classic',a:'#2a5d8f',b:'#f2f2f0'},{id:'rot',name:'Fire Red',a:'#ff3b30',b:'#ffffff'},{id:'ozean',name:'Ocean',a:'#1982c4',b:'#ffca3a'},{id:'limette',name:'Lime',a:'#8ac926',b:'#1d3557'},
  {id:'bonbon',name:'Candy',a:'#ff70a6',b:'#ffffff'},{id:'nacht',name:'Midnight',a:'#2b2d5c',b:'#ff006e'},{id:'tiger',name:'Tiger',a:'#ff9f1c',b:'#1d1d1d',need:{stars:15}},{id:'gold',name:'Gold',a:'#ffcc33',b:'#3a2a00',need:{med:8}},
  {id:'flagge',name:'Checkered Flag',a:'#1d1d1d',b:'#ffffff',need:{gold:2}},{id:'blau',name:'Blue Lights',a:'#1f5fd6',b:'#ffd23f',need:{score:10000}}];
-const PKEY='heliEinsatz.profil.v1';let PROF={type:'falke',paint:'std',music:true};
+const PKEY='heliEinsatz.profil.v1';let PROF={type:'falke',paint:'std',music:true,mute:false};
 try{Object.assign(PROF,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
 const saveProf=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROF))}catch(e){}};
 const MKEY='heliEinsatz.medaillen.v1';let MED={};try{MED=JSON.parse(localStorage.getItem(MKEY)||'{}')||{}}catch(e){}
@@ -3263,8 +3293,8 @@ const CICON={Training:'M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 9.2V16c0 1.7 2.7 3 6
  Racing:'M5 2h2v20H5V2Zm3 1h12l-2.5 4.5L20 12H8V3Zm2 2v2h2V5h-2Zm4 0v2h2V5h-2Zm-2 2v2h2V7h-2Zm-2 2v2h2V9h-2Zm4 0v2h2V9h-2Z',
  'On Call':'M7 14a5 5 0 0 1 10 0v4H7v-4Zm-2 5h14v3H5v-3ZM11 2h2v4h-2V2ZM3.8 5.2l1.4-1.4 2.5 2.5-1.4 1.4-2.5-2.5Zm14.6-1.4 1.4 1.4-2.5 2.5-1.4-1.4 2.5-2.5Z'};
 const icon=c=>`<svg viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="${CICON[c]||CICON['Free Flight']}"/></svg>`;
-const TIPS=['Tip: the hover key ({hover}) snaps the collective to hover power.','Tip: click the helicopter – it can do tricks!','Tip: Flight School teaches you everything you need for the missions.','Tip: the island radio at the bottom right reports what is happening on the island. “Watch live” flies the camera there.','Tip: under “Missions” the island map shows every mission site – press M to switch views.','Tip: spend the money you earn on new helicopters in the hangar and upgrade them in the workshop.','Tip: in On-Call Duty every call finished on time earns a time bonus.','Tip: when the crosshair turns red, the aim assist guides your rockets onto the target.',
- 'Tip: in Free Flight 12 golden medals hang at the island landmarks.','Tip: there is more room under the red suspension bridge than you think …','Tip: high mountains, thin air – up there the engine has less reserve.','Tip: if the engine fails, lower the collective right away, then flare just before the ground.','Tip: press {cam} to switch cameras – “Look down” helps with loads.'];
+const TIPS=[['Tip: the hover key ({hover}) snaps the collective to hover power.','Tip: in Beginner mode the helicopter holds its altitude by itself when you let go of the climb stick.'],['Tip: click the helicopter – it can do tricks!','Tip: tap the helicopter – it can do tricks!'],'Tip: Flight School teaches you everything you need for the missions.','Tip: the island radio at the bottom right reports what is happening on the island. “Watch live” flies the camera there.',['Tip: under “Missions” the island map shows every mission site – press M to switch views.','Tip: under “Missions” the island map shows every mission site – switch views with Map / List.'],'Tip: spend the money you earn on new helicopters in the hangar and upgrade them in the workshop.','Tip: in On-Call Duty every call finished on time earns a time bonus.','Tip: when the crosshair turns red, the aim assist guides your rockets onto the target.',
+ 'Tip: in Free Flight 12 golden medals hang at the island landmarks.','Tip: there is more room under the red suspension bridge than you think …','Tip: high mountains, thin air – up there the engine has less reserve.','Tip: if the engine fails, lower the collective right away, then flare just before the ground.','Tip: {cam} switches cameras – “Look down” helps with loads.'];
 let scr='title',filt='All',MSPOT=null,menuMark=null,tipI=0,tipT=0;
 function menuMarkInit(){const g=new THREE.Group();const beamM=new THREE.Mesh(new THREE.CylinderGeometry(4,4,400,16,1,true),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.25,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));beamM.position.y=200;
  const arrow=new THREE.Mesh(new THREE.ConeGeometry(9,18,4),new THREE.MeshBasicMaterial({color:0xffd23f}));arrow.rotation.x=Math.PI;const ringM=new THREE.Mesh(new THREE.TorusGeometry(26,2.2,8,40),new THREE.MeshBasicMaterial({color:0xffd23f}));ringM.rotation.x=Math.PI/2;
@@ -3277,9 +3307,9 @@ function missionSpot(m){const P=(v,r,h,y)=>bestView({p:new V3(v.x,y!==undefined?
   case'mountain':return P(CLIMB,430,170);case'sea':return P({x:-560,z:1600},240,95,0);case'crash':return P(ACC,170,80);case'container':return P(PADS.cont,270,140);case'hut':return P(PADS.hut,230,110);
   case'fire':return P({x:FIRES0[0][0],z:FIRES0[0][1]},330,180);case'military':return P(PL.camp,400,230);default:return P({x:0,z:150},2600,1500,0)}}
 function renderTop(){const s=totStars(),r=rankOf(s);$('rankChip').innerHTML=`<span class="rk">${'<i></i>'.repeat(r+1)}</span>${esc(RANKS[r][1])}`;
- $('total').innerHTML=`★ <b>${s}</b> / ${(MISSIONS.length-1)*3}`;$('medChip').innerHTML=`● <b>${medCount()}</b> / ${MEDALS.length}`;$('musBtn').textContent=PROF.music?'♪ On':'♪ Off';
+ $('total').innerHTML=`★ <b>${s}</b> / ${(MISSIONS.length-1)*3}`;$('medChip').innerHTML=`● <b>${medCount()}</b> / ${MEDALS.length}`;renderMute();
  $('navMiss').textContent=`${MISSIONS.length-1} missions · ${s} of ${(MISSIONS.length-1)*3} stars`;$('navFree').textContent=`Medals: ${medCount()} of ${MEDALS.length}`;$('navRace').textContent=`${goldCount()} of ${RACES.length} gold`;$('navDuty').textContent=dutyBest()?`Record: ${fmtE(dutyBest())}`:'Earn money';renderCash();$('navHangar').textContent=`${curType().name} · ${fmtE(PROF.cash)}`}
-function renderAssist(){document.querySelectorAll('.aseg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===ASSIST)));document.querySelectorAll('.adesc').forEach(p=>p.textContent=ADESC[ASSIST]);try{localStorage.setItem('heliEinsatz.hilfe',ASSIST)}catch(e){}}
+function renderAssist(){document.querySelectorAll('.aseg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===ASSIST)));document.querySelectorAll('.adesc').forEach(p=>p.textContent=tTxt(ADESC[ASSIST]));try{localStorage.setItem('heliEinsatz.hilfe',ASSIST)}catch(e){}}
 let LIST='miss';const LSEL={miss:'school',race:'r_hafen',duty:'d_tag'};const mapV=()=>scr==='miss'&&mapOn&&LIST==='miss';
 function cardX(m){let st;if(m.race){const b=RACEB[m.id];st=b?`<span class="st" style="color:${MEDC[b.md]}">${b.md?'● '+MEDN[b.md]+' · ':''}${fmtR(b.t)}</span>`:'<span class="st"><i>no time yet</i></span>'}
  else{const b=DUTYB[m.id];st=`<span class="st">${b?'Record '+fmtE(b.s):'<i>no record yet</i>'}</span>`}
@@ -3311,7 +3341,7 @@ function renderHangar(){if(!HSEL||!TYPES.some(t=>t.id===HSEL))HSEL=curType().id;
  $('ups').innerHTML=!o?`<p class="hint2">You have to buy the ${esc(V.name)} first, then you can upgrade it here.</p>`:UPG.map(u=>{const n=upLv(V,u.id),max=n>=3,c=max?0:upCost(V,n);
   return`<div class="up"><span class="ic">${u.ic}</span><span class="ut"><b>${esc(u.name)}</b><em>${esc(u.desc)}</em></span><span class="pips" aria-label="Level ${n} of 3">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><button data-u="${u.id}" ${max||PROF.cash<c?'disabled':''}>${max?'Maxed':fmtE(c)}</button></div>`}).join('');
  $('paints').innerHTML=PAINTS.map(P=>{const ok=paintOk(P);return`<button class="pt" data-p="${P.id}" style="--a:${P.a};--b:${P.b}" aria-pressed="${P.id===PROF.paint}" ${ok?'':'disabled'} title="${esc(P.name)}${ok?'':needTxt(P)}">${esc(P.name)}</button>`}).join('');
- $('hHint').textContent=HTAB==='types'?'You earn money in missions, races, On-Call Duty and with Free Flight medals. Drag with the mouse to rotate the helicopter.':HTAB==='up'?'Upgrades apply to exactly this helicopter and take effect immediately in all modes.':'The paint job flies with you in Flight School, Free Flight and races. Police, Rescue, Fire, Transport and Military fly in their squadron colours.'}
+ $('hHint').textContent=HTAB==='types'?'You earn money in missions, races, On-Call Duty and with Free Flight medals. '+(TCH.on?'Drag to rotate the helicopter.':'Drag with the mouse to rotate the helicopter.'):HTAB==='up'?'Upgrades apply to exactly this helicopter and take effect immediately in all modes.':'The paint job flies with you in Flight School, Free Flight and races. Police, Rescue, Fire, Transport and Military fly in their squadron colours.'}
 const hPrev=()=>{buildHeli('civil',TYPES.find(t=>t.id===HSEL));H.model.lvName='menu'};
 const RESL=[[.75,'Low'],[1,'Medium'],[1.5,'High']];
 function applyGfx(){sun.castShadow=GFX.shadows!==false;renderer.setPixelRatio(Math.min(devicePixelRatio,GFX.res||1.5));resize();try{localStorage.setItem('heliEinsatz.grafik.v5',JSON.stringify(GFX))}catch(e){}}
@@ -3334,7 +3364,12 @@ $('pressBtn').addEventListener('click',wake);
 $('menu').addEventListener('click',e=>{if(scr==='title'&&!e.target.closest('button')){wake();return}const b=e.target.closest('[data-go]');if(b){initAudio();go(b.dataset.go)}});
 let lastHover=null;$('menu').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&b!==lastHover&&!b.disabled){initAudio();ui('hover')}lastHover=b});
 $('brandBtn').addEventListener('click',()=>go('main'));
-$('musBtn').addEventListener('click',()=>{initAudio();PROF.music=!PROF.music;saveProf();PROF.music?musStart():musStop();renderTop();if(scr==='opts')renderOpts()});
+/* Mute button: silences every game sound (music, effects, engine) and is saved with the profile */
+const SPK_ON='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const SPK_OFF='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function renderMute(){const m=!!PROF.mute;$('muteBtn').innerHTML=(m?SPK_OFF:SPK_ON)+(m?' Off':' On');$('muteBtn').setAttribute('aria-pressed',String(!m));$('pMute').innerHTML=(m?SPK_OFF:SPK_ON)+'Sound: '+(m?'Off':'On')}
+function setMute(m){PROF.mute=!!m;saveProf();if(AU.master)AU.master.gain.setTargetAtTime(PROF.mute?0:.55,AU.ctx.currentTime,.03);renderMute()}
+$('muteBtn').addEventListener('click',()=>{initAudio();setMute(!PROF.mute)});$('pMute').addEventListener('click',()=>setMute(!PROF.mute));
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;renderMissions();const first=MISSIONS.find(m=>(filt==='All'||m.cat===filt));if(first&&!MISSIONS.filter(m=>filt==='All'||m.cat===filt).some(m=>m.id===selId))selectMission(first.id);else selectMission(selId,true);ui('sel')});
 $('mlist').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;if(b.dataset.id===selId&&e.detail===0){launch(selId);return}selectMission(b.dataset.id)});
 $('mlist').addEventListener('dblclick',e=>{const b=e.target.closest('.mc');if(b)launch(b.dataset.id)});
@@ -3360,7 +3395,7 @@ function menuKey(e,k){if(state!=='menu'||$('binds').classList.contains('on'))ret
  if(/^Arrow/.test(k)){const list=[...$(scr).querySelectorAll('button:not([disabled])')].filter(b=>b.offsetParent);const i=list.indexOf(document.activeElement);const d=(k==='ArrowDown'||k==='ArrowRight')?1:-1;
   const n=list[i<0?0:(i+d+list.length)%list.length];if(n){n.focus();e.preventDefault();if(n.classList.contains('mc'))selectMission(n.dataset.id);else ui('hover')}return true}
  return false}
-function setTipText(){$('tip').textContent=TIPS[tipI%TIPS.length].replace(/\{(\w+)\}/g,(x,id)=>actTxt(id))}
+function setTipText(){$('tip').textContent=tTxt(TIPS[tipI%TIPS.length]).replace(/\{(\w+)\}/g,(x,id)=>actTxt(id))}
 
 /* ---------- Kamera und Hubschrauber im Menü ---------- */
 let CINE=null,cineU=0;const mcP=new V3(),mcT=new V3();let mcInit=false;const _e=new THREE.Euler();

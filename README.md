@@ -47,6 +47,7 @@ Eingebaut nach den Playgama-Pflichtschritten: Das SDK lädt vor dem Spiel, Ladef
 - **Missions:** Wahlweise als Liste oder als **Island map**: Die ganze Insel von oben mit Pins für alle Einsatzorte. Ziehen dreht die Karte, das Mausrad zoomt, ein Klick auf einen Pin wählt den Einsatz, ein Doppelklick startet ihn (Taste M schaltet um). In der Liste fliegt die 3D-Kamera zum Einsatzort, Tageszeit und Licht wechseln passend zum Einsatz.
 - **Hangar:** Hubschrauber auf dem Drehteller (mit der Maus drehbar, Mausrad zoomt) mit drei Reitern: **Helicopters** (sieben Typen kaufen und auswählen), **Workshop** (Aufrüstungen) und **Paint** (Lackierung). Mit „Start engine“ läuft der Rotor hoch und der Hubschrauber hebt kurz ab.
 - **Options:** Steuerhilfe, Musik, Soundeffekte, Grafik und Tastenbelegung.
+- **Ton aus:** Der Lautsprecher-Knopf oben im Menü und „Sound: On / Off“ im Pausemenü schalten alle Töne (Musik, Effekte, Motor) stumm. Die Einstellung wird gespeichert.
 - Oben: Kontostand, Rang, Sterne, Medaillen und ein Schalter für die Tageszeit im Menü (Tag, Abend, Nacht). Die Kamera folgt leicht der Maus. Mit Pfeiltasten, Enter und Esc lässt sich das Menü auch per Tastatur bedienen.
 
 ## Die Insel Falkenau
@@ -208,7 +209,7 @@ Gamepad: linker Stick = Steuerknüppel, rechter Stick = Pedale und Kollektiv, A 
 
 ### Touch-Steuerung (Handy und Tablet)
 
-Sobald man den Bildschirm berührt, erscheinen im Flug zwei Sticks und Knöpfe. Drückt man eine Taste auf einer Tastatur, verschwinden sie wieder (praktisch fürs iPad mit Tastatur).
+Sobald man den Bildschirm berührt, erscheinen im Flug zwei Sticks und Knöpfe. Drückt man eine Taste auf einer Tastatur, verschwinden sie wieder (praktisch fürs iPad mit Tastatur). In der Playgama-Fassung entscheidet der Gerätetyp, den Playgama meldet: Handy und Tablet starten mit Touch-Steuerung, am Computer erscheinen nie Touch-Knöpfe. Im Touch-Modus nennen alle Tipps und Hilfetexte Knöpfe und Sticks statt Tasten.
 
 | Bedienelement | Funktion |
 |---|---|
@@ -222,6 +223,7 @@ Sobald man den Bildschirm berührt, erscheinen im Flug zwei Sticks und Knöpfe. 
 - Die Sticks „schwimmen“: Wo der Daumen im unteren Bereich aufsetzt, ist die Mitte des Sticks.
 - **Sticks tauschen:** Unter **Options → Fly stick** oder im Pausemenü („Fly stick: Left / Right“) wählst du, welcher Daumen fliegt. Die Einstellung wird gespeichert.
 - Auf Touch-Geräten startet das Spiel mit der Steuerhilfe **Beginner**: Lässt man den rechten Stick los, hält der Hubschrauber die Höhe.
+- Die Knöpfe suchen sich automatisch freie Plätze neben den Sticks, damit sie nie die Instrumente verdecken. Die Schwebeanzeige der Flugschule sitzt im Touch-Modus unter der Karte.
 - Auf kleinen Bildschirmen werden Menüs und Anzeigen automatisch verkleinert. Auf dem Handy sind Meldungen, Hinweise und die Aufgabenkarte zusätzlich kompakter, damit mehr vom Spiel zu sehen ist. Im Hochformat erscheint der Hinweis, das Gerät zu drehen, und das Spiel pausiert.
 
 ## Physik

@@ -61,11 +61,14 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
 - **`game_ready`** wird gesendet, sobald das Hauptmenü bereit und der Ladebildschirm weg ist.
 - **`gameplay_started` / `gameplay_stopped`** beim Starten, Pausieren und Beenden einer Mission.
 - **Speichern nur über `bridge.storage`:** Die Playgama-Fassung benutzt kein `localStorage` mehr. Beim Start werden alle Spielstände mit einem einzigen `storage.get` geladen. Änderungen werden gesammelt und höchstens alle 2 Sekunden in einem Aufruf gespeichert (sofort bei Missionsende, bei Werbung und wenn der Tab verlassen wird).
-- **Pause und Ton:** Bei Werbung, wenn die Plattform pausiert oder wenn der Tab verlassen wird, wird das Spiel pausiert und der Ton gestoppt. Schaltet die Plattform den Ton aus (`isAudioEnabled`), bleibt das Spiel stumm. Im Spiel gibt es außerdem einen eigenen Ton-Schalter (Taste M und Optionen).
+- **Pause und Ton:** Bei Werbung, wenn die Plattform pausiert oder wenn der Tab verlassen wird, wird das Spiel pausiert und der Ton gestoppt. Schaltet die Plattform den Ton aus (`isAudioEnabled`), bleibt das Spiel stumm. Im Spiel gibt es außerdem einen Stumm-Knopf (Lautsprecher oben im Menü und „Sound: On / Off“ im Pausemenü, Regel 3.3.3), der alle Töne ausschaltet und gespeichert wird.
 - **Keine Esc-Taste:** Pause liegt auf **P**. Esc macht in der Playgama-Fassung nichts, weil der Browser die Taste für das Vollbild braucht.
 - **Zwischenwerbung (Interstitial):** Nach jeder Mission, wenn man auf „Try again“ oder „Main menu“ klickt. Wie oft wirklich Werbung kommt, entscheidet das SDK selbst (so verlangt es Playgama). Das Spiel geht erst nach der Werbung weiter. Klappt die Werbung nicht, geht es sofort weiter.
 - **Belohnungswerbung (Rewarded):** Auf dem Ergebnisbildschirm erscheint „Watch an ad: +€… bonus“, wenn man Geld verdient hat (höchstens 5.000 €). Den Bonus gibt es nur, wenn die Werbung bis zum Ende angesehen wurde. Unterstützt die Plattform keine Belohnungswerbung, wird der Knopf nicht angezeigt.
-- **Keine Emoji als Icons** (Regel 4.3.2). Meldungen überdecken auch in kleinen und quadratischen Fenstern keine anderen Elemente.
+- **Keine Emoji als Icons** (Regel 4.3.2). Anzeigen und Meldungen überdecken auch in kleinen und quadratischen Fenstern keine anderen Elemente (Regel 1.6.4 und 1.6.8): Kompass und Zeitanzeige passen sich der freien Lücke an, Meldungen weichen unter die Auftragsbox aus.
+- **Steuerung nach Gerätetyp** (Regel 1.5.4): Das Spiel liest `device.type` aus dem SDK. Desktop zeigt nie Touch-Knöpfe, Handy und Tablet starten mit Touch-Steuerung. Auf dem Handy nennen alle Tipps und Hilfen Knöpfe und Sticks, keine Tasten oder Maus (Regel 1.4.7).
+- **Langes Drücken** öffnet kein Kontextmenü und markiert keinen Text (Regel 1.4.5).
+- **Sprache:** `platform.language` wird einmal gelesen; das Spiel gibt es nur auf Englisch, das ist Standard und Rückfall (Regel 3.4).
 - **Echte Sounddateien** statt erzeugter Töne (Regel 3.3.1 und 3.3.2), siehe oben.
 - **Touch-Steuerung für Handy und Tablet:** zwei Sticks (links fliegen, rechts steigen/sinken und drehen), Knöpfe je nach Einsatz (Fire/Drop, Hook, Hover, Cam, Light, IR) und ein Pause-Knopf. Die Sticks lassen sich tauschen (Options → Fly stick oder Pausemenü). Auf kleinen Bildschirmen werden Menüs und Anzeigen verkleinert, damit alles hineinpasst. Im Hochformat erscheint ein Hinweis zum Drehen.
 - **Keine externen Dateien** außer dem SDK: 3D-Bibliothek und Schriften sind eingebettet, die Sounds liegen im Paket.
@@ -92,6 +95,8 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
   - Hochformat: Hinweis zum Drehen, das Spiel pausiert.
   - Sticks tauschen: Danach fliegt der rechte Stick und der linke steigt/sinkt; die Einstellung bleibt nach dem Neuladen erhalten.
   - Playgama-Fassung auf dem Handy: SDK, Sounds, Touch und Werbung nach der Mission laufen zusammen ohne Fehler.
+- Checkliste (Stand 17.12.2026, mit nachgebautem SDK): Desktop mit Touchscreen zeigt keine Touch-Knöpfe; Handy startet mit Touch; auf keinem Bildschirm (Titel, Menü, Missionen, Hangar, Optionen, Flug, Pause, Ergebnis) stehen Tasten- oder Maushinweise; Stumm-Knopf schaltet alles stumm und wird gespeichert; Kontextmenü gesperrt.
+- Überlappungen im Flug automatisch gemessen: Handy 568 × 320, 640 × 360, 667 × 375, 844 × 390, quadratisch 500 × 500 und 768 × 768, Tablet 1024 × 768, Desktop 600 × 600, 800 × 800, 1024 × 768 und 1280 × 720, jeweils in sechs Einsätzen – keine Überdeckungen.
 
 ## Beim Hochladen angeben
 
