@@ -2506,14 +2506,50 @@ function dutyDone(M){const C=M.C,ok=C.t<=C.par,tb=ok?Math.round((C.pay*.5+(C.par
  earn(pay);M.earn+=pay;M.done.push({type:C.type,pay,t:C.t,ok});M.dl={txt:`+${fmtE(pay)}`,col:ok?'#7dff9a':'#ffffff',until:simT+2.6};
  showMsg(ok?'Im Zeitziel!':'Erledigt!',ok?`+${fmtE(pay)} · davon ${fmtE(tb)} Zeitbonus`:`+${fmtE(pay)} Lohn · diesmal ohne Zeitbonus`,2.6,'#7dff9a');jingle();
  dutyClear(M);M.wait=3}
-function dutySetup(M){M.earn=0;M.done=[];M.nc=0;M.lastType=null;M.C=null;M.wait=2.2;M.dl=null;M.best=DUTYB[M.def.id]||null;dutyHud(M)}
-function dutyUpdate(M,dt){
+/* ---------- Werkstatt am Flugplatz (Bereitschaft) ---------- */
+const REP_RATE=9,REP_EUR=20;   // Reparatur: % pro Sekunde, Euro pro %
+function wsBuild(M){const P=PADS.base[2],y=P.y,W={p:P,act:false,due:0,cost:0,warned:{},mech:[]};
+ const tex=canvasTex(512,80,(g,w,h)=>{g.fillStyle='#1982c4';g.fillRect(0,0,w,h);g.fillStyle='#ffffff';g.font='700 52px Fredoka, "Trebuchet MS", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('WERKSTATT',w/2+30,h/2+3);
+  g.save();g.translate(62,40);g.rotate(-Math.PI/4);g.fillRect(-5,-4,40,8);g.beginPath();g.arc(-14,0,15,0,TAU);g.fill();g.fillStyle='#1982c4';g.fillRect(-34,-5,18,10);g.restore()},false);
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(20,3.1),new THREE.MeshBasicMaterial({map:tex}));sign.position.set(-1150,y+13.5,664.9);objs(M,sign);scene.add(sign);
+ const rg=flatRing(14,15.5,0x4cc9f0,.85);rg.position.set(P.x,y+.35,P.z);objs(M,rg);W.ring=rg;
+ const B=new Builder();B.add(GB,0,.55,0,'#d62828',0,1.6,.9,.8);for(let i=0;i<3;i++)B.add(GB,0,.3+i*.28,.41,'#9d1c1c',0,1.4,.05,.02);B.add(GB,0,1.05,0,'#2b2f36',0,1.7,.1,.9);for(const x of[-.65,.65])B.add(GC8,x,.12,0,'#1d1f22',0,.25,.2,.25,0,Math.PI/2);
+ for(let i=0;i<3;i++)B.add(GC12,3,.22+i*.42,.4,'#1d1f22',0,1.3,.4,1.3);B.add(GB,-2.6,.6,.2,'#ffb020',0,.9,1.2,.9);
+ const cart=B.mesh();cart.position.set(P.x+22,y,P.z-12);cart.rotation.y=.3;scene.add(cart);objs(M,cart);
+ for(const[dx,dz,sd]of[[-9,-20,-1],[9,-21,1]]){const m=person('#ff8a1a');const home=new V3(P.x+dx,y,P.z+dz);m.position.copy(home);objs(M,m);W.mech.push({m,home,sd})}
+ return W}
+const _wr=new V3(),_wt=new V3();
+function wsFinish(M,W,full){const c=Math.round(W.due);if(c>0){earn(-c);M.rep+=c}W.due=0;W.act=false;setProg(null);hint(null);
+ const cost=Math.round(W.cost);M.dl={txt:`−${fmtE(cost)} Reparatur`,col:'#ffb020',until:simT+2.6};
+ showMsg(full?'Repariert!':'Reparatur unterbrochen',`Zustand ${Math.round(H.health)} % · Kosten ${fmtE(cost)}`,2.4,'#4cc9f0');if(full){beep(784,.1);setTimeout(()=>beep(1175,.16),120)}}
+function wsUpdate(M,dt){const W=M.ws;if(!W||H.crashed)return;const hp=H.health;
+ for(const th of[75,50,25])if(hp<th&&!W.warned[th]){W.warned[th]=1;if(!W.act)showMsg(`Zustand ${Math.round(hp)} %`,'Reparieren lassen: in der Werkstatt am Flugplatz landen (blauer Ring)',3,'#ffb020')}
+ if(hp>=99.5)W.warned={};
+ const on=landedAt(W.p,15);W.ring.material.color.set(on?0x7dff9a:0x4cc9f0);
+ if(on&&hp<99.5){const afford=(PROF.cash-W.due)/REP_EUR;
+  if(!W.act&&afford<1){hint(`Werkstatt: Nicht genug Geld für die Reparatur (${fmtE(REP_EUR)} pro %)`);W.hinted=true;return}
+  if(!W.act){W.act=true;W.cost=0;showMsg('Werkstatt','Reparatur läuft – bleib kurz stehen',2,'#4cc9f0');beep(523,.08)}
+  const add=Math.max(0,Math.min(REP_RATE*dt,100-hp,afford));H.health+=add;W.due+=add*REP_EUR;W.cost+=add*REP_EUR;
+  if(W.due>=60){const c=Math.floor(W.due);earn(-c);W.due-=c;M.rep+=c}
+  if(rnd()<dt*10){_wr.set(R(-1.6,1.6),R(.4,1.6),R(-2.5,2.5)).applyQuaternion(H.q).add(H.pos);_wr.y-=1;for(let k=0;k<6;k++)glow.emit(_wr.x,_wr.y,_wr.z,R(-3,3),R(1,5),R(-3,3),R(.2,.45),.35,.1,1,R(.7,.95),.35,1,-9.8)}
+  if(rnd()<dt*4)beep(R(1700,2600),.03,.05);
+  setProg(H.health/100,'#4cc9f0');hint(`Werkstatt: Reparatur ${Math.round(H.health)} % · Kosten bisher ${fmtE(Math.round(W.cost))}`);
+  if(H.health>=99.5){const r=100-H.health;W.due+=r*REP_EUR;W.cost+=r*REP_EUR;H.health=100;wsFinish(M,W,true)}else if(add<=0){wsFinish(M,W,false);hint('Werkstatt: Das Geld reicht nicht für mehr Reparatur');W.hinted=true}}
+ else if(W.act)wsFinish(M,W,false);
+ else if(W.hinted&&!on){W.hinted=false;hint(null)}
+ // Mechaniker laufen zum Hubschrauber und wieder zurück
+ const rt=_wr.set(1,0,0).applyQuaternion(H.q);rt.y=0;rt.normalize();
+ for(const k of W.mech){const tg=W.act?_wt.copy(H.pos).addScaledVector(rt,3.4*k.sd):_wt.copy(k.home);tg.y=W.p.y;const m=k.m,dx=tg.x-m.position.x,dz=tg.z-m.position.z,d=Math.hypot(dx,dz);
+  if(d>.3){const st=Math.min(d,4.2*dt);m.position.x+=dx/d*st;m.position.z+=dz/d*st;m.rotation.y=Math.atan2(dx,dz);m.position.y=W.p.y+Math.abs(Math.sin(simT*9))*.12}else{m.position.y=W.p.y;if(W.act)m.rotation.y=Math.atan2(H.pos.x-m.position.x,H.pos.z-m.position.z)}}}
+function dutySetup(M){M.rep=0;M.ws=wsBuild(M);M.earn=0;M.done=[];M.nc=0;M.lastType=null;M.C=null;M.wait=2.2;M.dl=null;M.best=DUTYB[M.def.id]||null;dutyHud(M)}
+function dutyUpdate(M,dt){dutyUpdate0(M,dt);wsUpdate(M,dt)}
+function dutyUpdate0(M,dt){
  if(!M.C){M.wait-=dt;setObj('Bereitschaft – warte auf den nächsten Notruf …');setInfo(`Verdient <b>${fmtE(M.earn)}</b> · Rekord <b>${M.best?fmtE(M.best.s):'–'}</b> · Schicht beenden im Pausemenü`);if(M.wait<=0)dutyNew(M);dutyHud(M);return}
  const C=M.C;C.t+=dt;if(CALLDEF[C.type].up(M,C,dt)){dutyDone(M);dutyHud(M);return}
  const tp=CALLDEF[C.type].mk(C),left=C.par-C.t;
  setInfo(`${CT[C.type].i} ${CT[C.type].n} · Lohn <b>${fmtE(C.pay)}</b> · ${left>=0?`Zeitbonus noch <b style="color:#7dff9a">${fmtT(Math.ceil(left))}</b>`:'ohne Zeitbonus'} · <b>${Math.round(hdist(H.pos,tp))} m</b> · ${esc(bindTxt('fire'))} = ablehnen`);dutyHud(M)}
 function dutySkip(M){if(!M.C||M.C.t<1||M.endAt)return;dutyClear(M);M.wait=2;showMsg('Einsatz abgelehnt','Gleich kommt der nächste Notruf',2,'#ff8a7a');beep(330,.2,.15)}
-function dutyMarks(M){const o=[{x:PADS.hosp.x,z:PADS.hosp.z,c:'#ff5a5a',sq:1}];if(M.C){const p=CALLDEF[M.C.type].mk(M.C);o.push({x:p.x,z:p.z,c:CT[M.C.type].c})}return o}
+function dutyMarks(M){const o=[{x:PADS.hosp.x,z:PADS.hosp.z,c:'#ff5a5a',sq:1}];if(M.ws)o.push({x:M.ws.p.x,z:M.ws.p.z,c:'#4cc9f0',sq:1});if(M.C){const p=CALLDEF[M.C.type].mk(M.C);o.push({x:p.x,z:p.z,c:CT[M.C.type].c})}return o}
 function dutyAim(M){const C=M.C;if(!C)return null;if(C.type==='chase')return C.car.p;if(C.type==='search'&&hdist(H.pos,C.pp)<300)return C.pp;return null}
 const dutyStars=s=>s>=30000?3:s>=15000?2:s>=5000?1:0;
 function dutyResult(M,win,text){$('race').className='';dutyClear(M);const old=DUTYB[M.def.id],nb=M.earn>0&&(!old||M.earn>old.s),pb=PAINTS.filter(paintOk).map(P=>P.id),st=dutyStars(M.earn),n=M.done.length,on=M.done.filter(d=>d.ok).length;
@@ -2521,15 +2557,15 @@ function dutyResult(M,win,text){$('race').className='';dutyClear(M);const old=DU
  $('rTitle').textContent=nb&&old?'Neuer Rekord!':win?'Feierabend!':'Schicht abgebrochen';$('rTitle').style.color=win||nb?'#7dff9a':'#ff6b6b';
  $('rText').textContent=(win?'':text+' ')+`${fmtE(M.earn)} verdient in ${n} ${n===1?'Einsatz':'Einsätzen'}${win||!M.earn?'':' – das Geld bleibt dir'}`;
  $('rCrit').innerHTML=M.done.slice(-6).map(d=>`<li class="ok">${CT[d.type].i} ${CT[d.type].n} · ${fmtT(d.t)}${d.ok?' · im Zeitziel':''} · +${fmtE(d.pay)}</li>`).join('')||'<li>Kein Einsatz abgeschlossen</li>';
- $('rStats').innerHTML=[['Verdienst',fmtE(M.earn)],['Einsätze',String(n)],['Im Zeitziel',n?`${on} von ${n}`:'–'],['Bisheriger Rekord',old?fmtE(old.s):'–'],['Schichtdauer',fmtT(M.t)],['Kontostand',fmtE(PROF.cash)]].map(s=>`<span>${esc(s[0])}</span><span>${esc(s[1])}</span>`).join('');
+ $('rStats').innerHTML=[['Verdienst',fmtE(M.earn)],['Einsätze',String(n)],['Im Zeitziel',n?`${on} von ${n}`:'–'],['Bisheriger Rekord',old?fmtE(old.s):'–'],['Schichtdauer',fmtT(M.t)],...(M.rep?[['Reparaturen','−'+fmtE(M.rep)]]:[]),['Kontostand',fmtE(PROF.cash)]].map(s=>`<span>${esc(s[0])}</span><span>${esc(s[1])}</span>`).join('');
  $('rStars').innerHTML=[0,1,2].map(i=>i<st?`<span style="animation-delay:${.15+i*.22}s">★</span>`:'<i>★</i>').join('');
  const news=unlockNews(pb);$('rRank').style.display=news.length?'block':'none';$('rRank').textContent=news.join(' · ');if(M.earn>0)setTimeout(jingle,250);return true}
 const DUTY=[{id:'d_tag',title:'Tagschicht',tod:'day',night:false,col:'#ffd23f',short:'Notrufe am laufenden Band – bei Tageslicht.',
-  desc:'Du hast Bereitschaft. Über Funk kommen Notrufe aus der ganzen Insel: Patienten, Lieferungen, Verfolgungen, Vermisste, Seenot und Luftbilder. Jeder erledigte Einsatz bringt Lohn. Schaffst du ihn im Zeitziel, gibt es einen Zeitbonus obendrauf. Die Schicht läuft, so lange du willst.'},
+  desc:'Du hast Bereitschaft. Über Funk kommen Notrufe aus der ganzen Insel: Patienten, Lieferungen, Verfolgungen, Vermisste, Seenot und Luftbilder. Jeder erledigte Einsatz bringt Lohn. Schaffst du ihn im Zeitziel, gibt es einen Zeitbonus obendrauf. Ist der Hubschrauber beschädigt, repariert ihn die Werkstatt am Flugplatz gegen Bezahlung. Die Schicht läuft, so lange du willst.'},
  {id:'d_nacht',title:'Nachtschicht',tod:'night',night:true,col:'#7b6bff',short:'Dieselben Notrufe – aber im Dunkeln. 1,5-facher Lohn.',
   desc:'Wie die Tagschicht, nur bei Nacht: Der Suchscheinwerfer richtet sich bei Verfolgungen und Suchen von selbst aus. Dafür gibt es 1,5-fachen Lohn.'}]
  .map(D=>({id:D.id,cat:'Bereitschaft',col:D.col,title:D.title,lv:'duty',tod:D.tod,duty:D,short:D.short,desc:D.desc,
-  goals:['Notrufe erledigen und Geld verdienen – es wird sofort gutgeschrieben','Im Zeitziel bleiben: Zeitbonus obendrauf','Zeitziel verpasst? Kein Problem – nur ohne Bonus',`Notruf ablehnen mit {fire}, Feierabend im Pausemenü`],
+  goals:['Notrufe erledigen und Geld verdienen – es wird sofort gutgeschrieben','Im Zeitziel bleiben: Zeitbonus obendrauf','Zeitziel verpasst? Kein Problem – nur ohne Bonus','Schaden? In der Werkstatt am Flugplatz landen und reparieren lassen (20 € pro %)',`Notruf ablehnen mit {fire}, Feierabend im Pausemenü`],
   get meta(){return[{day:'Tag',night:'Nacht'}[D.tod],'Endlos','Rekord: '+(DUTYB[D.id]?fmtE(DUTYB[D.id].s):'–')]},
   keys:[['hook','Last ein-/ausklinken'],['fire','Einsatz ablehnen'],['light','Scheinwerfer'],['cam','Kamera']],
   start:()=>({p:new V3(PADS.base[2].x,0,PADS.base[2].z),yaw:Math.PI/2,air:{agl:30,spd:0}}),

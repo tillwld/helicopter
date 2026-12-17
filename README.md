@@ -113,6 +113,7 @@ Eine Endlos-Schicht ohne Schichtuhr: Die Leitstelle schickt einen zufälligen No
 
 - **Zeitbonus:** Jeder Notruf hat ein Zeitziel (Countdown oben in der Mitte). Wer es schafft, bekommt zusätzlich die Hälfte des Lohns plus 12 € für jede gesparte Sekunde. Wer länger braucht, bekommt einfach den normalen Lohn – die Schicht geht ganz normal weiter.
 - **F** lehnt einen Notruf ab, ohne Strafe
+- **Werkstatt am Flugplatz:** Ist der Hubschrauber beschädigt, landest du im blauen Ring vor dem Hangar mit dem Schild „Werkstatt“ (auf der Karte ein blaues Quadrat). Die Mechaniker reparieren automatisch, solange du stehst: 20 € pro Prozent Zustand, das Geld wird vom Konto abgebucht. Reicht das Geld nicht, wird nur so weit repariert, wie es geht. Bei 75 %, 50 % und 25 % Zustand erinnert dich eine Meldung an die Werkstatt.
 - **Tagschicht** und **Nachtschicht** (nachts mit Suchscheinwerfer und 1,5-fachem Lohn)
 - Am Ende gibt es bis zu drei Sterne (ab 5.000 €, 15.000 € und 30.000 € in einer Schicht), der Rekord wird gespeichert
 
