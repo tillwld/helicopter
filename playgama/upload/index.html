@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
+<style id="pgPre">html,body{background:#0d2235}body{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heli Missions 3D</title>
 <meta name="claude:search" content="A 3D arcade helicopter game in the browser with a low-poly look and realistic rotor and engine physics (power limit, autorotation, ground effect, vortex ring state). On Falkenau Island with its harbour town, Ferris wheel, red suspension bridge, waterfall, Red Canyon, oil rig and high mountains you fly missions: flight school, police chase, night search with a thermal camera, winch rescues in the mountains and at sea, road accident, sling-load transport, hut supply, wildfire, military operations and engine failure. Plus races with ghosts and medals, an endless on-call shift, money, a hangar with 7 helicopters, upgrades and paint jobs, medals in free flight, ranks and fully rebindable keys.">
@@ -160,7 +161,7 @@ button.pri:hover{background:linear-gradient(#fff08f,#ffc21d)}
 .pt{height:58px;border-radius:12px;padding:0;position:relative;background:linear-gradient(135deg,var(--a) 55%,var(--b) 55%);font:600 11px/1 var(--dis);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;color:#fff;text-shadow:0 1px 2px #000}
 .pt[aria-pressed=true]{outline:4px solid var(--y);outline-offset:2px}
 .pt[disabled]{filter:grayscale(.8) brightness(.6);cursor:not-allowed}
-.pt[disabled]::after{content:"🔒";position:absolute;top:6px;font-size:16px}
+.pt[disabled]::after{content:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27%3E%3Crect x=%274%27 y=%2710%27 width=%2716%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3Cpath d=%27M8 10V7a4 4 0 0 1 8 0v3%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27/%3E%3C/svg%3E");position:absolute;top:6px;font-size:16px}
 .hint2{font:700 13px/1.35 var(--txt);color:var(--mut)}
 /* Optionen */
 #opts>.col{height:100%;min-height:0}
@@ -385,10 +386,13 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
 #race.on~#warn{top:174px}
 #race.on~#msg{top:226px}
 @media(max-width:900px){#race.on~#warn{top:158px}#race.on~#msg{top:206px}}
+/* schmale oder quadratische Fenster: Warnung und Meldungen unter die Missionskarte */
+@media(max-width:1180px){#warn{top:192px}#msg{top:244px}}
 #xh.lock::before,#xh.lock::after{background:#ff4d4d}#xh.lock i{border-color:#ff4d4d;transform:scale(.8)}
 </style>
 </head>
 <body>
+<template id="pgBody">
 <canvas id="c" tabindex="0"></canvas>
 
 <div id="loading" class="ov on"><div class="mini">HELI MISSIONS</div><div class="bar"><i id="ldBar"></i></div><div id="ldTxt" class="note">Generating the island …</div></div>
@@ -418,11 +422,11 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
    <button class="nb" data-go="opts" style="--nc:var(--p)"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="m19.4 13 .1-1-.1-1 2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1l-.4-2.5h-4l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5-.1 1 .1 1-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></span>Options<small>Controls, help, graphics, sound</small></button>
    <div class="tip" id="tip"></div>
   </div>
-  <div id="funk" class="pnl" aria-live="polite"><div class="fh"><span class="live"><i></i>LIVE</span>Island radio<span class="fc" id="funkCnt"></span></div><div id="funkTxt">All quiet on the island so far …</div><button id="funkBtn" disabled>📷 Watch live</button></div>
+  <div id="funk" class="pnl" aria-live="polite"><div class="fh"><span class="live"><i></i>LIVE</span>Island radio<span class="fc" id="funkCnt"></span></div><div id="funkTxt">All quiet on the island so far …</div><button id="funkBtn" disabled>Watch live</button></div>
  </div>
  <div id="miss" class="scr">
   <div class="col mleft">
-   <div class="hrow"><button class="back" data-go="main" aria-label="Back">◀</button><h2 id="missH">Missions</h2><div class="seg vseg" id="vseg" role="group" aria-label="View"><button data-v="list">☰ List</button><button data-v="map">🗺 Island map</button></div><div class="filters" id="filters"></div></div>
+   <div class="hrow"><button class="back" data-go="main" aria-label="Back">◀</button><h2 id="missH">Missions</h2><div class="seg vseg" id="vseg" role="group" aria-label="View"><button data-v="list">List</button><button data-v="map">Island map</button></div><div class="filters" id="filters"></div></div>
    <p class="maphint">Drag to rotate the map · mouse wheel zooms · click a pin to select a mission · double-click starts it</p>
    <div id="mlist" role="group" aria-label="Missions"></div>
   </div>
@@ -445,7 +449,7 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
    <div id="hTypes"><div class="types" id="types"></div><button id="tyAct" class="buy"></button></div>
    <div id="hUp"><span class="lbl" id="upHead"></span><div class="ups" id="ups"></div></div>
    <div id="hPaint"><div class="paints" id="paints"></div></div>
-   <button id="engBtn" class="eng">🔑 Start engine</button>
+   <button id="engBtn" class="eng">Start engine</button>
    <p class="hint2" id="hHint"></p>
   </div>
  </div>
@@ -497,14 +501,15 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
 <div id="pause" class="ov"><div class="card"><h2>Pause</h2><p class="note" id="pNote" style="font-size:15px"></p><div class="row"><button class="pri" id="pRes">Keep flying</button></div><div class="row"><button id="pKeys">Change keys</button></div><div class="row"><button class="pri" id="pEnd" style="display:none">Clock off – end shift</button></div><div class="row"><button id="pRestart">Restart</button><button id="pMenu">Main menu</button></div></div></div>
 
 <div id="binds" class="ov" role="dialog" aria-modal="true" aria-labelledby="bH"><div class="card wide"><h2 id="bH">Key bindings</h2>
- <p class="note" style="font-size:15px">Click a field and press the new key. Delete clears the binding, Esc cancels. Every action has two slots.</p>
+ <p class="note" style="font-size:15px">Click a field and press the new key. Backspace or Delete clears the binding. Every action has two slots.</p>
  <p id="bWarn" class="warnbox">Careful: Ctrl together with W closes the tab in most browsers, and that cannot be prevented. If you descend with Ctrl, let go of W while doing so – or use the Space bar.</p>
  <div id="bTable"></div>
  <div class="row"><button id="bReset">Standard</button><button class="pri" id="bClose">Done</button></div></div></div>
 
 <div id="result" class="ov"><div class="card"><div id="rStars"></div><h2 id="rTitle"></h2><div id="rRank"></div><p id="rText" style="margin:0;color:#ece9ff;font-weight:700"></p><ul id="rCrit"></ul><div id="rStats"></div><div class="row"><button class="pri" id="rAgain">Try again</button><button id="rMenu">Main menu</button></div></div></div>
 
-<script>
+</template>
+<script type="text/plain" id="heliThree">
 /**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -1526,18 +1531,31 @@ function initAudio(){if(AU.ctx){AU.ctx.resume();return}try{const ctx=new(window.
  const lfo=ctx.createOscillator();lfo.type='sawtooth';lfo.frequency.value=20;const lg=ctx.createGain();lg.gain.value=0;lfo.connect(lg).connect(rg.gain);
  const tb=ctx.createOscillator();tb.type='sawtooth';tb.frequency.value=800;const tf=ctx.createBiquadFilter();tf.type='bandpass';tf.frequency.value=3200;tf.Q.value=6;const tg=ctx.createGain();tg.gain.value=0;tb.connect(tf).connect(tg).connect(master);
  const src2=ctx.createBufferSource();src2.buffer=nb;src2.loop=true;const lp2=ctx.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=90;const wg=ctx.createGain();wg.gain.value=0;src2.connect(lp2).connect(wg).connect(master);
- src.start();src2.start();lfo.start();tb.start();Object.assign(AU,{rg,lg,lfo,tb,tg,lp,wg})}catch(e){AU.ctx=null}}
-function audioUpdate(){if(!AU.ctx)return;const t=AU.ctx.currentTime,on=((state==='play'||(state==='menu'&&scr==='hangar'&&H.om>.36*HP.Om0))&&soundOn)?1:0,rn=H.om/HP.Om0,r=Math.min(1.2,rn)*on;const ld=clamp(H.Pe/HP.Pmax,0,1.2);
- AU.rg.gain.setTargetAtTime(r*.3,t,.08);AU.lg.gain.setTargetAtTime(r*(.16+ld*.3),t,.08);AU.lfo.frequency.setTargetAtTime(.5+26*rn,t,.1);
- AU.lp.frequency.setTargetAtTime(200+460*ld*rn,t,.1);AU.tb.frequency.setTargetAtTime(H.eng?500+2600*Math.min(1,H.Pe/HP.Pmax*.4+.6*rn):300,t,.3);AU.tg.gain.setTargetAtTime(on*(H.eng?.03:.004),t,.2);
- AU.wg.gain.setTargetAtTime(on*Math.min(1,H.vel.length()/70)*.5,t,.2)}
-function sfx(kind,vol=1){if(!AU.ctx||!soundOn)return;const ctx=AU.ctx,t=ctx.currentTime;const s=ctx.createBufferSource();s.buffer=AU.nb;const f=ctx.createBiquadFilter();const g=ctx.createGain();
+ src.start();src2.start();lfo.start();tb.start();Object.assign(AU,{rg,lg,lfo,tb,tg,lp,wg});sndLoad()}catch(e){AU.ctx=null}}
+/* Optional recorded sound pack: sounds/<name>.mp3, only the names listed in window.__SNDPACK are loaded (Playgama build).
+   Every sound that is not found keeps its synthesized fallback. */
+const SND={buf:{},src:{},tried:false};
+const SNDN=['rotor','turbine','wind','music','click','start','success','blip','boom','rocket','hit','water'];
+function sndLoad(){const L=window.__SNDPACK;if(!Array.isArray(L)||!L.length||SND.tried||!AU.ctx||!window.fetch)return;SND.tried=true;const ctx=AU.ctx;
+ SNDN.filter(n=>L.indexOf(n)>=0).forEach(n=>{fetch('sounds/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{SND.buf[n]=b;
+  if(/^(rotor|turbine|wind)$/.test(n)){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(AU.master);s.start();SND.src[n]={s,g}}
+  if(n==='music'&&MUS.timer&&MUS.timer!==-1){musStop();setTimeout(musStart,1600)}}).catch(()=>{})})}
+function sndPlay(n,vol=1,rate=1){const b=SND.buf[n];if(!b||!AU.ctx)return false;const ctx=AU.ctx,s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g).connect(AU.master);s.start();return true}
+
+function audioUpdate(){if(!AU.ctx)return;const t=AU.ctx.currentTime,on=((state==='play'||(state==='menu'&&scr==='hangar'&&H.om>.36*HP.Om0))&&soundOn)?1:0,rn=H.om/HP.Om0,r=Math.min(1.2,rn)*on;const ld=clamp(H.Pe/HP.Pmax,0,1.2),S=SND.src,mR=S.rotor?0:1,mT=S.turbine?0:1,mW=S.wind?0:1;
+ AU.rg.gain.setTargetAtTime(r*.3*mR,t,.08);AU.lg.gain.setTargetAtTime(r*(.16+ld*.3)*mR,t,.08);AU.lfo.frequency.setTargetAtTime(.5+26*rn,t,.1);
+ AU.lp.frequency.setTargetAtTime(200+460*ld*rn,t,.1);AU.tb.frequency.setTargetAtTime(H.eng?500+2600*Math.min(1,H.Pe/HP.Pmax*.4+.6*rn):300,t,.3);AU.tg.gain.setTargetAtTime(on*(H.eng?.03:.004)*mT,t,.2);
+ AU.wg.gain.setTargetAtTime(on*Math.min(1,H.vel.length()/70)*.5*mW,t,.2);
+ if(S.rotor){S.rotor.g.gain.setTargetAtTime(r*(.55+ld*.35),t,.08);S.rotor.s.playbackRate.setTargetAtTime(.6+.45*Math.min(1.2,rn),t,.1)}
+ if(S.turbine){S.turbine.g.gain.setTargetAtTime(on*(H.eng?.3:0),t,.2);S.turbine.s.playbackRate.setTargetAtTime(H.eng?.75+.45*Math.min(1,H.Pe/HP.Pmax*.4+.6*rn):.5,t,.3)}
+ if(S.wind)S.wind.g.gain.setTargetAtTime(on*Math.min(1,H.vel.length()/70)*.7,t,.2)}
+function sfx(kind,vol=1){if(!AU.ctx||!soundOn)return;if(sndPlay(kind,vol*({boom:1,rocket:.7,hit:.6,water:.8}[kind]||.7)))return;const ctx=AU.ctx,t=ctx.currentTime;const s=ctx.createBufferSource();s.buffer=AU.nb;const f=ctx.createBiquadFilter();const g=ctx.createGain();
  if(kind==='boom'){f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(60,t+1.6);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8)}
  else if(kind==='rocket'){f.type='bandpass';f.frequency.value=1500;g.gain.setValueAtTime(.35*vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.5)}
  else if(kind==='hit'){f.type='highpass';f.frequency.value=2000;g.gain.setValueAtTime(.4*vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.12)}
  else if(kind==='water'){f.type='lowpass';f.frequency.value=1200;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.4*vol,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+2)}
  s.connect(f).connect(g).connect(AU.master);s.start(t,Math.random());s.stop(t+2.2)}
-function beep(fr,dur=.12,vol=.15){if(!AU.ctx||!soundOn)return;const ctx=AU.ctx,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=fr;o.type='square';g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AU.master);o.start();o.stop(t+dur+.02)}
+function beep(fr,dur=.12,vol=.15){if(!AU.ctx||!soundOn)return;if(sndPlay('blip',Math.min(1,vol*3),clamp(fr/880,.4,3)))return;const ctx=AU.ctx,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=fr;o.type='square';g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AU.master);o.start();o.stop(t+dur+.02)}
 
 let shake=0;
 function explode(p,s=1,cols){cols=cols||[H.lv?H.lv.body:'#888','#3a3f45','#2b2f36','#777'];spawnDebris(p,Math.round(7*s*s),cols);
@@ -2150,9 +2168,9 @@ function buildPlanes(){const Y=ZN.air.h;
  const a={o:cp,path:pa,d:0,v:0,acc:3,yaw:Math.PI,yr:0,y:Y,wait:0,ga:false,air:false,kind:'circuit',name:'D-EFAL',
   hold:a=>a.holdAt==='lineup'?runwayBusy():a.holdAt==='park'?!!(M&&state==='play'&&(M.def.id==='school'||M.def.id==='engine')):false,
   onEv:(a,ev)=>{a.holdAt=ev;
-   if(ev==='lift'&&!a.ga){a.air=true;inselfunk('✈ Island hopper D-EFAL is taking off from Falkenau',{o:a.o.g,r:40,h:12})}
-   if(ev==='final'&&runwayBusy()){a.ga=true;inselfunk('✈ D-EFAL is going around – there is a helicopter on the runway!',{o:a.o.g,r:40,h:12})}
-   if(ev==='td'){if(a.ga){a.d=pa.waits.find(w=>w.ev==='roll').d+1;a.jumped=true}else{a.air=false;inselfunk('✈ D-EFAL has landed safely',{o:a.o.g,r:36,h:9})}}
+   if(ev==='lift'&&!a.ga){a.air=true;inselfunk('Island hopper D-EFAL is taking off from Falkenau',{o:a.o.g,r:40,h:12})}
+   if(ev==='final'&&runwayBusy()){a.ga=true;inselfunk('D-EFAL is going around – there is a helicopter on the runway!',{o:a.o.g,r:40,h:12})}
+   if(ev==='td'){if(a.ga){a.d=pa.waits.find(w=>w.ev==='roll').d+1;a.jumped=true}else{a.air=false;inselfunk('D-EFAL has landed safely',{o:a.o.g,r:36,h:9})}}
    if(ev==='park')a.air=false}};
  a.d=pa.waits.find(w=>w.ev==='park').d;a.wait=6;LIFE.planes.push(a);
  // Rundflug um die Insel
@@ -2194,7 +2212,7 @@ function buildBoats(){
  PB.add(GB,-1296,2.5,1421,'#f6e3a8',-.75,4,3,4);PB.add(GRoof,-1296,4,1421,'#e8675c',-.75,5,3,5);
  const fe=boatObj('ferry',8,28),fp=lifePath(ferryPts());
  LIFE.boats.push({o:fe,path:fp,d:fp.waits[0].d,v:0,acc:.8,yaw:Math.PI/2,yr:0,wait:8,max:9,ph:0,heel:0,
-  onEv:(a,ev)=>{const at={o:a.o.g,r:75,h:26};if(ev==='harbor')inselfunk('⛴ The ferry “Seagull” has docked in Falkenau harbour',at);if(ev==='isle')inselfunk('⛴ Ferry “Seagull” reaches Gull Island',at)}});
+  onEv:(a,ev)=>{const at={o:a.o.g,r:75,h:26};if(ev==='harbor')inselfunk('The ferry “Seagull” has docked in Falkenau harbour',at);if(ev==='isle')inselfunk('Ferry “Seagull” reaches Gull Island',at)}});
  // Ausflugsboot im Fjord, unter der Brücke hindurch
  const F=[[1450,-315],[1300,-325],[1200,-355],[1100,-341],[1000,-324],[900,-306],[800,-294],[700,-278],[600,-269],[500,-259]];
  const ctrl=[...F.map(([z,x])=>[x-28,z]),[-255,455],...F.slice().reverse().map(([z,x])=>[x+28,z]),[-315,1500]];
@@ -2285,7 +2303,7 @@ function buildWalkers(){const W=[],Y=ZN.city.h+.05;
 function updateFootball(dt){const F=LIFE.foot;if(!F)return;const b=F.ball;F.cd-=dt;
  b.x+=b.vx*dt;b.z+=b.vz*dt;const fr=Math.max(0,1-.7*dt);b.vx*=fr;b.vz*=fr;
  if(b.z<F.Z0||b.z>F.Z1){b.vz=-b.vz*.6;b.z=clamp(b.z,F.Z0,F.Z1)}
- if(b.x<F.X0||b.x>F.X1){if(Math.abs(b.z-F.cz)<3.6){const t=b.x>F.X1?0:1;F.score[t]++;inselfunk(`⚽ Goal at Falkenau Stadium! ${t?'Blue':'Red'} scores – ${F.score[0]}:${F.score[1]}`,{o:F.m,r:62,h:34});b.x=F.cx;b.z=F.cz;b.vx=b.vz=0;F.cd=2.5}
+ if(b.x<F.X0||b.x>F.X1){if(Math.abs(b.z-F.cz)<3.6){const t=b.x>F.X1?0:1;F.score[t]++;inselfunk(`Goal at Falkenau Stadium! ${t?'Blue':'Red'} scores – ${F.score[0]}:${F.score[1]}`,{o:F.m,r:62,h:34});b.x=F.cx;b.z=F.cz;b.vx=b.vz=0;F.cd=2.5}
   else{b.vx=-b.vx*.5;b.x=clamp(b.x,F.X0,F.X1)}}
  const ch=[null,null];for(const p of F.pl){if(p.keeper)continue;const d=Math.hypot(p.x-b.x,p.z-b.z);if(!ch[p.team]||d<ch[p.team].d)ch[p.team]={p,d}}
  for(const p of F.pl){let tx,tz,sp;const sh=(b.x-F.cx)*.45;
@@ -2352,15 +2370,15 @@ function updateLamps(){const L=LIFE.lamps;if(!L)return;const o=L.o,night=curTod!
 /* ---------- Inselfunk: Meldungen aus dem Inselleben ---------- */
 const BNAMES=['Sunshine','Dandelion','Falkenau Breeze'];
 function ambientNews(){const P=LIFE,c=[];
- P.balloons.forEach((b,i)=>c.push([`🎈 Balloon “${BNAMES[i%3]}” drifts across the island at ${Math.round(b.y/10)*10} m`,{o:b.o.g,r:55,h:14}]));
- if(P.planes[1])c.push(['✈ Sightseeing flight “Island Panorama” circles Falkenau – fully booked',{o:P.planes[1].o.g,r:48,h:10}]);
- if(P.boats[1])c.push(['🛥 Excursion boat “Fjord View” chugs under the suspension bridge',{o:P.boats[1].o.g,r:48,h:20}]);
- const sb=P.boats.filter((b,i)=>i>1&&b.heel>0);if(sb.length)c.push(['⛵ Sailing weather off the coast – fresh westerly breeze',{o:sb[Math.floor(Math.random()*sb.length)].o.g,r:40,h:12}]);
- const big=traffic.filter(v=>v.len>=9);if(big.length){const v=big[Math.floor(Math.random()*big.length)];c.push([v.len===10?'🚌 City bus line 3 rolls through Falkenau':'🚚 Delivery traffic downtown – parcels for everyone!',{o:v.m,r:24,h:9}])}
- if(P.foot)c.push([`⚽ City derby at Falkenau Stadium: Red vs. Blue, ${P.foot.score[0]}:${P.foot.score[1]}`,{o:P.foot.m,r:62,h:34}]);
- if(P.crane)c.push(['🏗 The harbour crane is loading containers onto the “Nordstern”',{p:new V3(P.crane.x,P.crane.Hh+22,1236),r:115,h:48}]);
- const h=P.herds[0];if(h&&h.L.length)c.push(['🐑 The sheep by the village are enjoying the sun',{p:new V3(h.L[0].hx,terrainH(h.L[0].hx,h.L[0].hz)+2,h.L[0].hz),r:34,h:12}]);
- if(P.boats[0])c.push(['⛴ Ferry “Seagull” shuttles between the harbour and Gull Island',{o:P.boats[0].o.g,r:75,h:26}]);
+ P.balloons.forEach((b,i)=>c.push([`Balloon “${BNAMES[i%3]}” drifts across the island at ${Math.round(b.y/10)*10} m`,{o:b.o.g,r:55,h:14}]));
+ if(P.planes[1])c.push(['Sightseeing flight “Island Panorama” circles Falkenau – fully booked',{o:P.planes[1].o.g,r:48,h:10}]);
+ if(P.boats[1])c.push(['Excursion boat “Fjord View” chugs under the suspension bridge',{o:P.boats[1].o.g,r:48,h:20}]);
+ const sb=P.boats.filter((b,i)=>i>1&&b.heel>0);if(sb.length)c.push(['Sailing weather off the coast – fresh westerly breeze',{o:sb[Math.floor(Math.random()*sb.length)].o.g,r:40,h:12}]);
+ const big=traffic.filter(v=>v.len>=9);if(big.length){const v=big[Math.floor(Math.random()*big.length)];c.push([v.len===10?'City bus line 3 rolls through Falkenau':'Delivery traffic downtown – parcels for everyone!',{o:v.m,r:24,h:9}])}
+ if(P.foot)c.push([`City derby at Falkenau Stadium: Red vs. Blue, ${P.foot.score[0]}:${P.foot.score[1]}`,{o:P.foot.m,r:62,h:34}]);
+ if(P.crane)c.push(['The harbour crane is loading containers onto the “Nordstern”',{p:new V3(P.crane.x,P.crane.Hh+22,1236),r:115,h:48}]);
+ const h=P.herds[0];if(h&&h.L.length)c.push(['The sheep by the village are enjoying the sun',{p:new V3(h.L[0].hx,terrainH(h.L[0].hx,h.L[0].hz)+2,h.L[0].hz),r:34,h:12}]);
+ if(P.boats[0])c.push(['Ferry “Seagull” shuttles between the harbour and Gull Island',{o:P.boats[0].o.g,r:75,h:26}]);
  return c}
 function updateNews(dt){LIFE.newsT-=dt;if(LIFE.newsT>0)return;const c=ambientNews();if(!c.length)return;
  const last=NEWS.length?NEWS[NEWS.length-1].t:'';let n=c[Math.floor(Math.random()*c.length)];if(n[0]===last)n=c[(c.indexOf(n)+1)%c.length];
@@ -2370,13 +2388,13 @@ function buildLife(){buildTraffic2();buildPlanes();buildBoats();buildBalloons();
 function updateLife(dt){LIFE.t+=dt;const t=LIFE.t;updatePlanes(dt);updateBoats(dt,t);updateBalloons(dt,t);updateBirds(dt,t);updateHerds(dt);updateFootball(dt);updateWalkers(dt,t);updateCrane(dt);updateLamps();updateNews(dt)}
 
 /* ================= Rennen: Tore, Countdown, Zeit, Medaillen und Geist ================= */
-const RKEY='heliEinsatz.rennen.v1';let RACEB={};try{RACEB=JSON.parse(localStorage.getItem(RKEY)||'{}')||{}}catch(e){}
+const RKEY='heliEinsatz.rennen.v1';let RACEB={};try{RACEB=JSON.parse(__pgStore.getItem(RKEY)||'{}')||{}}catch(e){}
 const MEDN=['No medal','Bronze','Silver','Gold'],MEDC=['#8899aa','#e0915a','#dfe8f2','#ffd23f'];
 function fmtR(t){t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
 function fmtD(d){return(d<0?'−':'+')+Math.abs(d).toFixed(1)+' s'}
 const goldCount=()=>Object.keys(RACEB).filter(k=>RACEB[k].md>=3).length;
 const raceMedal=(T,t)=>t<=T.m[0]?3:t<=T.m[1]?2:t<=T.m[2]?1:0;
-function saveRace(){try{localStorage.setItem(RKEY,JSON.stringify(RACEB))}catch(e){for(const k in RACEB)delete RACEB[k].gh;try{localStorage.setItem(RKEY,JSON.stringify(RACEB))}catch(e2){}}}
+function saveRace(){try{__pgStore.setItem(RKEY,JSON.stringify(RACEB))}catch(e){for(const k in RACEB)delete RACEB[k].gh;try{__pgStore.setItem(RKEY,JSON.stringify(RACEB))}catch(e2){}}}
 function canyonGates(){const P=CANYON.slice().reverse(),out=[];let acc=60,k=0;
  for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
   while(acc<L){const t=acc/L,s=k%2?1:-1;out.push([a[0]+dx*t-dz/L*16*s,a[1]+dz*t+dx/L*16*s,k%3===2?24:13]);k++;acc+=128}acc-=L}
@@ -2479,12 +2497,12 @@ function racePreview(m){if(PREV){scene.remove(PREV);PREV=null}if(!m||!m.race)ret
  const pts=[new V3(m.race.s[0],G0[0].p.y,m.race.s[1])].concat(G0.map(g=>g.p));const lg=new THREE.BufferGeometry().setFromPoints(pts);PREV.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xffd23f,transparent:true,opacity:.7})));scene.add(PREV)}
 
 /* ================= Bereitschaftsdienst: Endlos-Schicht mit Zufallseinsätzen ================= */
-const DKEY='heliEinsatz.dienst.v2';let DUTYB={};try{DUTYB=JSON.parse(localStorage.getItem(DKEY)||'{}')||{}}catch(e){}
+const DKEY='heliEinsatz.dienst.v2';let DUTYB={};try{DUTYB=JSON.parse(__pgStore.getItem(DKEY)||'{}')||{}}catch(e){}
 const dutyBest=()=>Object.keys(DUTYB).reduce((a,k)=>Math.max(a,DUTYB[k].s||0),0);
 const fmtP=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const dpick=a=>a[Math.floor(Math.random()*a.length)];
 const CT={patient:{n:'Patient transport',i:'✚',c:'#ff5a5a'},cargo:{n:'Cargo delivery',i:'▣',c:'#ffb020'},chase:{n:'Pursuit',i:'◉',c:'#5a9bff'},
- search:{n:'Missing person',i:'?',c:'#a98bff'},photo:{n:'Aerial photo',i:'◎',c:'#5fd6c8'},hoist:{n:'Sea rescue',i:'⚓',c:'#ff5a5a'}};
+ search:{n:'Missing person',i:'?',c:'#a98bff'},photo:{n:'Aerial photo',i:'◎',c:'#5fd6c8'},hoist:{n:'Sea rescue',i:'⚓︎',c:'#ff5a5a'}};
 const dSites=()=>[['at the mountain hut',PADS.hut],['in the forest clearing',PADS.forest],['at the building site',PADS.site],['in the stadium',PADS.stadium],['on the oil rig',PADS.rig],['at the military outpost',PADS.fob[1]],['on the police roof',PADS.police],['on the tower roof',PADS.tower],['at the container port',PADS.cont]];
 const dDrops=()=>[['Mountain hut',PADS.hut,'to the mountain hut','at the mountain hut'],['Forest clearing',PADS.forest,'to the forest clearing','in the forest clearing'],['Military outpost',PADS.fob[1],'to the military outpost','at the military outpost'],['Oil rig',PADS.rig,'to the oil rig','on the oil rig'],['Stadium',PADS.stadium,'to the stadium','in the stadium'],['Building site',PADS.site,'to the building site','at the building site']];
 const dAreas=[['in Falcon Forest',240,-330],['on the west coast',-1480,-60],['in Mill Valley',-930,-260],['on the north slope',-620,-700],['near Red Canyon',1250,-650],['by the lake shore',-330,-420],['in the east fields',1320,120],['near the wind turbines',1380,330]];
@@ -2596,7 +2614,7 @@ const _da=new V3();
 function dutyAim(M){const C=M.C;if(!C)return null;if(C.type==='chase'&&C.car)return _da.set(C.car.p.x,C.car.p.y,C.car.p.z);if(C.type==='search'&&hdist(H.pos,C.pp)<300)return C.pp;return null}
 const dutyStars=s=>s>=30000?3:s>=15000?2:s>=5000?1:0;
 function dutyResult(M,win,text){$('race').className='';dutyClear(M);const old=DUTYB[M.def.id],nb=M.earn>0&&(!old||M.earn>old.s),pb=PAINTS.filter(paintOk).map(P=>P.id),st=dutyStars(M.earn),n=M.done.length,on=M.done.filter(d=>d.ok).length;
- if(nb){DUTYB[M.def.id]={s:M.earn,n};try{localStorage.setItem(DKEY,JSON.stringify(DUTYB))}catch(e){}}
+ if(nb){DUTYB[M.def.id]={s:M.earn,n};try{__pgStore.setItem(DKEY,JSON.stringify(DUTYB))}catch(e){}}
  $('rTitle').textContent=nb&&old?'New record!':win?'Shift over!':'Shift aborted';$('rTitle').style.color=win||nb?'#7dff9a':'#ff6b6b';
  $('rText').textContent=(win?'':text+' ')+`${fmtE(M.earn)} earned in ${n} ${n===1?'call':'calls'}${win||!M.earn?'':' – you keep the money'}`;
  $('rCrit').innerHTML=M.done.slice(-6).map(d=>`<li class="ok">${CT[d.type].i} ${CT[d.type].n} · ${fmtT(d.t)}${d.ok?' · on time':''} · +${fmtE(d.pay)}</li>`).join('')||'<li>No calls completed</li>';
@@ -2690,12 +2708,12 @@ function endMission(win,text){if(state!=='play')return;setState('end');
  const stats=[['Flight time',fmtT(m.t)],['Helicopter condition',Math.max(0,Math.round(H.health))+' %'],...(def.stats?def.stats(m):[])];
  $('rStats').innerHTML=stats.map(s=>`<span>${esc(s[0])}</span><span>${esc(s[1])}</span>`).join('');
  $('rStars').innerHTML=win&&def.id!=='free'?[0,1,2].map(i=>i<st?`<span style="animation-delay:${.15+i*.22}s">★</span>`:'<i>★</i>').join(''):'';
- const r0=rankOf(totStars()),old=STARS[def.id]||0,pay=win&&def.id!=='free'?earn(500+300*st+1000*Math.max(0,st-old)):0;if(pay)$('rStats').insertAdjacentHTML('beforeend',`<span>Earnings</span><span class="cash">+${fmtE(pay)}</span>`);if(win&&def.id!=='free'&&st>(STARS[def.id]||0)){STARS[def.id]=st;try{localStorage.setItem(SKEY,JSON.stringify(STARS))}catch(e){}}
+ const r0=rankOf(totStars()),old=STARS[def.id]||0,pay=win&&def.id!=='free'?earn(500+300*st+1000*Math.max(0,st-old)):0;if(pay)$('rStats').insertAdjacentHTML('beforeend',`<span>Earnings</span><span class="cash">+${fmtE(pay)}</span>`);if(win&&def.id!=='free'&&st>(STARS[def.id]||0)){STARS[def.id]=st;try{__pgStore.setItem(SKEY,JSON.stringify(STARS))}catch(e){}}
  const r1=rankOf(totStars());const news=[];if(r1>r0)news.push('Promoted: '+RANKS[r1][1]+'!');$('rRank').style.display=news.length?'block':'none';$('rRank').textContent=news.join(' · ');if(win)setTimeout(jingle,250);
  $('result').classList.add('on');setTimeout(()=>$('rAgain').focus(),50)}
 function setState(s){state=s;$('menu').classList.toggle('on',s==='menu');$('hud').classList.toggle('on',s==='play'||s==='paused'||s==='end');
  $('pause').classList.toggle('on',s==='paused');if(s!=='end')$('result').classList.remove('on')}
-const SKEY='heliEinsatz.sterne.v3';let STARS={};try{STARS=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
+const SKEY='heliEinsatz.sterne.v3';let STARS={};try{STARS=JSON.parse(__pgStore.getItem(SKEY)||'{}')||{}}catch(e){}
 
 /* ================= Eingabe (frei belegbar) ================= */
 const BIND_DEF=[
@@ -2721,8 +2739,8 @@ const BIND_DEF=[
 const BKEY='heliEinsatz.tasten.v1';
 let BIND={};
 function defaultBinds(){const b={};for(const[id,,k]of BIND_DEF)b[id]=[k[0]||null,k[1]||null];return b}
-function loadBinds(){BIND=defaultBinds();try{const s=JSON.parse(localStorage.getItem(BKEY)||'null');if(s)for(const id in BIND)if(Array.isArray(s[id]))BIND[id]=[s[id][0]||null,s[id][1]||null]}catch(e){}}
-function saveBinds(){try{localStorage.setItem(BKEY,JSON.stringify(BIND))}catch(e){}}
+function loadBinds(){BIND=defaultBinds();try{const s=JSON.parse(__pgStore.getItem(BKEY)||'null');if(s)for(const id in BIND)if(Array.isArray(s[id]))BIND[id]=[s[id][0]||null,s[id][1]||null]}catch(e){}}
+function saveBinds(){try{__pgStore.setItem(BKEY,JSON.stringify(BIND))}catch(e){}}
 loadBinds();
 const keyId=e=>e.code.replace(/^(Shift|Control|Alt|Meta)(Left|Right)$/,'$1')||e.key;
 const KNAME={Shift:'Shift',Control:'Ctrl',Alt:'Alt',Meta:'Cmd',Space:'Space',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Enter:'Enter',Tab:'Tab',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Backslash:'\\',Comma:',',Period:'.',Slash:'/',IntlBackslash:'\\',CapsLock:'Caps Lock'};
@@ -2746,16 +2764,16 @@ const ACTION={cam:()=>{if(flir){setFlir(false)}camMode=(camMode+1)%3;showMsg(['C
  sound:()=>{soundOn=!soundOn;showMsg('Sound '+(soundOn?'on':'off'),'',1)},
  pause:()=>togglePause()};
 function togglePause(){if(state==='play'){setState('paused');$('pNote').textContent=M.def.duty?`${M.def.title} · ${fmtE(M.earn)} earned so far – the money is already in your account.`:M.def.title}else if(state==='paused'){setState('play');canvas.focus()}}
-let capture=null;
+let capture=null;const NOESC=!!window.__PG_NOESC;
 addEventListener('keydown',e=>{const k=keyId(e);
- if(capture){e.preventDefault();e.stopPropagation();if(k==='Escape'){capture=null;renderBinds();return}
+ if(capture){e.preventDefault();e.stopPropagation();if(k==='Escape'){if(!NOESC){capture=null;renderBinds()}return}
   if(k==='Backspace'||k==='Delete'){BIND[capture.id][capture.slot]=null}else{for(const id in BIND)BIND[id]=BIND[id].map(x=>x===k?null:x);BIND[capture.id][capture.slot]=k}
   capture=null;saveBinds();renderBinds();renderMenuKeys();return}
  const ours=Object.values(BIND).some(b=>b.includes(k));
  if(state==='play'&&(ours||k==='Space'||k.startsWith('Arrow')))e.preventDefault();
- if($('binds').classList.contains('on')){if(k==='Escape')closeBinds();return}
+ if($('binds').classList.contains('on')){if(k==='Escape'&&!NOESC)closeBinds();return}
  if(menuKey(e,k))return;
- if(k==='Escape'&&!e.repeat){togglePause();return}
+ if(k==='Escape'&&!NOESC&&!e.repeat){togglePause();return}
  K[k]=true;if(state==='play'&&!e.repeat){for(const id in ACTION)if(BIND[id]&&BIND[id].includes(k))ACTION[id]()}
  else if(state==='paused'&&!e.repeat&&BIND.pause.includes(k))togglePause()},true);
 addEventListener('keyup',e=>{K[keyId(e)]=false});
@@ -2885,8 +2903,8 @@ function wireAhead(){if(simT-wireT<.4)return wireW;wireT=simT;wireW=false;const 
 const FLIRBG=new THREE.Color(0x101010);const flirMat=new THREE.MeshLambertMaterial({color:0x6e6e6e,emissive:0x161616}),hotMat=new THREE.MeshBasicMaterial({color:0xffffff});
 /* ---------- Nachbearbeitung: optionale Umrisse, Kantenglättung, Vignette ---------- */
 const GFX={outline:false,shadows:true};
-let gfxSaved=false;try{const o=localStorage.getItem('heliEinsatz.gfx');if(o){gfxSaved=true;const v=JSON.parse(o);delete v.outline;Object.assign(GFX,v)}
- const r=localStorage.getItem('heliEinsatz.grafik.v5');if(r){gfxSaved=true;Object.assign(GFX,JSON.parse(r))}}catch(e){}
+let gfxSaved=false;try{const o=__pgStore.getItem('heliEinsatz.gfx');if(o){gfxSaved=true;const v=JSON.parse(o);delete v.outline;Object.assign(GFX,v)}
+ const r=__pgStore.getItem('heliEinsatz.grafik.v5');if(r){gfxSaved=true;Object.assign(GFX,JSON.parse(r))}}catch(e){}
 if(!gfxSaved){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(!renderer.capabilities.isWebGL2){GFX.shadows=false;GFX.res=.75}else if(ios)GFX.res=1}
 let rt=null;const postScene=new THREE.Scene(),postCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
@@ -3003,7 +3021,7 @@ const TYPES=[
  {id:'kranich',name:'Crane',vb:'Sikorsky S-64 Skycrane',desc:'Flying crane: huge power for heavy loads, but slow and ponderous.',k:{m:1.8,I:2.4,P:2.5,Kb:1.45,tr:2.0,Ir:2.2,cd:1.3,fd:3.8,arm:.75},sc:1.28,st:[1,1,5,4],price:90000,
   mdl:{kind:'crane',w:.9,h:1,l:1.1,bw:.6,bh:.8,bl:1.08,nb:6,rr:5.8,tail:'open',gear:'tall',twin:1}}];
 // Werkstatt: drei Stufen je Bauteil, Preis abhängig vom Wert des Hubschraubers
-const UPG=[{id:'eng',ic:'⚙',name:'Engine',desc:'+8 % power per level – climbs faster, lifts more'},
+const UPG=[{id:'eng',ic:'⚙︎',name:'Engine',desc:'+8 % power per level – climbs faster, lifts more'},
  {id:'rot',ic:'✣',name:'Rotor blades',desc:'Less drag, more direct controls – more speed'},
  {id:'lb',ic:'◇',name:'Lightweight',desc:'−5 % mass per level – more agile and more efficient'},
  {id:'arm',ic:'⛨',name:'Armour',desc:'−20 % damage per level from collisions and hard landings'}];
@@ -3012,9 +3030,9 @@ const PAINTS=[{id:'std',name:'Classic',a:'#2a5d8f',b:'#f2f2f0'},{id:'rot',name:'
  {id:'bonbon',name:'Candy',a:'#ff70a6',b:'#ffffff'},{id:'nacht',name:'Midnight',a:'#2b2d5c',b:'#ff006e'},{id:'tiger',name:'Tiger',a:'#ff9f1c',b:'#1d1d1d',need:{stars:15}},{id:'gold',name:'Gold',a:'#ffcc33',b:'#3a2a00',need:{med:8}},
  {id:'flagge',name:'Checkered Flag',a:'#1d1d1d',b:'#ffffff',need:{gold:2}},{id:'blau',name:'Blue Lights',a:'#1f5fd6',b:'#ffd23f',need:{score:10000}}];
 const PKEY='heliEinsatz.profil.v1';let PROF={type:'falke',paint:'std',music:true};
-try{Object.assign(PROF,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
-const saveProf=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROF))}catch(e){}};
-const MKEY='heliEinsatz.medaillen.v1';let MED={};try{MED=JSON.parse(localStorage.getItem(MKEY)||'{}')||{}}catch(e){}
+try{Object.assign(PROF,JSON.parse(__pgStore.getItem(PKEY)||'{}'))}catch(e){}
+const saveProf=()=>{try{__pgStore.setItem(PKEY,JSON.stringify(PROF))}catch(e){}};
+const MKEY='heliEinsatz.medaillen.v1';let MED={};try{MED=JSON.parse(__pgStore.getItem(MKEY)||'{}')||{}}catch(e){}
 const totStars=()=>Object.values(STARS).reduce((a,b)=>a+b,0),medCount=()=>Object.keys(MED).length;
 const RANKS=[[0,'Student Pilot'],[4,'Pilot'],[10,'Mission Pilot'],[17,'Squadron Leader'],[24,'Flying Ace'],[30,'Legend']];
 function rankOf(s){let r=0;RANKS.forEach((x,i)=>{if(s>=x[0])r=i});return r}
@@ -3055,10 +3073,10 @@ function medalMesh(){if(!medGeo){medGeo=new THREE.CylinderGeometry(3.2,3.2,.8,28
  const g=new THREE.Group();g.add(new THREE.Mesh(medGeo,medMat));g.add(new THREE.Mesh(medRim,mat('#fff1a8')));
  const st=new THREE.Mesh(new THREE.CircleGeometry(1.6,5),new THREE.MeshBasicMaterial({color:0xfff6c0,side:THREE.DoubleSide}));st.position.z=.45;st.rotation.z=Math.PI/2;g.add(st);const s2=st.clone();s2.position.z=-.45;g.add(s2);
  g.add(new THREE.Mesh(medBeam,new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false})));return g}
-function jingle(){if(!AU.ctx||!soundOn)return;const t=AU.ctx.currentTime;[784,988,1175,1568].forEach((f,i)=>tone('square',f,t+i*.07,.18,.12,AU.master))}
+function jingle(){if(!AU.ctx||!soundOn)return;if(sndPlay('success',.8))return;const t=AU.ctx.currentTime;[784,988,1175,1568].forEach((f,i)=>tone('square',f,t+i*.07,.18,.12,AU.master))}
 (()=>{const F=MISSIONS.find(m=>m.id==='free');const su=F.setup,up=F.update;
  F.setup=M=>{su(M);M.med=MEDALS.filter(m=>!MED[m.id]).map(m=>{const g=objs(M,medalMesh());g.position.copy(m.p);return{m,g}})};
- F.update=(M,dt)=>{up(M,dt);for(const o of M.med){if(!o.g.visible)continue;o.g.rotation.y+=dt*2.2;if(H.pos.distanceTo(o.m.p)<10){o.g.visible=false;MED[o.m.id]=1;try{localStorage.setItem(MKEY,JSON.stringify(MED))}catch(e){}jingle();earn(500);showMsg('Medal!',`${o.m.name} · ${medCount()} / ${MEDALS.length} · +€500`,2.6,'#ffd23f')}}
+ F.update=(M,dt)=>{up(M,dt);for(const o of M.med){if(!o.g.visible)continue;o.g.rotation.y+=dt*2.2;if(H.pos.distanceTo(o.m.p)<10){o.g.visible=false;MED[o.m.id]=1;try{__pgStore.setItem(MKEY,JSON.stringify(MED))}catch(e){}jingle();earn(500);showMsg('Medal!',`${o.m.name} · ${medCount()} / ${MEDALS.length} · +€500`,2.6,'#ffd23f')}}
   setObj(medCount()<MEDALS.length?'Free flight – collect the golden medals at the island landmarks!':'All medals collected – enjoy the flight!');
   setInfo(`Medals <b>${medCount()} / ${MEDALS.length}</b> · Flight time <b>${fmtT(M.t)}</b> · Max. <b>${Math.round(M.max)} km/h</b>`)};
  F.marks=M=>[PADS.hosp,PADS.police,PADS.hut,PADS.forest,PADS.base[0],PADS.fob[1],PADS.site,PADS.rig].map(p=>({x:p.x,z:p.z,c:'#5fd6c8',sq:1})).concat((M.med||[]).filter(o=>o.g.visible&&hdist(H.pos,o.m.p)<700).map(o=>({x:o.m.p.x,z:o.m.p.z,c:'#ffd23f'})));
@@ -3072,8 +3090,8 @@ const CH=[[48,52,55],[43,47,50],[45,48,52],[41,45,48]];
 const MEL=[72,0,76,0,79,0,76,0,84,0,79,0,76,0,74,0, 74,0,71,0,67,0,71,0,74,0,79,0,77,0,74,0, 72,0,69,0,64,0,69,0,72,0,76,0,74,0,72,0, 69,0,72,0,77,0,76,0,74,0,72,0,74,0,0,0,
  79,0,0,79,76,0,72,0,76,0,79,0,84,0,0,0, 83,0,0,79,74,0,71,0,74,0,79,0,83,0,0,0, 81,0,0,76,72,0,69,0,72,0,76,0,81,0,79,0, 77,0,76,0,74,0,72,0,74,0,0,0,72,0,0,0];
 const MUS={timer:null,next:0,step:0,g:null};
-function musStart(){if(!AU.ctx||MUS.timer||!PROF.music)return;const ctx=AU.ctx;MUS.g=ctx.createGain();MUS.g.gain.value=0;MUS.g.connect(AU.master);MUS.g.gain.setTargetAtTime(.34,ctx.currentTime,.5);MUS.next=ctx.currentTime+.12;MUS.step=0;MUS.timer=setInterval(musTick,40)}
-function musStop(){if(!MUS.timer)return;const g=MUS.g;g.gain.setTargetAtTime(0,AU.ctx.currentTime,.2);clearInterval(MUS.timer);MUS.timer=null;setTimeout(()=>g.disconnect(),1500)}
+function musStart(){if(!AU.ctx||MUS.timer||!PROF.music)return;const ctx=AU.ctx;MUS.g=ctx.createGain();MUS.g.gain.value=0;MUS.g.connect(AU.master);MUS.g.gain.setTargetAtTime(.34,ctx.currentTime,.5);if(SND.buf.music){const s=ctx.createBufferSource();s.buffer=SND.buf.music;s.loop=true;s.connect(MUS.g);s.start();MUS.s=s;MUS.timer=-1;return}MUS.next=ctx.currentTime+.12;MUS.step=0;MUS.timer=setInterval(musTick,40)}
+function musStop(){if(!MUS.timer)return;const g=MUS.g;g.gain.setTargetAtTime(0,AU.ctx.currentTime,.2);if(MUS.s){try{MUS.s.stop(AU.ctx.currentTime+1.4)}catch(e){}MUS.s=null}clearInterval(MUS.timer);MUS.timer=null;setTimeout(()=>g.disconnect(),1500)}
 function musTick(){const ctx=AU.ctx,spb=60/132/4;if(MUS.next<ctx.currentTime-.5)MUS.next=ctx.currentTime+.05;while(MUS.next<ctx.currentTime+.25){musStep(MUS.step,MUS.next);MUS.next+=spb;MUS.step=(MUS.step+1)%128}}
 function musStep(s,t){const st=s%16,ch=CH[Math.floor(s/16)%4],o=MUS.g;
  if(st===0||st===8||st===10){const ctx=AU.ctx,k=ctx.createOscillator(),g=ctx.createGain();k.frequency.setValueAtTime(150,t);k.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);k.connect(g).connect(o);k.start(t);k.stop(t+.18)}
@@ -3082,7 +3100,7 @@ function musStep(s,t){const st=s%16,ch=CH[Math.floor(s/16)%4],o=MUS.g;
  if(st%2===0)tone('triangle',NOTE(ch[0]-12+(st%4===2?12:0)),t,.2,.55,o);
  if(s>=16)tone('square',NOTE(ch[st%3]+24),t,.08,.045,o);
  const n=MEL[s%MEL.length];if(n&&s>=32)tone('square',NOTE(n),t,.24,.085,o)}
-function ui(kind){if(!AU.ctx||!soundOn)return;const t=AU.ctx.currentTime,m=AU.master;
+function ui(kind){if(!AU.ctx||!soundOn)return;if(kind==='go'?sndPlay('start',.8):sndPlay('click',kind==='hover'?.25:.6,kind==='back'?.8:kind==='hover'?1.3:1))return;const t=AU.ctx.currentTime,m=AU.master;
  if(kind==='hover')tone('square',1046,t,.05,.035,m);else if(kind==='sel'){tone('square',660,t,.08,.08,m);tone('square',990,t+.06,.1,.08,m)}
  else if(kind==='back'){tone('square',523,t,.07,.07,m);tone('square',392,t+.06,.1,.07,m)}
  else if(kind==='go'){[523,659,784,1046].forEach((f,i)=>tone('square',f,t+i*.06,.14,.09,m));noiseHit(t,.5,.15,'lowpass',900,m)}}
@@ -3111,7 +3129,7 @@ function missionSpot(m){const P=(v,r,h,y)=>bestView({p:new V3(v.x,y!==undefined?
 function renderTop(){const s=totStars(),r=rankOf(s);$('rankChip').innerHTML=`<span class="rk">${'<i></i>'.repeat(r+1)}</span>${esc(RANKS[r][1])}`;
  $('total').innerHTML=`★ <b>${s}</b> / ${(MISSIONS.length-1)*3}`;$('medChip').innerHTML=`● <b>${medCount()}</b> / ${MEDALS.length}`;$('musBtn').textContent=PROF.music?'♪ On':'♪ Off';
  $('navMiss').textContent=`${MISSIONS.length-1} missions · ${s} of ${(MISSIONS.length-1)*3} stars`;$('navFree').textContent=`Medals: ${medCount()} of ${MEDALS.length}`;$('navRace').textContent=`${goldCount()} of ${RACES.length} gold`;$('navDuty').textContent=dutyBest()?`Record: ${fmtE(dutyBest())}`:'Earn money';renderCash();$('navHangar').textContent=`${curType().name} · ${fmtE(PROF.cash)}`}
-function renderAssist(){document.querySelectorAll('.aseg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===ASSIST)));document.querySelectorAll('.adesc').forEach(p=>p.textContent=ADESC[ASSIST]);try{localStorage.setItem('heliEinsatz.hilfe',ASSIST)}catch(e){}}
+function renderAssist(){document.querySelectorAll('.aseg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===ASSIST)));document.querySelectorAll('.adesc').forEach(p=>p.textContent=ADESC[ASSIST]);try{__pgStore.setItem('heliEinsatz.hilfe',ASSIST)}catch(e){}}
 let LIST='miss';const LSEL={miss:'school',race:'r_hafen',duty:'d_tag'};const mapV=()=>scr==='miss'&&mapOn&&LIST==='miss';
 function cardX(m){let st;if(m.race){const b=RACEB[m.id];st=b?`<span class="st" style="color:${MEDC[b.md]}">${b.md?'● '+MEDN[b.md]+' · ':''}${fmtR(b.t)}</span>`:'<span class="st"><i>no time yet</i></span>'}
  else{const b=DUTYB[m.id];st=`<span class="st">${b?'Record '+fmtE(b.s):'<i>no record yet</i>'}</span>`}
@@ -3146,7 +3164,7 @@ function renderHangar(){if(!HSEL||!TYPES.some(t=>t.id===HSEL))HSEL=curType().id;
  $('hHint').textContent=HTAB==='types'?'You earn money in missions, races, On-Call Duty and with Free Flight medals. Drag with the mouse to rotate the helicopter.':HTAB==='up'?'Upgrades apply to exactly this helicopter and take effect immediately in all modes.':'The paint job flies with you in Flight School, Free Flight and races. Police, Rescue, Fire, Transport and Military fly in their squadron colours.'}
 const hPrev=()=>{buildHeli('civil',TYPES.find(t=>t.id===HSEL));H.model.lvName='menu'};
 const RESL=[[.75,'Low'],[1,'Medium'],[1.5,'High']];
-function applyGfx(){sun.castShadow=GFX.shadows!==false;renderer.setPixelRatio(Math.min(devicePixelRatio,GFX.res||1.5));resize();try{localStorage.setItem('heliEinsatz.grafik.v5',JSON.stringify(GFX))}catch(e){}}
+function applyGfx(){sun.castShadow=GFX.shadows!==false;renderer.setPixelRatio(Math.min(devicePixelRatio,GFX.res||1.5));resize();try{__pgStore.setItem('heliEinsatz.grafik.v5',JSON.stringify(GFX))}catch(e){}}
 function renderOpts(){const t=(id,on)=>{$(id).setAttribute('aria-pressed',on);$(id).textContent=on?'On':'Off'};t('oMus',PROF.music);t('oSnd',soundOn);t('oOut',GFX.outline);t('oSha',GFX.shadows!==false);
  $('oRes').textContent=(RESL.find(r=>r[0]===(GFX.res||1.5))||RESL[2])[1];renderAssist();renderMenuKeys()}
 function go(s,quiet){if(s==='free'){launch('free');return}if(s==='race'||s==='duty'){LIST=s;s='miss'}else if(s==='miss'&&!quiet)LIST='miss';
@@ -3186,7 +3204,7 @@ $('oSha').addEventListener('click',()=>{GFX.shadows=GFX.shadows===false;applyGfx
 $('oRes').addEventListener('click',()=>{const i=RESL.findIndex(r=>r[0]===(GFX.res||1.5));GFX.res=RESL[(i+1)%RESL.length][0];applyGfx();renderOpts()});
 function menuKey(e,k){if(state!=='menu'||$('binds').classList.contains('on'))return false;
  if(scr==='title'){if(!/^(Shift|Control|Alt|Meta|Tab)$/.test(k)){e.preventDefault();wake()}return true}
- if(k==='Escape'||k==='Backspace'){e.preventDefault();go(scr==='main'?'title':'main');return true}
+ if((k==='Escape'&&!NOESC)||k==='Backspace'){e.preventDefault();go(scr==='main'?'title':'main');return true}
  if(scr==='miss'&&LIST==='miss'&&(k==='m'||k==='M')){setMap(!mapOn);ui('sel');return true}
  if(mapV()&&PINS&&/^Arrow/.test(k)){const ids=PINS.map(P=>P.id);let i=ids.indexOf(selId);i=(i+((k==='ArrowRight'||k==='ArrowDown')?1:-1)+ids.length)%ids.length;selectMission(ids[i]);PINS[i].el.focus({preventScroll:true});e.preventDefault();return true}
  if(/^Arrow/.test(k)){const list=[...$(scr).querySelectorAll('button:not([disabled])')].filter(b=>b.offsetParent);const i=list.indexOf(document.activeElement);const d=(k==='ArrowDown'||k==='ArrowRight')?1:-1;
@@ -3241,12 +3259,12 @@ function menuFrame(dt){menuT+=dt;const m=H.model;if(!m)return;m.g.visible=scr!==
 /* ---------- Interaktives Menü: Inselkarte, Inselfunk, Kunststücke, Tageszeit, Triebwerk ---------- */
 let mapOn=false,MAPF=0,TSF=0,PINS=null,menuTod='day',todShown='',WATCH=null,FUNK=null,TRICK=null,trickN=0,mdrag=null,menuEng=false,hLift=0,hZoom=24,hovT=0,pinHov=false;
 const MAPV={yaw:2.3,pitch:.95,dist:3700,c:new V3(-250,0,-80)},mapCt=new V3(-250,0,-80),mouseN={x:0,y:0},parx={x:0,y:0};
-const TODL={day:'☀ Day',dusk:'🌆 Evening',night:'🌙 Night'};
-try{mapOn=localStorage.getItem('heliEinsatz.karte')==='1';const t=localStorage.getItem('heliEinsatz.menuTod');if(TODS[t])menuTod=t}catch(e){}
-$('todBtn').addEventListener('click',()=>{initAudio();const o=['day','dusk','night'];menuTod=o[(o.indexOf(curTod)+1)%3];applyTOD(menuTod);try{localStorage.setItem('heliEinsatz.menuTod',menuTod)}catch(e){}ui('sel')});
+const TODL={day:'Day',dusk:'Evening',night:'Night'};
+try{mapOn=__pgStore.getItem('heliEinsatz.karte')==='1';const t=__pgStore.getItem('heliEinsatz.menuTod');if(TODS[t])menuTod=t}catch(e){}
+$('todBtn').addEventListener('click',()=>{initAudio();const o=['day','dusk','night'];menuTod=o[(o.indexOf(curTod)+1)%3];applyTOD(menuTod);try{__pgStore.setItem('heliEinsatz.menuTod',menuTod)}catch(e){}ui('sel')});
 // Inselkarte mit Einsatz-Pins
 function renderView(){document.querySelectorAll('#vseg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='map')===mapOn));$('menu').classList.toggle('map',mapV())}
-function setMap(on){mapOn=on;try{localStorage.setItem('heliEinsatz.karte',on?'1':'0')}catch(e){}camYaw=camPitch=0;if(on){buildPins();if(selId==='free')selectMission(MISSIONS[0].id,true)}renderView()}
+function setMap(on){mapOn=on;try{__pgStore.setItem('heliEinsatz.karte',on?'1':'0')}catch(e){}camYaw=camPitch=0;if(on){buildPins();if(selId==='free')selectMission(MISSIONS[0].id,true)}renderView()}
 $('vseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setMap(b.dataset.v==='map');ui('sel')});
 function buildPins(){if(!PINS)PINS=MISSIONS.filter(m=>m.id!=='free').map(m=>({id:m.id,p:missionSpot(m).p.clone()}));
  $('pins').innerHTML=PINS.map(P=>{const m=MISSIONS.find(x=>x.id===P.id),s=STARS[m.id]||0;return`<button class="pin" data-id="${m.id}" style="--mcol:${m.col}" aria-pressed="${m.id===selId}" aria-label="${esc(m.title)}"><span class="pd">${icon(m.cat)}</span><span class="pl">${esc(m.title)}<small>${'★'.repeat(s)}${'☆'.repeat(3-s)}</small></span>${s?'<span class="ok">✓</span>':''}</button>`}).join('');
@@ -3258,7 +3276,7 @@ $('pins').addEventListener('dblclick',e=>{const b=e.target.closest('.pin');if(b)
 // Inselfunk: Meldungen aus dem Inselleben, Live-Kamera
 function onNews(e){FUNK=e;const el=$('funkTxt');el.textContent=e.t;el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
  try{$('funkCnt').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+''}catch(x){}renderFunk()}
-function renderFunk(){const b=$('funkBtn');b.setAttribute('aria-pressed',!!WATCH);b.textContent=WATCH?'✕ Back to the heli':'📷 Watch live';b.disabled=!WATCH&&!(FUNK&&FUNK.at);$('menu').classList.toggle('watch',!!WATCH)}
+function renderFunk(){const b=$('funkBtn');b.setAttribute('aria-pressed',!!WATCH);b.textContent=WATCH?'✕ Back to the heli':'Watch live';b.disabled=!WATCH&&!(FUNK&&FUNK.at);$('menu').classList.toggle('watch',!!WATCH)}
 function stopWatch(){WATCH=null;camYaw=camPitch=0;renderFunk()}
 $('funkBtn').addEventListener('click',()=>{initAudio();if(WATCH){stopWatch();ui('back');return}if(!FUNK||!FUNK.at)return;const at=FUNK.at;if(at.o)at.o.getWorldPosition(v3);else v3.copy(at.p);
  WATCH={at,t:0,a0:Math.atan2(mcP.x-v3.x,mcP.z-v3.z)};camYaw=camPitch=0;renderFunk();ui('sel')});
@@ -3275,7 +3293,7 @@ const v5=new V3();
 function heliHit(e){if(!H.model||!H.model.g.visible)return false;const c=v5.copy(H.pos);c.y+=1;const d=c.distanceTo(camera.position);c.project(camera);if(c.z>1)return false;
  const rp=5.5/d*innerHeight/2/Math.tan(camera.fov*Math.PI/360);return Math.hypot((c.x*.5+.5)*innerWidth-e.clientX,(-c.y*.5+.5)*innerHeight-e.clientY)<rp}
 // Triebwerk im Hangar
-function renderEng(){$('engBtn').setAttribute('aria-pressed',menuEng);$('engBtn').textContent=menuEng?'⏻ Engine off':'🔑 Start engine'}
+function renderEng(){$('engBtn').setAttribute('aria-pressed',menuEng);$('engBtn').textContent=menuEng?'Engine off':'Start engine'}
 $('engBtn').addEventListener('click',()=>{initAudio();menuEng=!menuEng;renderEng();ui(menuEng?'go':'back')});
 // Ziehen, Zoomen und Zeigen in der Menüwelt
 const UISEL='button,.pnl,.nav,#mlist,.hrow,.pin,#funk,#topbar,.maphint,.ogrid,.tip';
@@ -3294,7 +3312,7 @@ $('pEnd').addEventListener('click',()=>{if(!M||!M.def.duty||state!=='paused')ret
 $('rAgain').addEventListener('click',()=>startMission(selId));
 const toMenu=()=>{cleanMission();M=null;setState('menu');applyType();mcInit=false;if(PROF.music)musStart();go(selId==='free'?'main':'miss',true)};
 $('pMenu').addEventListener('click',toMenu);$('rMenu').addEventListener('click',toMenu);
-try{const a=+localStorage.getItem('heliEinsatz.hilfe');if(a>=0&&a<=2&&localStorage.getItem('heliEinsatz.hilfe')!==null)ASSIST=a}catch(e){}
+try{const a=+__pgStore.getItem('heliEinsatz.hilfe');if(a>=0&&a<=2&&__pgStore.getItem('heliEinsatz.hilfe')!==null)ASSIST=a}catch(e){}
 
 /* ================= Start ================= */
 const steps=[['Shaping the terrain …',buildTerrain],['City, harbour and landmarks …',()=>{buildCity();buildBridge();buildStadium();buildRig();buildSign();buildWaterfall()}],['Airfield, village and hut …',()=>{buildAirport();buildVillage();buildSite();buildFOB()}],
@@ -3321,111 +3339,132 @@ function nextStep(){if(si>=steps.length){resize();setState('menu');$('loading').
  $('ldTxt').textContent=steps[si][0];$('ldBar').style.width=(si/steps.length*100)+'%';
  setTimeout(()=>{steps[si][1]();si++;nextStep()},30)}
 resize();renderMenuKeys();nextStep();
-window.__G={earn,get AU(){return AU},dutyForce:t=>{dutyClear(M);const C={type:t,t:0,ph:0,hold:0,obj:[]};M.C=C;CALLDEF[t].make(M,C);C.pay=Math.round(DPAY[t]*(M.def.duty.night?1.5:1));M.lastType=t;M.nc++;return C},treeHit,wireHit,waterLevelAt,RACES,DUTY,RACEB,DUTYB,trackGates,defOf,TRACKS,get LIST(){return LIST},CROPE,HROPE,canHook,LIFE,NEWS,fireRocket,get CXL(){return CXL},get CZL(){return CZL},traffic,heliHit,inselfunk,tick(sec){const dt=1/120;for(let i=0;i<sec*120;i++){if(state!=='play')break;physStep(dt);simT+=dt;M.t+=dt;if(!H.crashed&&!M.endAt)M.def.update(M,dt);updateShots(dt);if(M.endAt&&simT>=M.endAt){M.endAt=0;if(H.crashed)endMission(false,H.crashWhy+'.');else if(M.failTxt)endMission(false,M.failTxt);else endMission(M.win,M.win?'All tasks completed.':'')}}},
+window.__G={earn,get AU(){return AU},SND,MUS,beep,dutyForce:t=>{dutyClear(M);const C={type:t,t:0,ph:0,hold:0,obj:[]};M.C=C;CALLDEF[t].make(M,C);C.pay=Math.round(DPAY[t]*(M.def.duty.night?1.5:1));M.lastType=t;M.nc++;return C},treeHit,wireHit,waterLevelAt,RACES,DUTY,RACEB,DUTYB,trackGates,defOf,TRACKS,get LIST(){return LIST},CROPE,HROPE,canHook,LIFE,NEWS,fireRocket,get CXL(){return CXL},get CZL(){return CZL},traffic,heliHit,inselfunk,tick(sec){const dt=1/120;for(let i=0;i<sec*120;i++){if(state!=='play')break;physStep(dt);simT+=dt;M.t+=dt;if(!H.crashed&&!M.endAt)M.def.update(M,dt);updateShots(dt);if(M.endAt&&simT>=M.endAt){M.endAt=0;if(H.crashed)endMission(false,H.crashWhy+'.');else if(M.failTxt)endMission(false,M.failTxt);else endMission(M.win,M.win?'All tasks completed.':'')}}},
  get ACTION(){return ACTION},get simT(){return simT},cargo,hoist,render,camera,renderer,scene,setState,attitude,H,HP,cargo,hoist,get M(){return M},startMission,physStep,groundH,terrainH,PL,PADS,ZN,blds,trees,setAssist:v=>{ASSIST=v},K,get state(){return state},hoverColEst,get SEARCH(){return SEARCH},get CLIMB(){return CLIMB},get ACC(){return ACC},get FIRES0(){return FIRES0},WIRES,ROADS,RN,LAKE:()=>LAKE_LV,get MEDALS(){return MEDALS},go,get scr(){return scr},PROF,applyType,TYPES,BRIDGE,get WF(){return WF},GFX,MED,launch,wind,MISSIONS,coastSD,natural,mapC,applyTOD};
 }
 </script>
 <script>
 /* Heli Missions 3D – Playgama Bridge adapter.
-   Starts the game after the SDK is ready, reports game_ready / gameplay events,
-   pauses and mutes during ads and platform pauses, shows an interstitial between
-   missions, offers a rewarded bonus on the result screen and mirrors the save data
-   to bridge.storage. If the SDK is missing or fails, the game simply starts. */
+   Startup order: Bridge initialize -> load saves (one storage.get) -> load engine -> load game
+   (with setGameLoadingProgress) -> game_ready once the menu is on screen.
+   Saves go only through bridge.storage (the game's store is redirected to __pgStore).
+   Handles pause / audio state, shows an interstitial between missions and offers an
+   opt-in rewarded bonus on the result screen. */
 (function(){
 'use strict';
 var KEYS=['heliEinsatz.profil.v1','heliEinsatz.sterne.v3','heliEinsatz.medaillen.v1','heliEinsatz.rennen.v1','heliEinsatz.dienst.v2','heliEinsatz.tasten.v1','heliEinsatz.grafik.v5','heliEinsatz.gfx','heliEinsatz.hilfe','heliEinsatz.karte','heliEinsatz.menuTod'];
-var B=window.bridge,started=false,sdk=false;
+var B=window.bridge,sdk=false,started=false;
+window.__PG_NOESC=true;   // Esc is reserved by the browser on Playgama
+window.__SNDPACK=[];    // replaced at build time by the list of recorded sounds in sounds/*.mp3
 function log(){try{console.log.apply(console,['[heli-pg]'].concat([].slice.call(arguments)))}catch(e){}}
-function fmt(n){return '€'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function fmt(n){return '\u20ac'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function progress(p){if(!sdk)return;try{B.setGameLoadingProgress(p)}catch(e){}}
+function msg(m){if(!sdk)return;try{B.platform.sendMessage(m)}catch(e){log('sendMessage failed',m,e)}}
 
-function runGame(){
- if(started)return;started=true;
- var g=document.getElementById('heliGame'),s=document.createElement('script');
- s.text=g.textContent;document.body.appendChild(s);
- if(sdk)wire();
+/* ---------- save data: in-memory store, persisted only through bridge.storage ---------- */
+var mem={},pend={},flushTm=null;
+function flush(){
+ clearTimeout(flushTm);flushTm=null;var ks=Object.keys(pend);if(!ks.length||!sdk)return;
+ var vs=ks.map(function(k){return pend[k]});pend={};
+ try{var p=B.storage.set(ks,vs);if(p&&p.catch)p.catch(function(e){log('storage.set failed',e)})}catch(e){log('storage.set error',e)}
 }
-
-/* ---------- save data: mirror heliEinsatz.* keys to bridge.storage ---------- */
-var synced={};
-function patchStorage(){
- try{
-  var orig=Storage.prototype.setItem,pend={},tm=null;
-  var flush=function(){tm=null;var ks=Object.keys(pend);if(!ks.length)return;var vs=ks.map(function(k){return pend[k]});pend={};
-   try{var p=B.storage.set(ks,vs);if(p&&p.catch)p.catch(function(e){log('storage.set failed',e)})}catch(e){log('storage.set error',e)}};
-  Storage.prototype.setItem=function(k,v){orig.call(this,k,v);
-   try{if(this===window.localStorage&&/^heliEinsatz\./.test(k)){v=String(v);if(synced[k]!==v){synced[k]=v;pend[k]=v;if(!tm)tm=setTimeout(flush,1200)}}}catch(e){}};
- }catch(e){log('patch failed',e)}
-}
+window.__pgStore={
+ getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},
+ setItem:function(k,v){k=String(k);v=String(v);if(mem[k]===v)return;mem[k]=v;pend[k]=v;if(!flushTm)flushTm=setTimeout(flush,2000)},
+ removeItem:function(k){k=String(k);if(!(k in mem))return;delete mem[k];if(sdk){try{B.storage.delete([k])}catch(e){}}}
+};
 function loadSaves(){
  try{
-  return B.storage.get(KEYS,false).then(function(vals){
-   if(started)return;
-   (vals||[]).forEach(function(v,i){if(v===null||v===undefined||v==='')return;var k=KEYS[i];v=typeof v==='string'?v:JSON.stringify(v);synced[k]=v;try{localStorage.setItem(k,v)}catch(e){}});
+  return Promise.resolve(B.storage.get(KEYS,false)).then(function(vals){
+   (vals||[]).forEach(function(v,i){if(v===null||v===undefined||v==='')return;mem[KEYS[i]]=typeof v==='string'?v:JSON.stringify(v)});
   }).catch(function(e){log('storage.get failed',e)});
  }catch(e){log('storage error',e);return Promise.resolve()}
 }
 
+/* ---------- start: engine, then game ---------- */
+function runScript(id){var g=document.getElementById(id),s=document.createElement('script');s.text=g.textContent;g.parentNode.removeChild(g);document.body.appendChild(s)}
+function startGame(){
+ if(started)return;started=true;
+ var tpl=document.getElementById('pgBody');if(tpl){document.body.insertBefore(tpl.content,tpl);tpl.parentNode.removeChild(tpl)}
+ var pre=document.getElementById('pgPre');if(pre)pre.parentNode.removeChild(pre);
+ progress(20);
+ setTimeout(function(){
+  try{runScript('heliThree')}catch(e){log('engine failed',e)}
+  progress(50);
+  setTimeout(function(){
+   try{runScript('heliGame')}catch(e){log('game failed',e)}
+   progress(80);
+   wire();
+  },30);
+ },30);
+}
+
 /* ---------- pause / mute ---------- */
-var adOpen=false,platPaused=false,audioOn=true,G=null;
-function held(){return adOpen||platPaused}
+var adOpen=false,platPaused=false,audioOn=true,hidden=!!document.hidden,G=null;
+function held(){return adOpen||platPaused||hidden}
 function applyMute(){
  var au=G&&G.AU;if(!au||!au.ctx)return;var c=au.ctx,want=held()||!audioOn;
  try{if(want&&c.state==='running')c.suspend();else if(!want&&c.state==='suspended')c.resume()}catch(e){}
 }
 function applyHold(){G=window.__G;if(!G)return;if(held()&&G.state==='play')G.setState('paused');applyMute()}
-function msg(m){try{B.platform.sendMessage(m)}catch(e){log('sendMessage failed',m,e)}}
+document.addEventListener('visibilitychange',function(){hidden=!!document.hidden;if(hidden)flush();applyHold()});
+window.addEventListener('pagehide',flush);
 
-/* ---------- interstitial between missions ---------- */
-var pendBtn=null,pendTm=null,passing=false,ends=0;
-function adsI(){try{return !!(B.advertisement&&B.advertisement.isInterstitialSupported)}catch(e){return false}}
-function adsR(){try{return !!(B.advertisement&&B.advertisement.isRewardedSupported)}catch(e){return false}}
+/* ---------- interstitial at the end of a mission (the Bridge decides how often) ---------- */
+var pendBtn=null,pendTm=null,passing=false;
+function adsI(){try{return !!(sdk&&B.advertisement&&B.advertisement.isInterstitialSupported)}catch(e){return false}}
+function adsR(){try{return !!(sdk&&B.advertisement&&B.advertisement.isRewardedSupported)}catch(e){return false}}
 function cont(){if(!pendBtn)return;var b=pendBtn;pendBtn=null;clearTimeout(pendTm);passing=true;try{b.click()}finally{passing=false}}
 document.addEventListener('click',function(e){
- if(passing||!sdk)return;var b=e.target&&e.target.closest&&e.target.closest('#rAgain,#rMenu');
- if(!b||!adsI()||ends<2)return;            // no ad after the very first mission
- e.stopImmediatePropagation();e.preventDefault();pendBtn=b;pendTm=setTimeout(cont,6000);
+ if(passing)return;var b=e.target&&e.target.closest&&e.target.closest('#rAgain,#rMenu');
+ if(!b||pendBtn||!adsI())return;
+ e.stopImmediatePropagation();e.preventDefault();pendBtn=b;flush();
+ pendTm=setTimeout(cont,8000);
  try{B.advertisement.showInterstitial('mission_end')}catch(err){cont()}
 },true);
 
-/* ---------- rewarded bonus on the result screen ---------- */
+/* ---------- opt-in rewarded bonus on the result screen ---------- */
 var rew=null;
 function rewardRow(pay){
  if(!adsR()||pay<=0)return;var card=document.querySelector('#result .card');if(!card)return;
  var bonus=Math.min(pay,5000),row=document.createElement('div');row.className='row';row.id='pgRew';
- var bt=document.createElement('button');bt.className='pri';bt.textContent='📺 Watch an ad: +'+fmt(bonus)+' bonus';
+ var bt=document.createElement('button');bt.className='pri';bt.textContent='Watch an ad: +'+fmt(bonus)+' bonus';
  row.appendChild(bt);var last=card.querySelector('.row');card.insertBefore(row,last);
- bt.addEventListener('click',function(){if(rew)return;rew={b:bt,bonus:bonus,got:false};bt.disabled=true;bt.textContent='Loading ad …';
-  try{B.advertisement.showRewarded('double_reward')}catch(e){rew=null;bt.textContent='No ad available right now'}});
+ bt.addEventListener('click',function(){if(rew)return;rew={b:bt,bonus:bonus,got:false};bt.disabled=true;bt.textContent='Loading ad \u2026';
+  try{B.advertisement.showRewarded('mission_bonus')}catch(e){rew=null;bt.textContent='No ad available right now'}});
 }
-function dropRewardRow(){var r=document.getElementById('pgRew');if(r)r.remove();rew=null}
+function dropRewardRow(){var r=document.getElementById('pgRew');if(r)r.parentNode.removeChild(r);rew=null}
 
-/* ---------- wiring after the game has started ---------- */
+/* ---------- wiring ---------- */
 function wire(){
- var P=B.platform,A=B.advertisement;
- try{audioOn=P.isAudioEnabled!==false}catch(e){}
- try{platPaused=!!P.isPaused}catch(e){}
- try{P.on('audio_state_changed',function(on){audioOn=!!on;applyMute()})}catch(e){}
- try{P.on('pause_state_changed',function(p){platPaused=!!p;applyHold()})}catch(e){}
- try{A.on('interstitial_state_changed',function(s){
-   if(s==='opened'){adOpen=true;clearTimeout(pendTm);applyHold()}
-   else if(s==='closed'||s==='failed'){adOpen=false;applyHold();cont()}
-  })}catch(e){}
- try{A.on('rewarded_state_changed',function(s){
-   if(s==='opened'){adOpen=true;applyHold()}
-   else if(s==='rewarded'){if(rew)rew.got=true}
-   else if(s==='closed'||s==='failed'){adOpen=false;applyHold();
-    if(rew){var r=rew;if(r.got&&window.__G){window.__G.earn(r.bonus);r.b.textContent='✓ +'+fmt(r.bonus)+' added'}else{r.b.textContent=s==='failed'?'No ad available right now':'Bonus not collected';rew=null;r.b.disabled=true}}}
-  })}catch(e){}
+ if(sdk){
+  var P=B.platform,A=B.advertisement;
+  try{audioOn=P.isAudioEnabled!==false}catch(e){}
+  try{platPaused=!!P.isPaused}catch(e){}
+  try{P.on('audio_state_changed',function(on){audioOn=!!on;applyMute()})}catch(e){}
+  try{P.on('pause_state_changed',function(p){platPaused=!!p;applyHold()})}catch(e){}
+  try{A.on('interstitial_state_changed',function(s){
+    if(s==='loading'){clearTimeout(pendTm);pendTm=setTimeout(cont,12000)}
+    else if(s==='opened'){adOpen=true;clearTimeout(pendTm);applyHold()}
+    else if(s==='closed'||s==='failed'){adOpen=false;applyHold();cont()}
+   })}catch(e){}
+  try{A.on('rewarded_state_changed',function(s){
+    if(s==='opened'){adOpen=true;applyHold()}
+    else if(s==='rewarded'){if(rew&&!rew.got&&window.__G){rew.got=true;window.__G.earn(rew.bonus)}}
+    else if(s==='closed'||s==='failed'){adOpen=false;applyHold();
+     if(rew){var r=rew;r.b.textContent=r.got?'\u2713 +'+fmt(r.bonus)+' added':(s==='failed'?'No ad available right now':'Bonus not collected');if(!r.got)rew=null}}
+   })}catch(e){}
+ }
  var ready=false,last=null,cashAt=0;
  setInterval(function(){
   G=window.__G;if(!G)return;
   var ld=document.getElementById('loading');
-  if(!ready&&G.state==='menu'&&!(ld&&ld.classList.contains('on'))){ready=true;msg('game_ready')}
+  if(!ready&&G.state==='menu'&&!(ld&&ld.classList.contains('on'))){ready=true;progress(100);setTimeout(function(){msg('game_ready')},50)}
   var s=G.state;
   if(s!==last){
    if(s==='play'&&last!=='paused')cashAt=G.PROF.cash;
    if(s==='play')msg('gameplay_started');else if(last==='play')msg('gameplay_stopped');
-   if(s==='end'){ends++;var pay=G.PROF.cash-cashAt;setTimeout(function(){if(G.state==='end'&&!document.getElementById('pgRew'))rewardRow(pay)},250)}
+   if(s==='end'){var pay=G.PROF.cash-cashAt;flush();setTimeout(function(){if(G.state==='end'&&!document.getElementById('pgRew'))rewardRow(pay)},250)}
    if(last==='end')dropRewardRow();
    last=s;
   }
@@ -3434,12 +3473,12 @@ function wire(){
  },250);
 }
 
-/* ---------- start ---------- */
-if(!(B&&typeof B.initialize==='function')){log('no SDK, starting without it');runGame();return}
-var fallback=setTimeout(function(){log('SDK init timeout, starting game');runGame()},10000);
-B.initialize().then(function(){sdk=true;patchStorage();return loadSaves()})
+/* ---------- boot ---------- */
+if(!(B&&typeof B.initialize==='function')){log('no SDK, starting without it');startGame();return}
+var fallback=setTimeout(function(){log('SDK init timeout, starting game');startGame()},15000);
+B.initialize().then(function(){sdk=true;progress(5);return loadSaves()})
  .catch(function(e){log('SDK init failed',e)})
- .then(function(){clearTimeout(fallback);if(!started)runGame();else if(sdk)wire()});
+ .then(function(){clearTimeout(fallback);startGame()});
 })();
 
 </script>

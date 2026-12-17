@@ -1,0 +1,14 @@
+{
+    "advertisement": {
+        "interstitial": {
+            "placements": [
+                { "id": "mission_end" }
+            ]
+        },
+        "rewarded": {
+            "placements": [
+                { "id": "mission_bonus" }
+            ]
+        }
+    }
+}

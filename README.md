@@ -17,11 +17,12 @@ Ein 3D-Hubschrauberspiel im Browser im schlichten Low-Poly-Stil – mit einer Fl
 
 Im Ordner [`playgama/`](playgama/) liegt eine Fassung für die Spieleplattform Playgama:
 
-- `playgama/heli-missions-3d-playgama.zip` – fertiges Upload-Paket (`index.html` und `playgama-bridge-config.json`)
+- `playgama/heli-missions-3d-playgama.zip` – Upload-Paket (`index.html` und `playgama-bridge-config.json`)
 - `playgama/store/` – Icon, Cover, Screenshots und englische Store-Texte
-- `playgama/ANLEITUNG.md` – was eingebaut ist und was man beim Hochladen angibt
+- `playgama/build/` – Skript, das die Playgama-Fassung aus `Heli-Einsatz-3D.html` baut, und der Ordner `sounds/` für Sounddateien
+- `playgama/ANLEITUNG.md` – was eingebaut ist, was noch fehlt (echte Sounddateien) und was man beim Hochladen angibt
 
-Eingebaut sind das Playgama Bridge SDK, `game_ready` und Spielstart-/Spielende-Meldungen, Pause und Stummschaltung bei Werbung, eine Zwischenwerbung zwischen Missionen, eine freiwillige Belohnungswerbung für einen Geldbonus und Speicherstände über `bridge.storage`.
+Eingebaut nach den Playgama-Pflichtschritten: Das SDK lädt vor dem Spiel, Ladefortschritt und `game_ready` werden gemeldet, Spielstart/-ende-Meldungen, Pause und Stummschaltung bei Werbung und Tab-Wechsel, Zwischenwerbung nach Missionen, eine freiwillige Belohnungswerbung für einen Geldbonus, Speicherstände nur über `bridge.storage` und keine Esc-Taste (Pause auf P).
 
 ## Look
 

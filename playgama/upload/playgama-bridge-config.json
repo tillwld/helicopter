@@ -1,7 +1,14 @@
 {
-  "loadingScreenType": "playgama",
-  "advertisement": {
-    "minimumDelayBetweenInterstitial": 90,
-    "initialInterstitialDelay": 60
-  }
+    "advertisement": {
+        "interstitial": {
+            "placements": [
+                { "id": "mission_end" }
+            ]
+        },
+        "rewarded": {
+            "placements": [
+                { "id": "mission_bonus" }
+            ]
+        }
+    }
 }

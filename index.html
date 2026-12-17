@@ -127,7 +127,7 @@ button.pri:hover{background:linear-gradient(#fff08f,#ffc21d)}
 .pt{height:58px;border-radius:12px;padding:0;position:relative;background:linear-gradient(135deg,var(--a) 55%,var(--b) 55%);font:600 11px/1 var(--dis);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;color:#fff;text-shadow:0 1px 2px #000}
 .pt[aria-pressed=true]{outline:4px solid var(--y);outline-offset:2px}
 .pt[disabled]{filter:grayscale(.8) brightness(.6);cursor:not-allowed}
-.pt[disabled]::after{content:"🔒";position:absolute;top:6px;font-size:16px}
+.pt[disabled]::after{content:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27%3E%3Crect x=%274%27 y=%2710%27 width=%2716%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3Cpath d=%27M8 10V7a4 4 0 0 1 8 0v3%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27/%3E%3C/svg%3E");position:absolute;top:6px;font-size:16px}
 .hint2{font:700 13px/1.35 var(--txt);color:var(--mut)}
 /* Optionen */
 #opts>.col{height:100%;min-height:0}
@@ -352,6 +352,8 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
 #race.on~#warn{top:174px}
 #race.on~#msg{top:226px}
 @media(max-width:900px){#race.on~#warn{top:158px}#race.on~#msg{top:206px}}
+/* schmale oder quadratische Fenster: Warnung und Meldungen unter die Missionskarte */
+@media(max-width:1180px){#warn{top:192px}#msg{top:244px}}
 #xh.lock::before,#xh.lock::after{background:#ff4d4d}#xh.lock i{border-color:#ff4d4d;transform:scale(.8)}
 </style>
 </head>
@@ -385,11 +387,11 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
    <button class="nb" data-go="opts" style="--nc:var(--p)"><span class="ic"><svg viewBox="0 0 24 24" fill="#000"><path d="m19.4 13 .1-1-.1-1 2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1l-.4-2.5h-4l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5-.1 1 .1 1-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></span>Options<small>Controls, help, graphics, sound</small></button>
    <div class="tip" id="tip"></div>
   </div>
-  <div id="funk" class="pnl" aria-live="polite"><div class="fh"><span class="live"><i></i>LIVE</span>Island radio<span class="fc" id="funkCnt"></span></div><div id="funkTxt">All quiet on the island so far …</div><button id="funkBtn" disabled>📷 Watch live</button></div>
+  <div id="funk" class="pnl" aria-live="polite"><div class="fh"><span class="live"><i></i>LIVE</span>Island radio<span class="fc" id="funkCnt"></span></div><div id="funkTxt">All quiet on the island so far …</div><button id="funkBtn" disabled>Watch live</button></div>
  </div>
  <div id="miss" class="scr">
   <div class="col mleft">
-   <div class="hrow"><button class="back" data-go="main" aria-label="Back">◀</button><h2 id="missH">Missions</h2><div class="seg vseg" id="vseg" role="group" aria-label="View"><button data-v="list">☰ List</button><button data-v="map">🗺 Island map</button></div><div class="filters" id="filters"></div></div>
+   <div class="hrow"><button class="back" data-go="main" aria-label="Back">◀</button><h2 id="missH">Missions</h2><div class="seg vseg" id="vseg" role="group" aria-label="View"><button data-v="list">List</button><button data-v="map">Island map</button></div><div class="filters" id="filters"></div></div>
    <p class="maphint">Drag to rotate the map · mouse wheel zooms · click a pin to select a mission · double-click starts it</p>
    <div id="mlist" role="group" aria-label="Missions"></div>
   </div>
@@ -412,7 +414,7 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
    <div id="hTypes"><div class="types" id="types"></div><button id="tyAct" class="buy"></button></div>
    <div id="hUp"><span class="lbl" id="upHead"></span><div class="ups" id="ups"></div></div>
    <div id="hPaint"><div class="paints" id="paints"></div></div>
-   <button id="engBtn" class="eng">🔑 Start engine</button>
+   <button id="engBtn" class="eng">Start engine</button>
    <p class="hint2" id="hHint"></p>
   </div>
  </div>
@@ -464,7 +466,7 @@ button.pri:hover{background:linear-gradient(#ffe596,#f9c25e)}
 <div id="pause" class="ov"><div class="card"><h2>Pause</h2><p class="note" id="pNote" style="font-size:15px"></p><div class="row"><button class="pri" id="pRes">Keep flying</button></div><div class="row"><button id="pKeys">Change keys</button></div><div class="row"><button class="pri" id="pEnd" style="display:none">Clock off – end shift</button></div><div class="row"><button id="pRestart">Restart</button><button id="pMenu">Main menu</button></div></div></div>
 
 <div id="binds" class="ov" role="dialog" aria-modal="true" aria-labelledby="bH"><div class="card wide"><h2 id="bH">Key bindings</h2>
- <p class="note" style="font-size:15px">Click a field and press the new key. Delete clears the binding, Esc cancels. Every action has two slots.</p>
+ <p class="note" style="font-size:15px">Click a field and press the new key. Backspace or Delete clears the binding. Every action has two slots.</p>
  <p id="bWarn" class="warnbox">Careful: Ctrl together with W closes the tab in most browsers, and that cannot be prevented. If you descend with Ctrl, let go of W while doing so – or use the Space bar.</p>
  <div id="bTable"></div>
  <div class="row"><button id="bReset">Standard</button><button class="pri" id="bClose">Done</button></div></div></div>
@@ -1485,18 +1487,31 @@ function initAudio(){if(AU.ctx){AU.ctx.resume();return}try{const ctx=new(window.
  const lfo=ctx.createOscillator();lfo.type='sawtooth';lfo.frequency.value=20;const lg=ctx.createGain();lg.gain.value=0;lfo.connect(lg).connect(rg.gain);
  const tb=ctx.createOscillator();tb.type='sawtooth';tb.frequency.value=800;const tf=ctx.createBiquadFilter();tf.type='bandpass';tf.frequency.value=3200;tf.Q.value=6;const tg=ctx.createGain();tg.gain.value=0;tb.connect(tf).connect(tg).connect(master);
  const src2=ctx.createBufferSource();src2.buffer=nb;src2.loop=true;const lp2=ctx.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=90;const wg=ctx.createGain();wg.gain.value=0;src2.connect(lp2).connect(wg).connect(master);
- src.start();src2.start();lfo.start();tb.start();Object.assign(AU,{rg,lg,lfo,tb,tg,lp,wg})}catch(e){AU.ctx=null}}
-function audioUpdate(){if(!AU.ctx)return;const t=AU.ctx.currentTime,on=((state==='play'||(state==='menu'&&scr==='hangar'&&H.om>.36*HP.Om0))&&soundOn)?1:0,rn=H.om/HP.Om0,r=Math.min(1.2,rn)*on;const ld=clamp(H.Pe/HP.Pmax,0,1.2);
- AU.rg.gain.setTargetAtTime(r*.3,t,.08);AU.lg.gain.setTargetAtTime(r*(.16+ld*.3),t,.08);AU.lfo.frequency.setTargetAtTime(.5+26*rn,t,.1);
- AU.lp.frequency.setTargetAtTime(200+460*ld*rn,t,.1);AU.tb.frequency.setTargetAtTime(H.eng?500+2600*Math.min(1,H.Pe/HP.Pmax*.4+.6*rn):300,t,.3);AU.tg.gain.setTargetAtTime(on*(H.eng?.03:.004),t,.2);
- AU.wg.gain.setTargetAtTime(on*Math.min(1,H.vel.length()/70)*.5,t,.2)}
-function sfx(kind,vol=1){if(!AU.ctx||!soundOn)return;const ctx=AU.ctx,t=ctx.currentTime;const s=ctx.createBufferSource();s.buffer=AU.nb;const f=ctx.createBiquadFilter();const g=ctx.createGain();
+ src.start();src2.start();lfo.start();tb.start();Object.assign(AU,{rg,lg,lfo,tb,tg,lp,wg});sndLoad()}catch(e){AU.ctx=null}}
+/* Optional recorded sound pack: sounds/<name>.mp3, only the names listed in window.__SNDPACK are loaded (Playgama build).
+   Every sound that is not found keeps its synthesized fallback. */
+const SND={buf:{},src:{},tried:false};
+const SNDN=['rotor','turbine','wind','music','click','start','success','blip','boom','rocket','hit','water'];
+function sndLoad(){const L=window.__SNDPACK;if(!Array.isArray(L)||!L.length||SND.tried||!AU.ctx||!window.fetch)return;SND.tried=true;const ctx=AU.ctx;
+ SNDN.filter(n=>L.indexOf(n)>=0).forEach(n=>{fetch('sounds/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{SND.buf[n]=b;
+  if(/^(rotor|turbine|wind)$/.test(n)){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(AU.master);s.start();SND.src[n]={s,g}}
+  if(n==='music'&&MUS.timer&&MUS.timer!==-1){musStop();setTimeout(musStart,1600)}}).catch(()=>{})})}
+function sndPlay(n,vol=1,rate=1){const b=SND.buf[n];if(!b||!AU.ctx)return false;const ctx=AU.ctx,s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g).connect(AU.master);s.start();return true}
+
+function audioUpdate(){if(!AU.ctx)return;const t=AU.ctx.currentTime,on=((state==='play'||(state==='menu'&&scr==='hangar'&&H.om>.36*HP.Om0))&&soundOn)?1:0,rn=H.om/HP.Om0,r=Math.min(1.2,rn)*on;const ld=clamp(H.Pe/HP.Pmax,0,1.2),S=SND.src,mR=S.rotor?0:1,mT=S.turbine?0:1,mW=S.wind?0:1;
+ AU.rg.gain.setTargetAtTime(r*.3*mR,t,.08);AU.lg.gain.setTargetAtTime(r*(.16+ld*.3)*mR,t,.08);AU.lfo.frequency.setTargetAtTime(.5+26*rn,t,.1);
+ AU.lp.frequency.setTargetAtTime(200+460*ld*rn,t,.1);AU.tb.frequency.setTargetAtTime(H.eng?500+2600*Math.min(1,H.Pe/HP.Pmax*.4+.6*rn):300,t,.3);AU.tg.gain.setTargetAtTime(on*(H.eng?.03:.004)*mT,t,.2);
+ AU.wg.gain.setTargetAtTime(on*Math.min(1,H.vel.length()/70)*.5*mW,t,.2);
+ if(S.rotor){S.rotor.g.gain.setTargetAtTime(r*(.55+ld*.35),t,.08);S.rotor.s.playbackRate.setTargetAtTime(.6+.45*Math.min(1.2,rn),t,.1)}
+ if(S.turbine){S.turbine.g.gain.setTargetAtTime(on*(H.eng?.3:0),t,.2);S.turbine.s.playbackRate.setTargetAtTime(H.eng?.75+.45*Math.min(1,H.Pe/HP.Pmax*.4+.6*rn):.5,t,.3)}
+ if(S.wind)S.wind.g.gain.setTargetAtTime(on*Math.min(1,H.vel.length()/70)*.7,t,.2)}
+function sfx(kind,vol=1){if(!AU.ctx||!soundOn)return;if(sndPlay(kind,vol*({boom:1,rocket:.7,hit:.6,water:.8}[kind]||.7)))return;const ctx=AU.ctx,t=ctx.currentTime;const s=ctx.createBufferSource();s.buffer=AU.nb;const f=ctx.createBiquadFilter();const g=ctx.createGain();
  if(kind==='boom'){f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(60,t+1.6);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8)}
  else if(kind==='rocket'){f.type='bandpass';f.frequency.value=1500;g.gain.setValueAtTime(.35*vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.5)}
  else if(kind==='hit'){f.type='highpass';f.frequency.value=2000;g.gain.setValueAtTime(.4*vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.12)}
  else if(kind==='water'){f.type='lowpass';f.frequency.value=1200;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.4*vol,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+2)}
  s.connect(f).connect(g).connect(AU.master);s.start(t,Math.random());s.stop(t+2.2)}
-function beep(fr,dur=.12,vol=.15){if(!AU.ctx||!soundOn)return;const ctx=AU.ctx,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=fr;o.type='square';g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AU.master);o.start();o.stop(t+dur+.02)}
+function beep(fr,dur=.12,vol=.15){if(!AU.ctx||!soundOn)return;if(sndPlay('blip',Math.min(1,vol*3),clamp(fr/880,.4,3)))return;const ctx=AU.ctx,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=fr;o.type='square';g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AU.master);o.start();o.stop(t+dur+.02)}
 
 let shake=0;
 function explode(p,s=1,cols){cols=cols||[H.lv?H.lv.body:'#888','#3a3f45','#2b2f36','#777'];spawnDebris(p,Math.round(7*s*s),cols);
@@ -2109,9 +2124,9 @@ function buildPlanes(){const Y=ZN.air.h;
  const a={o:cp,path:pa,d:0,v:0,acc:3,yaw:Math.PI,yr:0,y:Y,wait:0,ga:false,air:false,kind:'circuit',name:'D-EFAL',
   hold:a=>a.holdAt==='lineup'?runwayBusy():a.holdAt==='park'?!!(M&&state==='play'&&(M.def.id==='school'||M.def.id==='engine')):false,
   onEv:(a,ev)=>{a.holdAt=ev;
-   if(ev==='lift'&&!a.ga){a.air=true;inselfunk('✈ Island hopper D-EFAL is taking off from Falkenau',{o:a.o.g,r:40,h:12})}
-   if(ev==='final'&&runwayBusy()){a.ga=true;inselfunk('✈ D-EFAL is going around – there is a helicopter on the runway!',{o:a.o.g,r:40,h:12})}
-   if(ev==='td'){if(a.ga){a.d=pa.waits.find(w=>w.ev==='roll').d+1;a.jumped=true}else{a.air=false;inselfunk('✈ D-EFAL has landed safely',{o:a.o.g,r:36,h:9})}}
+   if(ev==='lift'&&!a.ga){a.air=true;inselfunk('Island hopper D-EFAL is taking off from Falkenau',{o:a.o.g,r:40,h:12})}
+   if(ev==='final'&&runwayBusy()){a.ga=true;inselfunk('D-EFAL is going around – there is a helicopter on the runway!',{o:a.o.g,r:40,h:12})}
+   if(ev==='td'){if(a.ga){a.d=pa.waits.find(w=>w.ev==='roll').d+1;a.jumped=true}else{a.air=false;inselfunk('D-EFAL has landed safely',{o:a.o.g,r:36,h:9})}}
    if(ev==='park')a.air=false}};
  a.d=pa.waits.find(w=>w.ev==='park').d;a.wait=6;LIFE.planes.push(a);
  // Rundflug um die Insel
@@ -2153,7 +2168,7 @@ function buildBoats(){
  PB.add(GB,-1296,2.5,1421,'#f6e3a8',-.75,4,3,4);PB.add(GRoof,-1296,4,1421,'#e8675c',-.75,5,3,5);
  const fe=boatObj('ferry',8,28),fp=lifePath(ferryPts());
  LIFE.boats.push({o:fe,path:fp,d:fp.waits[0].d,v:0,acc:.8,yaw:Math.PI/2,yr:0,wait:8,max:9,ph:0,heel:0,
-  onEv:(a,ev)=>{const at={o:a.o.g,r:75,h:26};if(ev==='harbor')inselfunk('⛴ The ferry “Seagull” has docked in Falkenau harbour',at);if(ev==='isle')inselfunk('⛴ Ferry “Seagull” reaches Gull Island',at)}});
+  onEv:(a,ev)=>{const at={o:a.o.g,r:75,h:26};if(ev==='harbor')inselfunk('The ferry “Seagull” has docked in Falkenau harbour',at);if(ev==='isle')inselfunk('Ferry “Seagull” reaches Gull Island',at)}});
  // Ausflugsboot im Fjord, unter der Brücke hindurch
  const F=[[1450,-315],[1300,-325],[1200,-355],[1100,-341],[1000,-324],[900,-306],[800,-294],[700,-278],[600,-269],[500,-259]];
  const ctrl=[...F.map(([z,x])=>[x-28,z]),[-255,455],...F.slice().reverse().map(([z,x])=>[x+28,z]),[-315,1500]];
@@ -2244,7 +2259,7 @@ function buildWalkers(){const W=[],Y=ZN.city.h+.05;
 function updateFootball(dt){const F=LIFE.foot;if(!F)return;const b=F.ball;F.cd-=dt;
  b.x+=b.vx*dt;b.z+=b.vz*dt;const fr=Math.max(0,1-.7*dt);b.vx*=fr;b.vz*=fr;
  if(b.z<F.Z0||b.z>F.Z1){b.vz=-b.vz*.6;b.z=clamp(b.z,F.Z0,F.Z1)}
- if(b.x<F.X0||b.x>F.X1){if(Math.abs(b.z-F.cz)<3.6){const t=b.x>F.X1?0:1;F.score[t]++;inselfunk(`⚽ Goal at Falkenau Stadium! ${t?'Blue':'Red'} scores – ${F.score[0]}:${F.score[1]}`,{o:F.m,r:62,h:34});b.x=F.cx;b.z=F.cz;b.vx=b.vz=0;F.cd=2.5}
+ if(b.x<F.X0||b.x>F.X1){if(Math.abs(b.z-F.cz)<3.6){const t=b.x>F.X1?0:1;F.score[t]++;inselfunk(`Goal at Falkenau Stadium! ${t?'Blue':'Red'} scores – ${F.score[0]}:${F.score[1]}`,{o:F.m,r:62,h:34});b.x=F.cx;b.z=F.cz;b.vx=b.vz=0;F.cd=2.5}
   else{b.vx=-b.vx*.5;b.x=clamp(b.x,F.X0,F.X1)}}
  const ch=[null,null];for(const p of F.pl){if(p.keeper)continue;const d=Math.hypot(p.x-b.x,p.z-b.z);if(!ch[p.team]||d<ch[p.team].d)ch[p.team]={p,d}}
  for(const p of F.pl){let tx,tz,sp;const sh=(b.x-F.cx)*.45;
@@ -2311,15 +2326,15 @@ function updateLamps(){const L=LIFE.lamps;if(!L)return;const o=L.o,night=curTod!
 /* ---------- Inselfunk: Meldungen aus dem Inselleben ---------- */
 const BNAMES=['Sunshine','Dandelion','Falkenau Breeze'];
 function ambientNews(){const P=LIFE,c=[];
- P.balloons.forEach((b,i)=>c.push([`🎈 Balloon “${BNAMES[i%3]}” drifts across the island at ${Math.round(b.y/10)*10} m`,{o:b.o.g,r:55,h:14}]));
- if(P.planes[1])c.push(['✈ Sightseeing flight “Island Panorama” circles Falkenau – fully booked',{o:P.planes[1].o.g,r:48,h:10}]);
- if(P.boats[1])c.push(['🛥 Excursion boat “Fjord View” chugs under the suspension bridge',{o:P.boats[1].o.g,r:48,h:20}]);
- const sb=P.boats.filter((b,i)=>i>1&&b.heel>0);if(sb.length)c.push(['⛵ Sailing weather off the coast – fresh westerly breeze',{o:sb[Math.floor(Math.random()*sb.length)].o.g,r:40,h:12}]);
- const big=traffic.filter(v=>v.len>=9);if(big.length){const v=big[Math.floor(Math.random()*big.length)];c.push([v.len===10?'🚌 City bus line 3 rolls through Falkenau':'🚚 Delivery traffic downtown – parcels for everyone!',{o:v.m,r:24,h:9}])}
- if(P.foot)c.push([`⚽ City derby at Falkenau Stadium: Red vs. Blue, ${P.foot.score[0]}:${P.foot.score[1]}`,{o:P.foot.m,r:62,h:34}]);
- if(P.crane)c.push(['🏗 The harbour crane is loading containers onto the “Nordstern”',{p:new V3(P.crane.x,P.crane.Hh+22,1236),r:115,h:48}]);
- const h=P.herds[0];if(h&&h.L.length)c.push(['🐑 The sheep by the village are enjoying the sun',{p:new V3(h.L[0].hx,terrainH(h.L[0].hx,h.L[0].hz)+2,h.L[0].hz),r:34,h:12}]);
- if(P.boats[0])c.push(['⛴ Ferry “Seagull” shuttles between the harbour and Gull Island',{o:P.boats[0].o.g,r:75,h:26}]);
+ P.balloons.forEach((b,i)=>c.push([`Balloon “${BNAMES[i%3]}” drifts across the island at ${Math.round(b.y/10)*10} m`,{o:b.o.g,r:55,h:14}]));
+ if(P.planes[1])c.push(['Sightseeing flight “Island Panorama” circles Falkenau – fully booked',{o:P.planes[1].o.g,r:48,h:10}]);
+ if(P.boats[1])c.push(['Excursion boat “Fjord View” chugs under the suspension bridge',{o:P.boats[1].o.g,r:48,h:20}]);
+ const sb=P.boats.filter((b,i)=>i>1&&b.heel>0);if(sb.length)c.push(['Sailing weather off the coast – fresh westerly breeze',{o:sb[Math.floor(Math.random()*sb.length)].o.g,r:40,h:12}]);
+ const big=traffic.filter(v=>v.len>=9);if(big.length){const v=big[Math.floor(Math.random()*big.length)];c.push([v.len===10?'City bus line 3 rolls through Falkenau':'Delivery traffic downtown – parcels for everyone!',{o:v.m,r:24,h:9}])}
+ if(P.foot)c.push([`City derby at Falkenau Stadium: Red vs. Blue, ${P.foot.score[0]}:${P.foot.score[1]}`,{o:P.foot.m,r:62,h:34}]);
+ if(P.crane)c.push(['The harbour crane is loading containers onto the “Nordstern”',{p:new V3(P.crane.x,P.crane.Hh+22,1236),r:115,h:48}]);
+ const h=P.herds[0];if(h&&h.L.length)c.push(['The sheep by the village are enjoying the sun',{p:new V3(h.L[0].hx,terrainH(h.L[0].hx,h.L[0].hz)+2,h.L[0].hz),r:34,h:12}]);
+ if(P.boats[0])c.push(['Ferry “Seagull” shuttles between the harbour and Gull Island',{o:P.boats[0].o.g,r:75,h:26}]);
  return c}
 function updateNews(dt){LIFE.newsT-=dt;if(LIFE.newsT>0)return;const c=ambientNews();if(!c.length)return;
  const last=NEWS.length?NEWS[NEWS.length-1].t:'';let n=c[Math.floor(Math.random()*c.length)];if(n[0]===last)n=c[(c.indexOf(n)+1)%c.length];
@@ -2443,7 +2458,7 @@ const dutyBest=()=>Object.keys(DUTYB).reduce((a,k)=>Math.max(a,DUTYB[k].s||0),0)
 const fmtP=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const dpick=a=>a[Math.floor(Math.random()*a.length)];
 const CT={patient:{n:'Patient transport',i:'✚',c:'#ff5a5a'},cargo:{n:'Cargo delivery',i:'▣',c:'#ffb020'},chase:{n:'Pursuit',i:'◉',c:'#5a9bff'},
- search:{n:'Missing person',i:'?',c:'#a98bff'},photo:{n:'Aerial photo',i:'◎',c:'#5fd6c8'},hoist:{n:'Sea rescue',i:'⚓',c:'#ff5a5a'}};
+ search:{n:'Missing person',i:'?',c:'#a98bff'},photo:{n:'Aerial photo',i:'◎',c:'#5fd6c8'},hoist:{n:'Sea rescue',i:'⚓︎',c:'#ff5a5a'}};
 const dSites=()=>[['at the mountain hut',PADS.hut],['in the forest clearing',PADS.forest],['at the building site',PADS.site],['in the stadium',PADS.stadium],['on the oil rig',PADS.rig],['at the military outpost',PADS.fob[1]],['on the police roof',PADS.police],['on the tower roof',PADS.tower],['at the container port',PADS.cont]];
 const dDrops=()=>[['Mountain hut',PADS.hut,'to the mountain hut','at the mountain hut'],['Forest clearing',PADS.forest,'to the forest clearing','in the forest clearing'],['Military outpost',PADS.fob[1],'to the military outpost','at the military outpost'],['Oil rig',PADS.rig,'to the oil rig','on the oil rig'],['Stadium',PADS.stadium,'to the stadium','in the stadium'],['Building site',PADS.site,'to the building site','at the building site']];
 const dAreas=[['in Falcon Forest',240,-330],['on the west coast',-1480,-60],['in Mill Valley',-930,-260],['on the north slope',-620,-700],['near Red Canyon',1250,-650],['by the lake shore',-330,-420],['in the east fields',1320,120],['near the wind turbines',1380,330]];
@@ -2705,16 +2720,16 @@ const ACTION={cam:()=>{if(flir){setFlir(false)}camMode=(camMode+1)%3;showMsg(['C
  sound:()=>{soundOn=!soundOn;showMsg('Sound '+(soundOn?'on':'off'),'',1)},
  pause:()=>togglePause()};
 function togglePause(){if(state==='play'){setState('paused');$('pNote').textContent=M.def.duty?`${M.def.title} · ${fmtE(M.earn)} earned so far – the money is already in your account.`:M.def.title}else if(state==='paused'){setState('play');canvas.focus()}}
-let capture=null;
+let capture=null;const NOESC=!!window.__PG_NOESC;
 addEventListener('keydown',e=>{const k=keyId(e);
- if(capture){e.preventDefault();e.stopPropagation();if(k==='Escape'){capture=null;renderBinds();return}
+ if(capture){e.preventDefault();e.stopPropagation();if(k==='Escape'){if(!NOESC){capture=null;renderBinds()}return}
   if(k==='Backspace'||k==='Delete'){BIND[capture.id][capture.slot]=null}else{for(const id in BIND)BIND[id]=BIND[id].map(x=>x===k?null:x);BIND[capture.id][capture.slot]=k}
   capture=null;saveBinds();renderBinds();renderMenuKeys();return}
  const ours=Object.values(BIND).some(b=>b.includes(k));
  if(state==='play'&&(ours||k==='Space'||k.startsWith('Arrow')))e.preventDefault();
- if($('binds').classList.contains('on')){if(k==='Escape')closeBinds();return}
+ if($('binds').classList.contains('on')){if(k==='Escape'&&!NOESC)closeBinds();return}
  if(menuKey(e,k))return;
- if(k==='Escape'&&!e.repeat){togglePause();return}
+ if(k==='Escape'&&!NOESC&&!e.repeat){togglePause();return}
  K[k]=true;if(state==='play'&&!e.repeat){for(const id in ACTION)if(BIND[id]&&BIND[id].includes(k))ACTION[id]()}
  else if(state==='paused'&&!e.repeat&&BIND.pause.includes(k))togglePause()},true);
 addEventListener('keyup',e=>{K[keyId(e)]=false});
@@ -2962,7 +2977,7 @@ const TYPES=[
  {id:'kranich',name:'Crane',vb:'Sikorsky S-64 Skycrane',desc:'Flying crane: huge power for heavy loads, but slow and ponderous.',k:{m:1.8,I:2.4,P:2.5,Kb:1.45,tr:2.0,Ir:2.2,cd:1.3,fd:3.8,arm:.75},sc:1.28,st:[1,1,5,4],price:90000,
   mdl:{kind:'crane',w:.9,h:1,l:1.1,bw:.6,bh:.8,bl:1.08,nb:6,rr:5.8,tail:'open',gear:'tall',twin:1}}];
 // Werkstatt: drei Stufen je Bauteil, Preis abhängig vom Wert des Hubschraubers
-const UPG=[{id:'eng',ic:'⚙',name:'Engine',desc:'+8 % power per level – climbs faster, lifts more'},
+const UPG=[{id:'eng',ic:'⚙︎',name:'Engine',desc:'+8 % power per level – climbs faster, lifts more'},
  {id:'rot',ic:'✣',name:'Rotor blades',desc:'Less drag, more direct controls – more speed'},
  {id:'lb',ic:'◇',name:'Lightweight',desc:'−5 % mass per level – more agile and more efficient'},
  {id:'arm',ic:'⛨',name:'Armour',desc:'−20 % damage per level from collisions and hard landings'}];
@@ -3014,7 +3029,7 @@ function medalMesh(){if(!medGeo){medGeo=new THREE.CylinderGeometry(3.2,3.2,.8,28
  const g=new THREE.Group();g.add(new THREE.Mesh(medGeo,medMat));g.add(new THREE.Mesh(medRim,mat('#fff1a8')));
  const st=new THREE.Mesh(new THREE.CircleGeometry(1.6,5),new THREE.MeshBasicMaterial({color:0xfff6c0,side:THREE.DoubleSide}));st.position.z=.45;st.rotation.z=Math.PI/2;g.add(st);const s2=st.clone();s2.position.z=-.45;g.add(s2);
  g.add(new THREE.Mesh(medBeam,new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false})));return g}
-function jingle(){if(!AU.ctx||!soundOn)return;const t=AU.ctx.currentTime;[784,988,1175,1568].forEach((f,i)=>tone('square',f,t+i*.07,.18,.12,AU.master))}
+function jingle(){if(!AU.ctx||!soundOn)return;if(sndPlay('success',.8))return;const t=AU.ctx.currentTime;[784,988,1175,1568].forEach((f,i)=>tone('square',f,t+i*.07,.18,.12,AU.master))}
 (()=>{const F=MISSIONS.find(m=>m.id==='free');const su=F.setup,up=F.update;
  F.setup=M=>{su(M);M.med=MEDALS.filter(m=>!MED[m.id]).map(m=>{const g=objs(M,medalMesh());g.position.copy(m.p);return{m,g}})};
  F.update=(M,dt)=>{up(M,dt);for(const o of M.med){if(!o.g.visible)continue;o.g.rotation.y+=dt*2.2;if(H.pos.distanceTo(o.m.p)<10){o.g.visible=false;MED[o.m.id]=1;try{localStorage.setItem(MKEY,JSON.stringify(MED))}catch(e){}jingle();earn(500);showMsg('Medal!',`${o.m.name} · ${medCount()} / ${MEDALS.length} · +€500`,2.6,'#ffd23f')}}
@@ -3031,8 +3046,8 @@ const CH=[[48,52,55],[43,47,50],[45,48,52],[41,45,48]];
 const MEL=[72,0,76,0,79,0,76,0,84,0,79,0,76,0,74,0, 74,0,71,0,67,0,71,0,74,0,79,0,77,0,74,0, 72,0,69,0,64,0,69,0,72,0,76,0,74,0,72,0, 69,0,72,0,77,0,76,0,74,0,72,0,74,0,0,0,
  79,0,0,79,76,0,72,0,76,0,79,0,84,0,0,0, 83,0,0,79,74,0,71,0,74,0,79,0,83,0,0,0, 81,0,0,76,72,0,69,0,72,0,76,0,81,0,79,0, 77,0,76,0,74,0,72,0,74,0,0,0,72,0,0,0];
 const MUS={timer:null,next:0,step:0,g:null};
-function musStart(){if(!AU.ctx||MUS.timer||!PROF.music)return;const ctx=AU.ctx;MUS.g=ctx.createGain();MUS.g.gain.value=0;MUS.g.connect(AU.master);MUS.g.gain.setTargetAtTime(.34,ctx.currentTime,.5);MUS.next=ctx.currentTime+.12;MUS.step=0;MUS.timer=setInterval(musTick,40)}
-function musStop(){if(!MUS.timer)return;const g=MUS.g;g.gain.setTargetAtTime(0,AU.ctx.currentTime,.2);clearInterval(MUS.timer);MUS.timer=null;setTimeout(()=>g.disconnect(),1500)}
+function musStart(){if(!AU.ctx||MUS.timer||!PROF.music)return;const ctx=AU.ctx;MUS.g=ctx.createGain();MUS.g.gain.value=0;MUS.g.connect(AU.master);MUS.g.gain.setTargetAtTime(.34,ctx.currentTime,.5);if(SND.buf.music){const s=ctx.createBufferSource();s.buffer=SND.buf.music;s.loop=true;s.connect(MUS.g);s.start();MUS.s=s;MUS.timer=-1;return}MUS.next=ctx.currentTime+.12;MUS.step=0;MUS.timer=setInterval(musTick,40)}
+function musStop(){if(!MUS.timer)return;const g=MUS.g;g.gain.setTargetAtTime(0,AU.ctx.currentTime,.2);if(MUS.s){try{MUS.s.stop(AU.ctx.currentTime+1.4)}catch(e){}MUS.s=null}clearInterval(MUS.timer);MUS.timer=null;setTimeout(()=>g.disconnect(),1500)}
 function musTick(){const ctx=AU.ctx,spb=60/132/4;if(MUS.next<ctx.currentTime-.5)MUS.next=ctx.currentTime+.05;while(MUS.next<ctx.currentTime+.25){musStep(MUS.step,MUS.next);MUS.next+=spb;MUS.step=(MUS.step+1)%128}}
 function musStep(s,t){const st=s%16,ch=CH[Math.floor(s/16)%4],o=MUS.g;
  if(st===0||st===8||st===10){const ctx=AU.ctx,k=ctx.createOscillator(),g=ctx.createGain();k.frequency.setValueAtTime(150,t);k.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);k.connect(g).connect(o);k.start(t);k.stop(t+.18)}
@@ -3041,7 +3056,7 @@ function musStep(s,t){const st=s%16,ch=CH[Math.floor(s/16)%4],o=MUS.g;
  if(st%2===0)tone('triangle',NOTE(ch[0]-12+(st%4===2?12:0)),t,.2,.55,o);
  if(s>=16)tone('square',NOTE(ch[st%3]+24),t,.08,.045,o);
  const n=MEL[s%MEL.length];if(n&&s>=32)tone('square',NOTE(n),t,.24,.085,o)}
-function ui(kind){if(!AU.ctx||!soundOn)return;const t=AU.ctx.currentTime,m=AU.master;
+function ui(kind){if(!AU.ctx||!soundOn)return;if(kind==='go'?sndPlay('start',.8):sndPlay('click',kind==='hover'?.25:.6,kind==='back'?.8:kind==='hover'?1.3:1))return;const t=AU.ctx.currentTime,m=AU.master;
  if(kind==='hover')tone('square',1046,t,.05,.035,m);else if(kind==='sel'){tone('square',660,t,.08,.08,m);tone('square',990,t+.06,.1,.08,m)}
  else if(kind==='back'){tone('square',523,t,.07,.07,m);tone('square',392,t+.06,.1,.07,m)}
  else if(kind==='go'){[523,659,784,1046].forEach((f,i)=>tone('square',f,t+i*.06,.14,.09,m));noiseHit(t,.5,.15,'lowpass',900,m)}}
@@ -3145,7 +3160,7 @@ $('oSha').addEventListener('click',()=>{GFX.shadows=GFX.shadows===false;applyGfx
 $('oRes').addEventListener('click',()=>{const i=RESL.findIndex(r=>r[0]===(GFX.res||1.5));GFX.res=RESL[(i+1)%RESL.length][0];applyGfx();renderOpts()});
 function menuKey(e,k){if(state!=='menu'||$('binds').classList.contains('on'))return false;
  if(scr==='title'){if(!/^(Shift|Control|Alt|Meta|Tab)$/.test(k)){e.preventDefault();wake()}return true}
- if(k==='Escape'||k==='Backspace'){e.preventDefault();go(scr==='main'?'title':'main');return true}
+ if((k==='Escape'&&!NOESC)||k==='Backspace'){e.preventDefault();go(scr==='main'?'title':'main');return true}
  if(scr==='miss'&&LIST==='miss'&&(k==='m'||k==='M')){setMap(!mapOn);ui('sel');return true}
  if(mapV()&&PINS&&/^Arrow/.test(k)){const ids=PINS.map(P=>P.id);let i=ids.indexOf(selId);i=(i+((k==='ArrowRight'||k==='ArrowDown')?1:-1)+ids.length)%ids.length;selectMission(ids[i]);PINS[i].el.focus({preventScroll:true});e.preventDefault();return true}
  if(/^Arrow/.test(k)){const list=[...$(scr).querySelectorAll('button:not([disabled])')].filter(b=>b.offsetParent);const i=list.indexOf(document.activeElement);const d=(k==='ArrowDown'||k==='ArrowRight')?1:-1;
@@ -3200,7 +3215,7 @@ function menuFrame(dt){menuT+=dt;const m=H.model;if(!m)return;m.g.visible=scr!==
 /* ---------- Interaktives Menü: Inselkarte, Inselfunk, Kunststücke, Tageszeit, Triebwerk ---------- */
 let mapOn=false,MAPF=0,TSF=0,PINS=null,menuTod='day',todShown='',WATCH=null,FUNK=null,TRICK=null,trickN=0,mdrag=null,menuEng=false,hLift=0,hZoom=24,hovT=0,pinHov=false;
 const MAPV={yaw:2.3,pitch:.95,dist:3700,c:new V3(-250,0,-80)},mapCt=new V3(-250,0,-80),mouseN={x:0,y:0},parx={x:0,y:0};
-const TODL={day:'☀ Day',dusk:'🌆 Evening',night:'🌙 Night'};
+const TODL={day:'Day',dusk:'Evening',night:'Night'};
 try{mapOn=localStorage.getItem('heliEinsatz.karte')==='1';const t=localStorage.getItem('heliEinsatz.menuTod');if(TODS[t])menuTod=t}catch(e){}
 $('todBtn').addEventListener('click',()=>{initAudio();const o=['day','dusk','night'];menuTod=o[(o.indexOf(curTod)+1)%3];applyTOD(menuTod);try{localStorage.setItem('heliEinsatz.menuTod',menuTod)}catch(e){}ui('sel')});
 // Inselkarte mit Einsatz-Pins
@@ -3217,7 +3232,7 @@ $('pins').addEventListener('dblclick',e=>{const b=e.target.closest('.pin');if(b)
 // Inselfunk: Meldungen aus dem Inselleben, Live-Kamera
 function onNews(e){FUNK=e;const el=$('funkTxt');el.textContent=e.t;el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
  try{$('funkCnt').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+''}catch(x){}renderFunk()}
-function renderFunk(){const b=$('funkBtn');b.setAttribute('aria-pressed',!!WATCH);b.textContent=WATCH?'✕ Back to the heli':'📷 Watch live';b.disabled=!WATCH&&!(FUNK&&FUNK.at);$('menu').classList.toggle('watch',!!WATCH)}
+function renderFunk(){const b=$('funkBtn');b.setAttribute('aria-pressed',!!WATCH);b.textContent=WATCH?'✕ Back to the heli':'Watch live';b.disabled=!WATCH&&!(FUNK&&FUNK.at);$('menu').classList.toggle('watch',!!WATCH)}
 function stopWatch(){WATCH=null;camYaw=camPitch=0;renderFunk()}
 $('funkBtn').addEventListener('click',()=>{initAudio();if(WATCH){stopWatch();ui('back');return}if(!FUNK||!FUNK.at)return;const at=FUNK.at;if(at.o)at.o.getWorldPosition(v3);else v3.copy(at.p);
  WATCH={at,t:0,a0:Math.atan2(mcP.x-v3.x,mcP.z-v3.z)};camYaw=camPitch=0;renderFunk();ui('sel')});
@@ -3234,7 +3249,7 @@ const v5=new V3();
 function heliHit(e){if(!H.model||!H.model.g.visible)return false;const c=v5.copy(H.pos);c.y+=1;const d=c.distanceTo(camera.position);c.project(camera);if(c.z>1)return false;
  const rp=5.5/d*innerHeight/2/Math.tan(camera.fov*Math.PI/360);return Math.hypot((c.x*.5+.5)*innerWidth-e.clientX,(-c.y*.5+.5)*innerHeight-e.clientY)<rp}
 // Triebwerk im Hangar
-function renderEng(){$('engBtn').setAttribute('aria-pressed',menuEng);$('engBtn').textContent=menuEng?'⏻ Engine off':'🔑 Start engine'}
+function renderEng(){$('engBtn').setAttribute('aria-pressed',menuEng);$('engBtn').textContent=menuEng?'Engine off':'Start engine'}
 $('engBtn').addEventListener('click',()=>{initAudio();menuEng=!menuEng;renderEng();ui(menuEng?'go':'back')});
 // Ziehen, Zoomen und Zeigen in der Menüwelt
 const UISEL='button,.pnl,.nav,#mlist,.hrow,.pin,#funk,#topbar,.maphint,.ogrid,.tip';
@@ -3280,7 +3295,7 @@ function nextStep(){if(si>=steps.length){resize();setState('menu');$('loading').
  $('ldTxt').textContent=steps[si][0];$('ldBar').style.width=(si/steps.length*100)+'%';
  setTimeout(()=>{steps[si][1]();si++;nextStep()},30)}
 resize();renderMenuKeys();nextStep();
-window.__G={earn,get AU(){return AU},dutyForce:t=>{dutyClear(M);const C={type:t,t:0,ph:0,hold:0,obj:[]};M.C=C;CALLDEF[t].make(M,C);C.pay=Math.round(DPAY[t]*(M.def.duty.night?1.5:1));M.lastType=t;M.nc++;return C},treeHit,wireHit,waterLevelAt,RACES,DUTY,RACEB,DUTYB,trackGates,defOf,TRACKS,get LIST(){return LIST},CROPE,HROPE,canHook,LIFE,NEWS,fireRocket,get CXL(){return CXL},get CZL(){return CZL},traffic,heliHit,inselfunk,tick(sec){const dt=1/120;for(let i=0;i<sec*120;i++){if(state!=='play')break;physStep(dt);simT+=dt;M.t+=dt;if(!H.crashed&&!M.endAt)M.def.update(M,dt);updateShots(dt);if(M.endAt&&simT>=M.endAt){M.endAt=0;if(H.crashed)endMission(false,H.crashWhy+'.');else if(M.failTxt)endMission(false,M.failTxt);else endMission(M.win,M.win?'All tasks completed.':'')}}},
+window.__G={earn,get AU(){return AU},SND,MUS,beep,dutyForce:t=>{dutyClear(M);const C={type:t,t:0,ph:0,hold:0,obj:[]};M.C=C;CALLDEF[t].make(M,C);C.pay=Math.round(DPAY[t]*(M.def.duty.night?1.5:1));M.lastType=t;M.nc++;return C},treeHit,wireHit,waterLevelAt,RACES,DUTY,RACEB,DUTYB,trackGates,defOf,TRACKS,get LIST(){return LIST},CROPE,HROPE,canHook,LIFE,NEWS,fireRocket,get CXL(){return CXL},get CZL(){return CZL},traffic,heliHit,inselfunk,tick(sec){const dt=1/120;for(let i=0;i<sec*120;i++){if(state!=='play')break;physStep(dt);simT+=dt;M.t+=dt;if(!H.crashed&&!M.endAt)M.def.update(M,dt);updateShots(dt);if(M.endAt&&simT>=M.endAt){M.endAt=0;if(H.crashed)endMission(false,H.crashWhy+'.');else if(M.failTxt)endMission(false,M.failTxt);else endMission(M.win,M.win?'All tasks completed.':'')}}},
  get ACTION(){return ACTION},get simT(){return simT},cargo,hoist,render,camera,renderer,scene,setState,attitude,H,HP,cargo,hoist,get M(){return M},startMission,physStep,groundH,terrainH,PL,PADS,ZN,blds,trees,setAssist:v=>{ASSIST=v},K,get state(){return state},hoverColEst,get SEARCH(){return SEARCH},get CLIMB(){return CLIMB},get ACC(){return ACC},get FIRES0(){return FIRES0},WIRES,ROADS,RN,LAKE:()=>LAKE_LV,get MEDALS(){return MEDALS},go,get scr(){return scr},PROF,applyType,TYPES,BRIDGE,get WF(){return WF},GFX,MED,launch,wind,MISSIONS,coastSD,natural,mapC,applyTOD};
 }
 </script>

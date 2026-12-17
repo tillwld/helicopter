@@ -36,7 +36,7 @@ Easy to start, hard to master: choose between Beginner, Standard and Realistic f
 - **G** – hook / release load, winch
 - **F** – fire rockets / drop water or crates
 - **V** – thermal camera, **L** – searchlight, **C** – camera
-- **H** – flight assist, **P / Esc** – pause
+- **H** – flight assist, **M** – sound on/off, **P** – pause
 - All keys can be changed in Options → Change keys. Gamepads are supported.
 
 ## Genre / categories
@@ -49,6 +49,7 @@ helicopter, flight, simulator, 3d, rescue, police, firefighter, military, racing
 - Language: English
 - Devices: Desktop (keyboard or gamepad required)
 - Orientation: Landscape
-- Saves progress automatically (Playgama storage, falls back to local storage)
-- Single HTML file, no external downloads except the Playgama SDK
+- Saves progress automatically through Playgama storage
+- Single HTML file (3D library and fonts embedded), no external downloads except the Playgama SDK
+- Engine: three.js (HTML5 / JavaScript)
 - Age: 7+ (cartoon helicopter action, rockets against vehicles and targets, no blood)
