@@ -97,6 +97,7 @@ Alles nach den Pflichtschritten aus der Playgama-Dokumentation (wiki.playgama.co
   - Playgama-Fassung auf dem Handy: SDK, Sounds, Touch und Werbung nach der Mission laufen zusammen ohne Fehler.
 - Checkliste (Stand 17.12.2026, mit nachgebautem SDK): Desktop mit Touchscreen zeigt keine Touch-Knöpfe; Handy startet mit Touch; auf keinem Bildschirm (Titel, Menü, Missionen, Hangar, Optionen, Flug, Pause, Ergebnis) stehen Tasten- oder Maushinweise; Stumm-Knopf schaltet alles stumm und wird gespeichert; Kontextmenü gesperrt.
 - Überlappungen im Flug automatisch gemessen: Handy 568 × 320, 640 × 360, 667 × 375, 844 × 390, quadratisch 500 × 500 und 768 × 768, Tablet 1024 × 768, Desktop 600 × 600, 800 × 800, 1024 × 768 und 1280 × 720, jeweils in sechs Einsätzen – keine Überdeckungen.
+- Playgama-QA-Tool (18.12.2026): Einzige Pflicht-Beanstandung war bei 640 × 640 mit Hilfe „Beginner“ die Tastenhilfe über der Schwebe-Anzeige. Behoben: Fehlt der Platz, rückt die Schwebe-Anzeige rechts über die Tastenhilfe (sonst wird die Tastenhilfe ausgeblendet), und der Hinweis weicht über alle unteren Anzeigen und die Touch-Sticks aus. Nachgemessen mit „Beginner“ und „Standard“ auf Desktop (600 × 600 bis 1920 × 1080, 844 × 390, 960 × 540) und Handy (500 × 500 bis 1180 × 820) – keine Überdeckungen.
 
 ## Beim Hochladen angeben
 

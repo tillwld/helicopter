@@ -2797,6 +2797,23 @@ function hudMsg(){if(state!=='play'||++HMn%2)return;const o=$('obj').getBounding
  if(o.width<2||o.right<innerWidth/2-170*UIS)return;const ob=o.bottom/UIS+8,dw=parseFloat(getComputedStyle(w).top),dm=parseFloat(getComputedStyle(m).top);
  const wv=getComputedStyle(w).display!=='none';
  if(wv&&ob>dw){w.style.top=ob+'px';m.style.top=(dm+ob-dw)+'px'}else if(!wv&&ob>dm)m.style.top=ob+'px'}
+/* Untere HUD-Leiste: Schwebe-Anzeige (#hov) und Tastenhilfe (#keys) dürfen sich nicht überdecken.
+   Reicht der Platz nicht, rückt #hov rechts über die Tastenhilfe, sonst wird die Tastenhilfe ausgeblendet.
+   Der Hinweis (#hint) weicht über alle unteren Anzeigen aus. */
+let HAn=0;
+function hudAvoid(){if(state!=='play'||++HAn%3)return;
+ const h=$('hov'),k=$('keys'),t=$('hint'),cl=document.documentElement.classList,R=e=>e.getBoundingClientRect(),
+  vis=e=>{const r=R(e);return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden'?r:null},
+  hit=(a,b,p)=>a.left<b.right+p&&a.right>b.left-p&&a.top<b.bottom+p&&a.bottom>b.top-p;
+ h.style.left=h.style.right=h.style.bottom='';k.style.visibility='';t.style.bottom='';
+ const hv=h.style.display==='block'&&!cl.contains('touch')&&!cl.contains('w700')?vis(h):null,kr=vis(k);
+ if(hv&&kr&&hit(hv,kr,6*UIS)){const top=kr.top-8*UIS-hv.height,mb=Math.max(R($('map')).bottom,R($('mode')).bottom);
+  if(top>mb+8*UIS){h.style.left='auto';h.style.right='14px';h.style.bottom=Math.round((innerHeight-kr.top)/UIS+8)+'px'}
+  else k.style.visibility='hidden'}
+ if(t.style.display!=='block')return;const tr=R(t);let lift=0;
+ const ob=[h,k,$('inst')];if(TCH.shown)ob.push($('tsL'),$('tsR'),...document.querySelectorAll('#touch .tb.on'));
+ for(const e of ob){const r=vis(e);if(r&&hit(tr,r,6*UIS))lift=Math.max(lift,innerHeight-r.top)}
+ if(lift)t.style.bottom=Math.round(lift/UIS+8)+'px'}
 function tSync(){const pt=document.documentElement.classList.contains('portrait');
  if(TCH.on&&pt&&state==='play')togglePause();
  const show=TCH.on&&state==='play'&&!pt;
@@ -3132,7 +3149,7 @@ function render(){sizeRT();renderer.setRenderTarget(rt);
 let last=performance.now(),acc=0,menuT=0,gustT=0;
 // Fehler in einem Teil sollen das Bild nicht einfrieren lassen
 let errSeen=0;function errOnce(e){if(errSeen++<3)console.error(e)}
-function frame(now){requestAnimationFrame(frame);tSync();hudFit();hudMsg();let dt=Math.min((now-last)/1000,.1);last=now;
+function frame(now){requestAnimationFrame(frame);tSync();hudFit();hudMsg();hudAvoid();let dt=Math.min((now-last)/1000,.1);last=now;
  gustT+=dt;const gm=M&&M.def.id==='mountain'?2.2:M&&M.def.id==='sea'?1.6:1;const alt=clamp(H.pos.y/600,0,1);
  wind.copy(WIND);if(M&&M.windBoost)wind.add(M.windBoost);wind.multiplyScalar(1+alt*.6);wind.add(v1.set(vnoise(gustT*.25,3)*3*gm,vnoise(gustT*.4,9)*(.6+alt*1.4)*gm,vnoise(gustT*.25,17)*3*gm));
  if(state==='play'){readInput(dt);acc+=dt;let n=0;while(acc>=1/120&&n<14){physStep(1/120);acc-=1/120;n++;simT+=1/120}if(n>=14)acc=0;
